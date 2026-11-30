@@ -1,0 +1,541 @@
+# Selbstlernmodul „KI verstehen und anwenden – mit Lena durch die KI-Einführung“
+# Asynchrones Selbstlernen zu beiden Sitzungen (ca. 120 Minuten, in Etappen). Erzählt entlang der Geschichte von Lena,
+# Lehrkraft im Vorbereitungsdienst – angelehnt an den UNESCO-Leitfaden „Integrating AI in TVET“ (Yang, Wu & Tegelbeckers 2026).
+# Build:  python3 tools/build.py   ·   SCORM 1.2: scorm/Selbstlernmodul_SCORM12.zip
+
+[course]
+AUTHOR = Hannes Tegelbeckers
+EMAIL = OVGU Magdeburg · Ingenieurpädagogik und Didaktik der technischen Bildung
+COURSE-TITLE = KI verstehen und anwenden – Selbstlernmodul
+COURSE-SUBTITLE = Mit Lena durch die KI-Einführung · Hauptseminar Referendariat 2026 · ca. 120 Minuten in fünf Etappen · [Website mit Präsentationen](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/)
+COURSE-DESCRIPTION = Selbstlernmodul zur KI-Einführung im Referendariat an berufsbildenden Schulen, erzählt als Geschichte einer Lehrkraft, die KI verstehen will, bevor sie entscheidet.
+VERSION = 1.0.0
+LANGUAGE = de
+NARRATOR = Deutsch Female
+
+
+[Introduction_Template_1.md]
+SLIDE-TITLE = Lena und der Auftrag der Schulleitung
+NARRATION-0 = Montag, sieben Uhr vierzig, im Lehrerzimmer einer berufsbildenden Schule. Die Schulleitung bittet Lena, in der neuen AG KI mitzuarbeiten. Bis zum Halbjahr soll die AG einen Vorschlag machen, wie die Schule mit KI umgeht.
+IMAGE-ALT = Lena, Lehrkraft im Vorbereitungsdienst, am Schreibtisch mit Laptop und der Frage: Was muss ich verstehen, bevor ich über KI entscheide?
+IMAGE-PATH = img/lena.svg
+IMAGE-CAPTION = Lena (fiktive Person) · Grafik: OVGU, CC BY 4.0
+WELCOME-TEXT = Lena unterrichtet Elektrotechnik und Deutsch. Ihre Auszubildenden lassen Berichtshefte längst von Chatbots formulieren. Im Lehrerzimmer hört sie zwei Meinungen: „Sofort verbieten!“ und „Lasst sie doch, die Zukunft ist eh KI.“ Lena merkt: Beides ist zu schnell. **Bevor sie entscheidet, will sie verstehen.** Begleiten Sie Lena durch fünf Etappen – jede endet mit einem Eintrag in ihrem Notizbuch.
+SPEAKER-INFO = Selbstlernmodul zur KI-Einführung · Hauptseminar Referendariat · OVGU Magdeburg
+NARRATION-1 = Das erwartet Sie.
+AGENDA-1 = Orientierung finden: Rahmenwerke, Literatur und offene Bildungsmaterialien
+AGENDA-2 = verstehen, wie Sprachmodelle arbeiten, warum sie irren und wo Daten hinfließen
+AGENDA-3 = Prompts und Agenten sicher nutzen und eine begründete Entscheidung vorbereiten
+NARRATION-2 = Wo stehen Sie gerade?
+TOPIC = Künstliche Intelligenz in der Berufsschule
+
+
+[Overview_Course_Template_2.md]
+SLIDE-TITLE = Lenas Weg in fünf Etappen
+NARRATION-0 = Lenas Weg folgt dem UNESCO-Leitfaden für berufsbildende Einrichtungen: erst die Lage verstehen, dann schrittweise handeln.
+MODULE-1 = Orientierung
+MODULE-2 = Material und OER
+MODULE-3 = Sprachmodelle
+MODULE-4 = Prompts und Agenten
+MODULE-5 = Regeln und Werkzeuge
+MILESTONE = Lenas Vorschlag
+NARRATION-1 = Unterwegs gewinnen Sie Wissen, Können und eine Haltung.
+KNOW-1 = Die fünf Aspekte des UNESCO-Rahmenwerks nennen
+CAN-1 = Einen Prompt mit allen Bausteinen schreiben
+VALUE-1 = Menschliche Verantwortung vor Technik stellen
+KNOW-2 = Token, Kontextfenster und Gewichte erklären
+CAN-2 = KI-Ausgaben fachlich prüfen und kennzeichnen
+VALUE-2 = Datenschutz und Fairness als Teil der Fachlichkeit sehen
+NARRATION-2 = Können Sie die Karte lesen?
+ORDER-QUESTION = Welche Etappe kommt direkt vor „Prompts und Agenten“?
+ORDER-CORRECT = Sprachmodelle
+ORDER-WRONG-1 = Orientierung
+ORDER-WRONG-2 = Regeln und Werkzeuge
+ORDER-HINT = Folgen Sie den Pfeilen von links nach rechts.
+ORDER-FEEDBACK = Erst verstehen, wie ein Sprachmodell arbeitet, dann gezielt mit ihm arbeiten.
+
+
+[Content_Introduction_Template_3.md]
+SLIDE-TITLE = Etappe 1 · Wo fange ich an?
+NARRATION-0 = Etappe eins. Lena sucht einen Ausgangspunkt und stößt auf den neuen UNESCO-Leitfaden für berufsbildende Einrichtungen.
+IMAGE-ALT = Lena mit Laptop und der Frage, was sie verstehen muss
+IMAGE-PATH = img/lena.svg
+IMAGE-CAPTION = Grafik: OVGU, CC BY 4.0
+SCENARIO-TEXT = Die AG KI hat drei Wochen Zeit. Ein Kollege möchte sofort Lizenzen für ein KI-Tool kaufen, eine Kollegin will erst einmal alles verbieten. Lena liest im Leitfaden „Integrating AI in TVET“ von UNESCO-UNEVOC (2026).
+NARRATION-1 = Ein Satz bleibt ihr im Kopf.
+QUOTE = The integration of AI in TVET is best understood as a multi-year, systemic process rather than a single technology procurement.
+QUOTE-SOURCE = Yang, Wu & Tegelbeckers (2026): Integrating AI in TVET, Kap. 4.4 (CC BY-SA)
+NARRATION-2 = Damit stellt sich eine Frage.
+PROBLEM = Wenn KI kein Produkt ist, das man kauft – womit beginnt eine Schule dann sinnvoll?
+POE-TITLE = Vorhersagen, beobachten, erklären
+NARRATION-POE-0 = Was glauben Sie?
+PREDICT-QUESTION = Was empfiehlt der Leitfaden als ersten Schritt?
+PREDICT-CORRECT = Eine Bestandsaufnahme: Was kann die Schule schon, wo fehlt es?
+PREDICT-WRONG-1 = Ein KI-Werkzeug für alle Fächer gleichzeitig einführen
+PREDICT-WRONG-2 = KI verbieten, bis die Rechtslage endgültig geklärt ist
+PREDICT-HINT = Phase 1 des Leitfadens heißt „Diagnosing and leveraging existing capacity“.
+NARRATION-POE-1 = Das steht im Leitfaden.
+OBSERVATION = Der Leitfaden beschreibt vier Phasen: 1 Bestandsaufnahme und vorhandene Stärken nutzen, 2 risikoarme Anwendungen mit hohem Nutzen, 3 pädagogische Integration vertiefen, 4 das Ökosystem auf Systemebene aufbauen. Phase 1 kann ohne jede neue Technik auskommen: Ihr Wert liegt in der Klarheit.
+NARRATION-POE-2 = Erklären Sie mit eigenen Worten.
+EXPLAIN-PROMPT = Warum ist eine Bestandsaufnahme klüger als ein schneller Kauf oder ein Verbot? Was würden Sie an Ihrer Schule zuerst erheben?
+
+
+[Concept_Explanation_Template_2.md]
+SLIDE-TITLE = Zwei Kompasse für Lena
+NARRATION-0 = Lena findet zwei UNESCO-Dokumente, die sich ergänzen: das AI Competency Framework for Teachers (2024) und den Leitfaden Integrating AI in TVET (2026).
+CONCEPT-A = UNESCO-Rahmenwerk 2024
+CONCEPT-B = UNESCO-Leitfaden 2026
+CRITERION-1 = Für wen?
+A-1 = für die einzelne Lehrkraft
+B-1 = für die ganze Einrichtung: Leitung, Lehrkräfte, Technik, Partner
+CRITERION-2 = Was beschreibt es?
+A-2 = 15 Kompetenzen in 5 Aspekten und 3 Stufen (Aneignen, Vertiefen, Gestalten)
+B-2 = Prinzipien, vier Einführungsphasen und acht Handlungsfelder von Governance bis Evaluation
+CRITERION-3 = Kernaussage
+A-3 = Menschenzentrierte Haltung und Ethik kommen vor Werkzeugwissen
+B-3 = Die Lehrkraft bleibt pädagogische Entscheidungsinstanz, KI muss einem Lernziel dienen
+CRITERION-4 = Nutzen für Lena
+A-4 = Eigene Lernprioritäten setzen: zuerst die Stufe Aneignen in allen Aspekten
+B-4 = Den Vorschlag der AG strukturieren, z. B. mit dem Readiness-Werkzeug im Anhang A
+NARRATION-1 = Zwei Beispiele für die Nutzung.
+EXAMPLE-A = Lena schätzt sich in den 5 Aspekten ein und merkt: Bei Ethik und Datenschutz hat sie Lücken.
+EXAMPLE-B = Die AG bewertet die Schule in sieben Dimensionen, von Leitung und Governance bis Finanzierung.
+NARRATION-2 = Ein Missverständnis.
+MISCONCEPTION = „KI-Kompetenz heißt, viele Tools zu kennen.“ Beide Dokumente sagen das Gegenteil: Werkzeugwissen ist nur ein Teil eines Aspekts. Haltung, Ethik, Pädagogik und eigene Weiterentwicklung wiegen mindestens so schwer.
+NARRATION-3 = Welcher Kompass passt zu welcher Frage?
+STATEMENT-1 = Welche KI-Kompetenzen brauche ich als Lehrkraft zuerst?
+STATEMENT-2 = In welcher Reihenfolge sollte unsere Schule KI einführen?
+STATEMENT-3 = Wie entwickle ich mich von der Anwendung zur eigenen Gestaltung mit KI weiter?
+STATEMENT-4 = Wer an unserer Schule ist für Datenschutz bei KI-Werkzeugen verantwortlich?
+CLASSIFY-HINT = Geht es um die eigene Person oder um die Organisation?
+CLASSIFY-FEEDBACK = Fragen zur eigenen Kompetenz beantwortet das Rahmenwerk, Fragen zur Organisation der Leitfaden.
+
+
+[Interactive_Exercise_Template_2.md]
+SLIDE-TITLE = Wer regelt was?
+NARRATION-0 = Wer regelt was? Ergänzen Sie den Text.
+GAP-TEXT-1 = Das UNESCO-Rahmenwerk für Lehrkräfte ordnet 15 Kompetenzen in fünf Aspekte und
+GAP-1-CORRECT = drei Stufen
+GAP-1-WRONG-1 = zwei Stufen
+GAP-1-WRONG-2 = fünf Stufen
+GAP-TEXT-2 = . Seit Februar 2025 verlangt Artikel
+GAP-2-ANSWER = 4
+GAP-TEXT-3 = der europäischen KI-Verordnung, dass Organisationen, die KI einsetzen, für ausreichende KI-Kompetenz ihres Personals sorgen. Die Kultusministerkonferenz empfiehlt 2024 einen
+GAP-3-CORRECT = kritisch-konstruktiven
+GAP-3-DISTRACTOR = verbietenden
+GAP-TEXT-4 = Umgang mit KI in der Schule.
+GAP-HINT = Die Folien „UNESCO-Rahmenwerk“ und „Wer regelt was?“ auf der Website helfen.
+NARRATION-1 = Nun vier Aussagen zum UNESCO-Leitfaden für berufsbildende Einrichtungen.
+STATEMENT-1 = Laut UNESCO-Leitfaden bleibt die Lehrkraft die wichtigste pädagogische Entscheidungsinstanz.
+STATEMENT-2 = Der Leitfaden empfiehlt, KI möglichst gleichzeitig in allen Bereichen einer Schule einzuführen.
+STATEMENT-3 = Jedes KI-Werkzeug sollte sich durch seinen Beitrag zu einem konkreten Lernziel begründen lassen.
+STATEMENT-4 = Wenn eine KI eine Note vorschlägt, trägt die KI die Verantwortung für die Entscheidung.
+TF-HINT = Denken Sie an die fünf Kernprinzipien und an das Phasenmodell des Leitfadens.
+TF-FEEDBACK = Der Leitfaden setzt auf menschliche Verantwortung, pädagogische Zweckbindung und eine schrittweise Einführung in vier Phasen.
+
+
+[Content_Introduction_Template_2.md]
+SLIDE-TITLE = Was lese ich zuerst?
+NARRATION-0 = Lena hat wenig Zeit. Sie sucht sich vier Texte aus, die ihr den Einstieg erleichtern.
+GUIDING-QUESTION = Welche Literatur gibt mir in wenigen Stunden einen soliden Überblick?
+NARRATION-1 = Ein Rahmentext.
+ASPECT-1 = Rahmen: UNESCO (2024) AI competency framework for teachers und der Leitfaden „Integrating AI in TVET“ (2026), beide offen lizenziert
+NARRATION-2 = Ein Text für Deutschland.
+ASPECT-2 = Deutschland: KMK-Handlungsempfehlung (2024) und das SWK-Impulspapier zu Large Language Models (2024)
+NARRATION-3 = Ein Technik-Erklärer.
+ASPECT-3 = Technik: Stephen Wolfram (2023) „What Is ChatGPT Doing … and Why Does It Work?“ oder das 3Blue1Brown-Video zu LLMs
+NARRATION-4 = Ein Didaktik-Text.
+ASPECT-4 = Didaktik: Kasneci et al. (2023) „ChatGPT for good?“ und Mollick & Mollick (2023) „Assigning AI“
+NARRATION-5 = Warum diese Auswahl?
+WHY-IT-MATTERS = Ein Rahmen-, ein Technik- und ein Didaktiktext genügen für den Start. Die vollständige, kommentierte Liste mit Links finden Sie auf der [Website](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/#literatur).
+NARRATION-6 = Was kennen Sie schon?
+
+
+[Content_Introduction_Template_1.md]
+SLIDE-TITLE = Etappe 2 · Nicht alles neu erfinden
+NARRATION-0 = Etappe zwei. Lena will Material nicht jedes Mal neu von der KI erzeugen lassen. Sie entdeckt offene Bildungsmaterialien.
+IMAGE-ALT = Logo der Open Educational Resources: eine offene Hand und ein Buch
+IMAGE-PATH = https://commons.wikimedia.org/wiki/Special:FilePath/Global_Open_Educational_Resources_Logo.svg?width=480
+IMAGE-CAPTION = Global OER Logo · Jonathasmello · CC BY 3.0 · Wikimedia Commons
+INTRO-TEXT = **Open Educational Resources (OER)** sind Lehr- und Lernmaterialien, die unter einer offenen Lizenz stehen oder gemeinfrei sind. Sie dürfen kostenlos genutzt, angepasst und weitergegeben werden (UNESCO-Empfehlung zu OER, 2019). Für Lehrkräfte heißt das: geprüftes Material als Basis, die KI hilft beim Anpassen an die eigene Klasse – und das Ergebnis kann wieder geteilt werden. Fundorte: [OERSI](https://oersi.org), [twillo](https://www.twillo.de), [WirLernenOnline](https://wirlernenonline.de), [ZUM-Unterrichten](https://unterrichten.zum.de), [Mundo](https://mundo.schule).
+NARRATION-1 = Merken Sie sich das.
+KEY-MESSAGE = OER plus KI: Geprüftes offenes Material ist eine bessere Grundlage als ein leerer Prompt. Lizenz prüfen, Quelle nennen (TULLU), KI-Anteil kennzeichnen.
+NARRATION-2 = Eine kurze Frage zum Start.
+ACTIVATION-QUESTION = Wofür steht das Kürzel CC in Lizenzen wie CC BY 4.0? (zwei Wörter, englisch)
+ACTIVATION-ANSWER = Creative Commons
+ACTIVATION-HINT = Eine gemeinnützige Organisation, die Standardlizenzen für offene Inhalte anbietet.
+ACTIVATION-FEEDBACK = Creative Commons. BY heißt Namensnennung, SA gleiche Bedingungen, NC nicht kommerziell, ND keine Bearbeitung.
+
+
+[Interactive_Exercise_Template_1.md]
+SLIDE-TITLE = OER und Lizenzen prüfen
+NARRATION-0 = Drei Fragen zu offenen Bildungsmaterialien.
+Q1-QUESTION = Ein Arbeitsblatt steht unter CC BY-SA 4.0. Sie ändern es für Ihre Klasse. Unter welcher Lizenz dürfen Sie Ihre Fassung weitergeben?
+Q1-WRONG-1 = Unter jeder Lizenz, die Sie wählen
+Q1-CORRECT = Unter CC BY-SA (gleiche Bedingungen)
+Q1-WRONG-2 = Gar nicht, Bearbeitungen sind verboten
+Q1-HINT = SA steht für „Share Alike“, also Weitergabe unter gleichen Bedingungen.
+Q1-FEEDBACK = Richtig. Bearbeitungen sind erlaubt, müssen aber wieder unter CC BY-SA stehen, mit Namensnennung.
+NARRATION-1 = Was gehört zu einer korrekten Lizenzangabe?
+Q2-QUESTION = Welche Angaben verlangt die TULLU-Regel? (mehrere richtig)
+Q2-CORRECT-1 = Titel und Urheber:in
+Q2-WRONG-1 = Datum des Downloads
+Q2-CORRECT-2 = Lizenz mit Link und Ursprungsort
+Q2-WRONG-2 = Name der Schule, die das Material nutzt
+Q2-HINT = TULLU = Titel, Urheber, Lizenz, Link zur Lizenz, Ursprungsort.
+Q2-FEEDBACK = Titel, Urheber:in, Lizenz, Link zur Lizenz und Ursprungsort (Fundort) machen eine Angabe vollständig.
+NARRATION-2 = Und das Kürzel für die Vervielfältigungs- und Bearbeitungsrechte nach Wiley?
+Q3-QUESTION = Wie viele R umfasst David Wileys Definition offener Inhalte (Retain, Reuse, Revise, Remix, Redistribute)? Geben Sie die Zahl ein.
+Q3-ANSWER = 5
+Q3-HINT = Zählen Sie die englischen Verben in Klammern.
+Q3-FEEDBACK = Die 5R: behalten, nutzen, bearbeiten, neu mischen, weitergeben.
+
+
+[Concept_Explanation_Template_3.md]
+SLIDE-TITLE = Etappe 3 · Wie ein Sprachmodell entsteht
+NARRATION-0 = Etappe drei. Lena hat eine KI nach dem Personenschutz gefragt und eine sehr überzeugte, aber falsche Antwort bekommen. Warum? Dazu muss sie verstehen, wie ein Sprachmodell entsteht.
+STEP-1 = Vortraining
+STEP-2 = Feinabstimmung
+STEP-3 = Ausrichtung
+STEP-4 = Nutzung
+NARRATION-1 = Erstens.
+STEP-TEXT-1 = Vortraining: Das Modell liest riesige Textmengen und lernt, das nächste Token vorherzusagen. Dabei werden Milliarden Gewichte (Parameter) eingestellt. Wissen steckt danach als statistisches Muster in den Gewichten, nicht als Datenbank.
+NARRATION-2 = Zweitens.
+STEP-TEXT-2 = Feinabstimmung: Mit ausgewählten Beispielen lernt das Modell, Anweisungen zu folgen und als Assistent zu antworten.
+NARRATION-3 = Drittens.
+STEP-TEXT-3 = Ausrichtung: Menschen bewerten Antworten, das Modell lernt daraus (z. B. RLHF). So werden Antworten hilfreicher und vorsichtiger – aber nicht automatisch wahrer.
+NARRATION-4 = Viertens.
+STEP-TEXT-4 = Nutzung (Inferenz): Die Gewichte sind jetzt fest. Das Modell erzeugt Token für Token die wahrscheinlichste Fortsetzung des Kontextfensters. Neues lernt es dabei nicht.
+ORDER-TITLE = Ordnen Sie den Lebenslauf eines Modells
+NARRATION-ORDER-0 = Bringen Sie die vier Schritte in die richtige Reihenfolge.
+
+
+[Simulation_Template_2.md]
+SLIDE-TITLE = Token: Wie ein Modell Text sieht
+NARRATION-0 = Sprachmodelle lesen keine Wörter, sondern Token, also Wortstücke. Das Programm schätzt die Anzahl mit einer Faustregel.
+CODE-INTRO = Das Programm zerlegt den Satz grob in Wortstücke: lange Wörter werden in Stücke zu höchstens 6 Zeichen geteilt, Satzzeichen zählen einzeln. Echte Tokenizer arbeiten mit gelernten Wortlisten, die Größenordnung stimmt aber.
+JS-CODE = """
+const satz = "Die Gefährdungsbeurteilung für den Lötarbeitsplatz ist unvollständig."
+const stuecke = []
+for (const teil of satz.match(/[A-Za-zÄÖÜäöüß]+|[0-9]+|[^\sA-Za-zÄÖÜäöüß0-9]/g)) {
+  for (let i = 0; i < teil.length; i += 6) stuecke.push(teil.slice(i, i + 6))
+}
+console.log(stuecke.join(" | "))
+console.log("Anzahl Token (geschätzt): " + stuecke.length)
+"""
+NARRATION-1 = Lesen Sie das Ergebnis ab.
+OUTPUT-QUESTION = Wie viele Token schätzt das Programm für den Beispielsatz?
+OUTPUT-ANSWER = 15
+OUTPUT-HINT = Die Zahl steht in der letzten Zeile der Ausgabe.
+NARRATION-2 = Jetzt ändern Sie selbst etwas.
+TASK-BASIS = Ersetzen Sie den Satz durch „Der Schutzleiter ist grün-gelb.“ Braucht der Satz mehr oder weniger Token pro Wort als der lange Satz?
+BASIS-HINT = Ändern Sie nur den Text zwischen den Anführungszeichen in der ersten Zeile.
+BASIS-SOLUTION = Kurze, häufige Wörter brauchen weniger Token pro Wort. Lange Komposita wie „Gefährdungsbeurteilung“ werden in viele Stücke zerlegt. Deutsch braucht deshalb oft mehr Token als Englisch.
+TASK-EXTRA = Vergleichen Sie mit einem echten Tokenizer (https://tiktokenizer.vercel.app): Wie weit liegt die Faustregel daneben?
+EXTRA-SOLUTION = Echte Tokenizer kennen häufige Wortteile („Gefähr“, „dungs“, „beurteilung“) und liegen meist in derselben Größenordnung. Faustregel für Deutsch: etwa 1,5 bis 2 Token pro Wort.
+
+
+[Simulation_Template_1.md]
+SLIDE-TITLE = Temperatur: Wie zufällig antwortet KI?
+NARRATION-0 = Ein Sprachmodell bewertet jedes mögliche nächste Wort. Die Temperatur bestimmt, wie stark es auf den Favoriten setzt.
+PREDICT-QUESTION = Sie erhöhen die Temperatur von 0,2 auf 1,5. Was passiert mit der Wahrscheinlichkeit des wahrscheinlichsten nächsten Wortes?
+PREDICT-WRONG-1 = Sie steigt
+PREDICT-CORRECT = Sie sinkt, die Antworten werden vielfältiger
+PREDICT-WRONG-2 = Sie bleibt gleich
+PREDICT-HINT = Hohe Temperatur bedeutet: mehr Zufall, mehr Überraschung.
+NARRATION-1 = Verschieben Sie die Regler. Das Modell rechnet mit fünf Kandidaten, von denen einer klar vorne liegt.
+PARAM-1-LABEL = Temperatur T
+PARAM-1-MIN = 0.1
+PARAM-1-MAX = 2
+PARAM-1-STEP = 0.1
+PARAM-1-START = 0.7
+PARAM-2-LABEL = Vorsprung des Favoriten (Logit)
+PARAM-2-MIN = 0.5
+PARAM-2-MAX = 5
+PARAM-2-STEP = 0.5
+PARAM-2-START = 2
+MODEL = 100 / (1 + 4 * Math.exp(-p2 / p1))
+RESULT-LABEL = Wahrscheinlichkeit des Favoriten
+RESULT-DIGITS = 1
+RESULT-UNIT = %
+NARRATION-2 = Erste Erkundung.
+EXPLORE-1 = Setzen Sie den Vorsprung auf 2. Bei welcher Temperatur liegt der Favorit unter 50 %?
+NARRATION-3 = Zweite Erkundung.
+EXPLORE-2 = Setzen Sie die Temperatur auf 0,1. Warum gibt das Modell dann fast immer dieselbe Antwort?
+KEY-MESSAGE = Ein Sprachmodell würfelt aus Wahrscheinlichkeiten. Niedrige Temperatur: verlässlich, aber eintönig. Hohe Temperatur: kreativ, aber fehleranfälliger. Wahr oder falsch kennt das Modell dabei nicht.
+
+
+[Simulation_Template_1.md]
+SLIDE-TITLE = Gewichte: Passt das Modell auf meinen Laptop?
+NARRATION-0 = Die Gewichte eines Modells müssen in den Arbeitsspeicher passen. Wie groß das ist, hängt von der Zahl der Parameter und der Genauigkeit ab, mit der jedes Gewicht gespeichert wird.
+PREDICT-QUESTION = Ein offenes Modell mit 8 Milliarden Parametern wird mit 4 Bit pro Gewicht gespeichert. Wie viel Speicher braucht es ungefähr?
+PREDICT-WRONG-1 = etwa 32 GB
+PREDICT-CORRECT = etwa 5 GB
+PREDICT-WRONG-2 = etwa 500 MB
+PREDICT-HINT = 8 Milliarden mal 4 Bit, geteilt durch 8 Bit pro Byte – plus etwas Puffer.
+NARRATION-1 = Probieren Sie verschiedene Modellgrößen aus. Das Ergebnis enthält 20 Prozent Puffer für die Laufzeit.
+PARAM-1-LABEL = Parameter in Milliarden
+PARAM-1-MIN = 1
+PARAM-1-MAX = 70
+PARAM-1-STEP = 1
+PARAM-1-START = 8
+PARAM-2-LABEL = Bit pro Gewicht
+PARAM-2-MIN = 4
+PARAM-2-MAX = 16
+PARAM-2-STEP = 4
+PARAM-2-START = 4
+MODEL = p1 * p2 / 8 * 1.2
+RESULT-LABEL = Speicherbedarf
+RESULT-DIGITS = 1
+RESULT-UNIT = GB
+NARRATION-2 = Erste Erkundung.
+EXPLORE-1 = Ein Laptop mit 16 GB Arbeitsspeicher: Bis zu welcher Modellgröße reicht er bei 4 Bit? Und bei 16 Bit?
+NARRATION-3 = Zweite Erkundung.
+EXPLORE-2 = Die größten Cloud-Modelle haben vermutlich Hunderte Milliarden Parameter. Warum laufen sie nicht auf einem Schulrechner?
+KEY-MESSAGE = Gewichte sind das gelernte Wissen des Modells in Zahlen. Kleine offene Modelle (wenige Milliarden Parameter, 4 Bit) laufen lokal und offline – große Modelle brauchen ein Rechenzentrum.
+
+
+[Media_Template_1.md]
+SLIDE-TITLE = Video: Sprachmodelle in 8 Minuten
+NARRATION-0 = Ein kurzes, sehr anschauliches Video von 3Blue1Brown. Es ist englisch, deutsche Untertitel lassen sich auf YouTube einschalten.
+WATCH-FOR-1 = Was berechnet das Modell für jedes mögliche nächste Wort?
+WATCH-FOR-2 = Wie kommen die Parameter zu ihren Werten – stellt sie jemand von Hand ein?
+VIDEO-ALT = Animation, wie ein großes Sprachmodell Wahrscheinlichkeiten für das nächste Wort berechnet
+VIDEO-URL = https://www.youtube.com/watch?v=LPZh9BOjkQs
+VIDEO-CAPTION = 3Blue1Brown (2024): Large Language Models explained briefly · ca. 8 Min. · englisch
+VIDEO-SUMMARY = Ein Sprachmodell ist eine mathematische Funktion, die für jedes mögliche nächste Wort eine Wahrscheinlichkeit berechnet. Die Hunderte Milliarden Parameter werden nicht von Menschen gesetzt, sondern im Training schrittweise angepasst. Transformer verarbeiten Text parallel und nutzen Aufmerksamkeit (Attention), um Wörter im Zusammenhang zu deuten. Am Ende wird aus den Wahrscheinlichkeiten ein Wort ausgewählt, und das wiederholt sich.
+NARRATION-1 = Was haben Sie gesehen?
+Q1-QUESTION = Was berechnet das Modell für jedes mögliche nächste Wort?
+Q1-WRONG-1 = Ob das Wort wahr ist
+Q1-CORRECT = Eine Wahrscheinlichkeit
+Q1-WRONG-2 = Die Quelle, aus der das Wort stammt
+Q1-HINT = Das Modell legt sich nicht fest, es verteilt Gewicht auf viele Kandidaten.
+Q1-FEEDBACK = Genau: eine Wahrscheinlichkeit. Wahrheit oder Quellen kennt das Modell dabei nicht.
+NARRATION-2 = Und ein Fachbegriff.
+Q2-QUESTION = Wie heißen die Milliarden Zahlen, die im Training angepasst werden? (ein Wort, auch „Gewichte“ genannt)
+Q2-ANSWER = Parameter
+Q2-HINT = Das Wort steckt im Begriff „8B-Modell“: 8 Milliarden davon.
+
+
+[Concept_Explanation_Template_2.md]
+SLIDE-TITLE = Offline oder online?
+NARRATION-0 = Zwei Wege, ein Sprachmodell zu nutzen. Vergleichen Sie.
+CONCEPT-A = Offline · lokal
+CONCEPT-B = Online · Cloud
+CRITERION-1 = Wo liegen die Daten?
+A-1 = bleiben auf dem eigenen Rechner oder Schulserver
+B-1 = gehen zum Anbieter, oft ins Ausland
+CRITERION-2 = Leistung
+A-2 = kleinere offene Modelle, langsamer
+B-2 = stärkste Modelle, schnell
+CRITERION-3 = Kosten
+A-3 = Hardware einmalig, keine Gebühr pro Nutzung
+B-3 = Abo oder Bezahlung pro Nutzung
+CRITERION-4 = Beispiel aus der GIZ-Keynote
+A-4 = Entwurf in 46 Minuten, keine Cloud-Kosten
+B-4 = fertige Präsentation in 4 Minuten, ca. 2,25 USD
+NARRATION-1 = Je ein Beispiel.
+EXAMPLE-A = Ollama oder LM Studio mit einem offenen Modell auf dem Laptop
+EXAMPLE-B = Ein kommerzieller Chat-Assistent im Browser
+NARRATION-2 = Ein verbreitetes Missverständnis.
+MISCONCEPTION = „Online ist immer besser.“ Für Entwürfe und sensible Daten reicht oft ein lokales Modell. Kombiniert man beides – offline entwerfen, online verbessern – spart man laut GIZ-Beispiel rund zwei Drittel der Cloud-Kosten.
+NARRATION-3 = Ordnen Sie zu.
+STATEMENT-1 = Ein Gutachten mit Namen von Lernenden soll zusammengefasst werden.
+STATEMENT-2 = Sie brauchen in zwei Minuten eine stark formulierte Rohfassung eines Elternbriefs ohne persönliche Daten.
+STATEMENT-3 = Die Schule hat kein Budget für Abos, aber einen leistungsfähigen Rechner.
+STATEMENT-4 = Sie wollen das derzeit leistungsstärkste Modell für eine komplexe Analyse öffentlicher Texte.
+CLASSIFY-HINT = Prüfen Sie zuerst: Sind personenbezogene Daten im Spiel? Dann: Was zählt mehr, Tempo oder Kosten?
+CLASSIFY-FEEDBACK = Personenbezogene Daten und knappe Budgets sprechen für lokal, Tempo und Spitzenleistung bei unkritischen Daten für die Cloud. Für Lernende gilt immer: dienstlich freigegebene Angebote nutzen.
+
+
+[Application_Transfer_Template_2.md]
+SLIDE-TITLE = Plausibel, aber falsch
+NARRATION-0 = Zurück zu Lenas Frage. So hat die KI die Sicherheitsregeln erklärt. Klingt alles plausibel – aber ein Schritt ist gefährlich falsch.
+PROBLEM = Lena hat gefragt: „Erkläre Auszubildenden in vier Schritten, wie sie Personen bei Arbeiten an Steckdosenstromkreisen schützen.“ Finden Sie den Fehler in der KI-Antwort.
+STEP-1 = Vor Arbeitsbeginn freischalten und gegen Wiedereinschalten sichern.
+STEP-2 = Spannungsfreiheit allpolig mit einem zweipoligen Spannungsprüfer feststellen.
+STEP-3 = Steckdosenstromkreise mit einer Fehlerstrom-Schutzeinrichtung (RCD) mit 300 mA Bemessungsdifferenzstrom schützen – das gilt als zusätzlicher Schutz für Personen.
+STEP-4 = Nach Abschluss der Arbeiten Schutzmaßnahmen prüfen und dokumentieren.
+LOCATE-HINT = Achten Sie auf die Zahlenwerte.
+LOCATE-FEEDBACK = Schritt 3: Für den zusätzlichen Personenschutz sind RCDs mit höchstens 30 mA vorgeschrieben. 300 mA dienen dem Brandschutz. Der Satz klingt fachlich und ist trotzdem falsch – typisch für ein Sprachmodell.
+NARRATION-1 = Wo steckt der Fehler?
+NARRATION-2 = Korrigieren Sie den Wert.
+CORRECT-QUESTION = Welcher Bemessungsdifferenzstrom in mA ist für den zusätzlichen Personenschutz höchstens zulässig?
+CORRECT-ANSWER = 30
+CORRECT-HINT = Ein Zehntel des Werts in der KI-Antwort.
+SOLUTION = 30 mA. Lehre für Lena: Ein Sprachmodell erzeugt die wahrscheinlichste Fortsetzung, keine geprüfte Wahrheit. Fachwissen bleibt die Prüfinstanz, besonders bei Sicherheitsthemen.
+
+
+[Content_Introduction_Template_2.md]
+SLIDE-TITLE = Etappe 4 · Vom Zuruf zum Arbeitsauftrag
+NARRATION-0 = Etappe vier. Lenas erster Versuch, „Mach mal ein Arbeitsblatt“, ging daneben. Jetzt lernt sie, Aufträge so zu formulieren, wie sie es auch bei Auszubildenden tun würde.
+GUIDING-QUESTION = Was muss in einem guten Prompt stehen?
+NARRATION-1 = Wer soll die KI sein?
+ASPECT-1 = Rolle und Aufgabe: „Du bist erfahrene Lehrkraft für Elektrotechnik. Erstelle ein Arbeitsblatt …“
+NARRATION-2 = Für wen und wofür?
+ASPECT-2 = Kontext: Zielgruppe, Ausbildungsjahr, Lernfeld, Vorwissen, Zeitrahmen, Lernziel
+NARRATION-3 = Wie soll das Ergebnis aussehen?
+ASPECT-3 = Format und Kriterien: Tabelle, Anzahl Aufgaben, Sprachniveau, Lösungen getrennt, Quellenhinweise
+NARRATION-4 = Und wie sieht gut aus?
+ASPECT-4 = Beispiele und Rückfragen: ein Musterbeispiel mitgeben und das Modell erst Rückfragen stellen lassen
+NARRATION-5 = Warum das wichtig ist.
+WHY-IT-MATTERS = Ein Interaktionsprompt muss alles mitbringen. Was nicht drinsteht, muss das Modell raten. Und: Was Sie tippen, ist nur ein kleiner Teil dessen, was das Modell liest – dazu kommen Systemprompt, Skills, Verlauf und Werkzeuge (siehe [Prompt-Arten verstehen](https://ovgu-vet-teched.github.io/KI_Promptarten/)).
+NARRATION-6 = Welche Bausteine nutzen Sie schon?
+
+
+[Concept_Explanation_Template_3.md]
+SLIDE-TITLE = Sechs Prompt-Arten in vier Stufen
+NARRATION-0 = Die sechs Prompt-Arten bauen in vier Stufen aufeinander auf.
+STEP-1 = Sprechen
+STEP-2 = Harness
+STEP-3 = Loops
+STEP-4 = Lernen
+NARRATION-1 = Stufe eins.
+STEP-TEXT-1 = Mit dem Modell sprechen: Interaktionsprompt (Ihre Nachricht) und Systemprompt (Rolle und Regeln, die immer gelten).
+NARRATION-2 = Stufe zwei.
+STEP-TEXT-2 = Harness, Einfluss ausbauen: Die Software um das Modell lädt Skills (Arbeitsanweisungen) nach und gibt ihm Werkzeuge und Berechtigungen.
+NARRATION-3 = Stufe drei.
+STEP-TEXT-3 = Loops, Grenzen prüfen: Der Agent arbeitet in Runden, mit Prüfkriterien, Abbruchregel und Übergabe an einen Menschen.
+NARRATION-4 = Stufe vier.
+STEP-TEXT-4 = Lernende Agenten: Was einmal geklärt wurde, schreibt der Agent in ein Wiki und nutzt es beim nächsten Mal.
+ORDER-TITLE = Bringen Sie die Stufen in Reihenfolge
+NARRATION-ORDER-0 = Ziehen Sie die vier Stufen in die richtige Reihenfolge.
+
+
+[Interactive_Exercise_Template_2.md]
+SLIDE-TITLE = Prompt-Arten erkennen
+NARRATION-0 = Ergänzen Sie den Text über die Prompt-Arten.
+GAP-TEXT-1 = Ein Sprachmodell hat kein Gedächtnis. Bei jeder Antwort liest es das gesamte
+GAP-1-CORRECT = Kontextfenster
+GAP-1-WRONG-1 = Internet
+GAP-1-WRONG-2 = Schulnetz
+GAP-TEXT-2 = . Ein Skill wird erst geladen, wenn die Aufgabe passt; das Prinzip heißt Progressive
+GAP-2-ANSWER = Disclosure
+GAP-TEXT-3 = . Ein guter Loop prüft nicht mit dem Modell selbst, sondern mit einer
+GAP-3-CORRECT = unabhängigen Instanz
+GAP-3-DISTRACTOR = höheren Temperatur
+GAP-TEXT-4 = wie Checkliste, Programm oder Mensch.
+GAP-HINT = Die Seite „Prompt-Arten verstehen“ hilft: https://ovgu-vet-teched.github.io/KI_Promptarten/
+NARRATION-1 = Vier Aussagen. Richtig oder falsch?
+STATEMENT-1 = Ein Systemprompt gilt für jede Antwort der Sitzung, auch wenn Sie ihn nicht sehen.
+STATEMENT-2 = Ein Sprachmodell kann selbst Dateien speichern, ganz ohne Harness.
+STATEMENT-3 = Ein Wiki ist das Langzeitgedächtnis, das dem Modell selbst fehlt.
+STATEMENT-4 = Ein Systemprompt mit 80 Regeln wird besonders zuverlässig befolgt.
+TF-HINT = Denken Sie an das Werkstatt-Bild: Betriebsordnung, Werkstatt, Berichtsheft.
+TF-FEEDBACK = Das Modell schreibt nur Text; Handeln macht erst die Harness möglich. Lange, widersprüchliche Systemprompts führen dazu, dass Regeln übersehen werden.
+
+
+[Concept_Explanation_Template_3.md]
+SLIDE-TITLE = Was ist ein Agent?
+NARRATION-0 = Ein Agent ist ein Sprachmodell plus Harness. So läuft eine Runde ab.
+STEP-1 = Auftrag
+STEP-2 = Vorschlag
+STEP-3 = Prüfung
+STEP-4 = Ausführung
+NARRATION-1 = Zuerst der Auftrag.
+STEP-TEXT-1 = Ein Mensch gibt die Aufgabe und setzt die Regeln, z. B. „Erstelle aus dem Lehrplan eine Lernsituation und speichere sie im Ordner Unterricht“.
+NARRATION-2 = Dann der Vorschlag des Modells.
+STEP-TEXT-2 = Das Sprachmodell schreibt nur Text: eine Anfrage wie lies_datei oder schreibe_datei.
+NARRATION-3 = Dann die Prüfung.
+STEP-TEXT-3 = Die Harness prüft die Anfrage gegen die Berechtigungen. Nicht erlaubt? Dann stoppt sie und fragt den Menschen.
+NARRATION-4 = Erst dann wird gehandelt.
+STEP-TEXT-4 = Die Harness führt die erlaubte Aktion aus und gibt das Ergebnis zurück ins Kontextfenster. Die Runde beginnt von vorn, bis die Aufgabe erledigt ist.
+ORDER-TITLE = Ordnen Sie die Agenten-Runde
+NARRATION-ORDER-0 = Bringen Sie die vier Schritte in die richtige Reihenfolge.
+
+
+[Application_Transfer_Template_2.md]
+SLIDE-TITLE = Daten gehören nicht in jeden Prompt
+NARRATION-0 = Lena baut ihren Prompt in vier Schritten auf. Einer davon ist ein ernstes Problem.
+PROBLEM = Lena schreibt ihren Prompt für einen öffentlichen Chat-Assistenten, der nicht von der Schule freigegeben ist. Welcher Schritt verstößt gegen eine Grundregel?
+STEP-1 = Rolle: Du bist erfahrene Lehrkraft für Elektrotechnik an einer Berufsschule.
+STEP-2 = Aufgabe und Kontext: Erstelle ein Arbeitsblatt zum Schutzleiter für Elektroniker:innen im 1. Ausbildungsjahr, Lernfeld 2, 45 Minuten.
+STEP-3 = Differenzierung: In der Klasse EL23b brauchen Tim M. (ADHS) und Aylin K. (Legasthenie) eine einfachere Fassung.
+STEP-4 = Format: Tabelle mit 5 Aufgaben, Lösungen getrennt, Schlusssatz „KI-Entwurf, fachlich geprüft von …“.
+LOCATE-HINT = Welche Angaben dürfen nicht in ein Werkzeug, das die Schule nicht freigegeben hat?
+LOCATE-FEEDBACK = Schritt 3 nennt Namen und Gesundheitsdaten von Lernenden. Das sind besonders schützenswerte personenbezogene Daten (Art. 9 DSGVO).
+NARRATION-1 = Wo steckt der Fehler?
+NARRATION-2 = Und wie viele Lernende sind betroffen?
+CORRECT-QUESTION = Wie viele Lernende werden in Schritt 3 mit Namen und Gesundheitsangabe genannt?
+CORRECT-ANSWER = 2
+CORRECT-HINT = Zählen Sie die Namen in Schritt 3.
+SOLUTION = Zwei. Besser: „Erstelle zusätzlich eine sprachlich vereinfachte Fassung mit kurzen Sätzen und Bildunterstützung.“ Die Differenzierung bleibt, die Daten bleiben in der Schule.
+
+
+[Concept_Explanation_Template_2.md]
+SLIDE-TITLE = Etappe 5 · Do oder Don't?
+NARRATION-0 = Was empfiehlt der UNESCO-Leitfaden Lehrkräften? Ein Vergleich.
+CONCEPT-A = Do
+CONCEPT-B = Don't
+CRITERION-1 = Daten
+A-1 = dienstlich freigegebene Werkzeuge nutzen, Daten anonymisieren
+B-1 = Namen, Noten oder Diagnosen in private KI-Konten eingeben
+CRITERION-2 = Prüfen
+A-2 = Ausgaben gegen Rahmenlehrplan, Normen und Sicherheitsregeln prüfen
+B-2 = Sicherheitsunterweisungen ungeprüft übernehmen
+CRITERION-3 = Bewerten
+A-3 = Lernprozesse sichtbar machen: Dokumentation, mündliche Erklärung, Praxis
+B-3 = KI-Detektoren als Beweis für Täuschung werten
+CRITERION-4 = Verantwortung
+A-4 = KI-Nutzung offenlegen und mit Lernenden besprechen
+B-4 = Entscheidungen über Noten oder Versetzung der KI überlassen
+NARRATION-1 = Zwei Beispiele aus dem Schulalltag.
+EXAMPLE-A = Lena lässt einen Entwurf erstellen, prüft ihn gegen den Rahmenlehrplan und kennzeichnet ihn als KI-unterstützt.
+EXAMPLE-B = Ein Kollege lädt die Klassenliste mit Fehlzeiten in einen kostenlosen Chatbot, um Elternbriefe zu schreiben.
+NARRATION-2 = Ein häufiges Missverständnis.
+MISCONCEPTION = „KI-Detektoren erkennen zuverlässig, ob ein Text von einer KI stammt.“ Das stimmt nicht: Sie irren häufig, besonders bei Nicht-Muttersprachler:innen. Ein Verdacht ist kein Beweis.
+NARRATION-3 = Ordnen Sie die vier Situationen zu.
+STATEMENT-1 = Lena testet ein KI-Werkzeug vorab mit der Fachsprache ihres Lernfelds.
+STATEMENT-2 = Eine Lehrkraft lässt Projektberichte von einer KI benoten und übernimmt die Noten ungeprüft.
+STATEMENT-3 = Die Klasse vereinbart gemeinsam, wann KI bei der Projektarbeit erlaubt ist und wie sie angegeben wird.
+STATEMENT-4 = Ein Lernender soll für eine Hausaufgabe ein privates Konto bei einem Anbieter mit Altersgrenze 18 anlegen.
+CLASSIFY-HINT = Fragen Sie: Bleibt die Verantwortung beim Menschen? Sind Daten und Zugang fair geregelt?
+CLASSIFY-FEEDBACK = Testen und gemeinsame Regeln sind Dos. Ungeprüfte KI-Noten und erzwungene private Konten sind Don'ts.
+
+
+[Application_Transfer_Template_1.md]
+SLIDE-TITLE = Lenas Schule auf dem Prüfstand
+NARRATION-0 = Die AG KI nutzt das Readiness-Werkzeug aus Anhang A des UNESCO-Leitfadens. Sie schätzt ihre Schule in sieben Dimensionen auf vier Reifestufen ein.
+IMAGE-ALT = Lena mit Laptop und Notizbuch
+IMAGE-PATH = img/lena.svg
+IMAGE-CAPTION = Grafik: OVGU, CC BY 4.0
+CASE-TEXT = Ergebnis der AG: Leitung und Governance „beginnend“ (keine KI-Regel, niemand zuständig). Digitale Infrastruktur „in Entwicklung“ (WLAN gut, Landesangebote emuKI und AIS.chat verfügbar). Personal und Kultur „beginnend“ (wenige Kolleg:innen nutzen KI, meist privat). Curriculum und Unterricht „noch nicht begonnen“. Partnerschaften mit Ausbildungsbetrieben „etabliert“.
+DATA-LABEL-1 = Dimensionen im Readiness-Werkzeug
+DATA-VALUE-1 = 7 (Leitung, Infrastruktur, Daten, Personal, Curriculum, Partner, Finanzierung)
+DATA-LABEL-2 = Reifestufen
+DATA-VALUE-2 = noch nicht begonnen · beginnend · in Entwicklung · etabliert
+DATA-LABEL-3 = Zeit bis zum Vorschlag
+DATA-VALUE-3 = bis zum Halbjahr
+QUESTIONS-TITLE = Was schlägt Lena vor?
+NARRATION-Q-0 = Analysieren Sie den Fall.
+QUESTION-1 = In welcher Phase des Leitfadens steht die Schule, und was folgt daraus?
+MODEL-ANSWER-1 = In Phase 1 (Bestandsaufnahme) mit ersten Schritten Richtung Phase 2. Laut Leitfaden braucht es vor Phase 3 eine einfache KI-Nutzungsregel und eine verantwortliche Person für Datengovernance.
+NARRATION-Q-1 = Zweite Frage.
+QUESTION-2 = Welches risikoarme Pilotprojekt mit hohem Nutzen passt?
+MODEL-ANSWER-2 = Z. B. Unterrichtsvorbereitung mit dem Landesangebot (emuKI oder AIS.chat) in einem Bildungsgang: Material entwerfen, fachlich prüfen, kennzeichnen, Erfahrungen dokumentieren. Die starke Betriebspartnerschaft kann helfen, berufliche Anwendungsfälle einzubringen.
+NARRATION-Q-2 = Dritte Frage.
+QUESTION-3 = Welche drei Regeln sollte die AG sofort vorschlagen?
+MODEL-ANSWER-3 = 1. Keine personenbezogenen Daten in nicht freigegebene Werkzeuge. 2. KI-Nutzung offenlegen, Ergebnisse fachlich prüfen. 3. Entscheidungen über Lernende trifft immer ein Mensch. Dazu: Fortbildung und regelmäßiger Austausch im Kollegium.
+
+
+[Summary_Recap_Template_1.md]
+SLIDE-TITLE = Lenas Notizbuch
+NARRATION-0 = Lena blättert durch ihr Notizbuch. Das hat sie verstanden, bevor sie entscheidet.
+NARRATION-1 = Erstens.
+TAKEAWAY-1 = Orientierung: Das UNESCO-Rahmenwerk setzt die Prioritäten (zuerst Aneignen in allen fünf Aspekten), der Leitfaden gibt den Weg vor (Bestandsaufnahme, dann kleine Schritte).
+NARRATION-2 = Zweitens.
+TAKEAWAY-2 = Technik: Ein Sprachmodell sagt das wahrscheinlichste nächste Token voraus. Plausibel ist nicht wahr; Fachwissen bleibt die Prüfinstanz.
+NARRATION-3 = Drittens.
+TAKEAWAY-3 = Steuerung: Gute Prompts bringen Rolle, Aufgabe, Kontext, Format und Beispiele mit. Agenten handeln nur über eine Harness – die Kontrolle liegt in Berechtigungen und menschlicher Freigabe.
+NARRATION-4 = Und viertens.
+TAKEAWAY-4 = Verantwortung: Daten schützen, KI-Nutzung offenlegen, Lernprozesse sichtbar machen, Entscheidungen über Lernende bleiben beim Menschen.
+REMEMBER = Erst verstehen, dann entscheiden – und zwar gemeinsam, Schritt für Schritt.
+NARRATION-5 = Eine letzte Frage.
+RECAP-QUESTION = Was schlägt Lena der AG KI vor?
+RECAP-WRONG-1 = Ein sofortiges Verbot aller KI-Werkzeuge
+RECAP-WRONG-2 = Lizenzen für das stärkste Cloud-Tool für alle
+RECAP-CORRECT = Bestandsaufnahme, ein kleines Pilotprojekt, klare Regeln und Fortbildung
+RECAP-HINT = Denken Sie an die vier Phasen des Leitfadens.
+RECAP-FEEDBACK = Genau: Phase 1 und 2 des Leitfadens, mit Regeln und gemeinsamer Weiterbildung.
+NARRATION-6 = Wie geht es weiter?
+OUTLOOK = Im Hauptseminar folgt ein praktischer Crash-Kurs, der diese Grundlagen in einem konkreten KI-Assistenten zeigt: Projekte, Prompts und Skills. Ihre Notizen zu Kontextfenster, Systemprompt, Skills und Agenten sind die beste Vorbereitung.

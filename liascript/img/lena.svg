@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Lena, Lehrkraft im Vorbereitungsdienst, am Schreibtisch mit Laptop und Notizbuch">
+  <rect width="480" height="300" rx="18" fill="#f7f6f2"/>
+  <rect x="30" y="228" width="420" height="14" rx="4" fill="#d9d6cc"/>
+  <circle cx="160" cy="96" r="38" fill="#f0c8a8"/>
+  <path d="M120 92c0-34 22-52 42-52s42 16 40 50c-8-14-22-22-40-22s-32 10-42 24z" fill="#5b3a29"/>
+  <path d="M104 228c0-50 24-82 56-82s56 32 56 82z" fill="#0b6f6a"/>
+  <rect x="236" y="168" width="128" height="60" rx="6" fill="#1d2321"/>
+  <rect x="244" y="175" width="112" height="44" rx="3" fill="#d6ebe8"/>
+  <path d="M226 228h148l-10 10H236z" fill="#5b6461"/>
+  <text x="300" y="201" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#0b6f6a">KI?</text>
+  <rect x="384" y="196" width="50" height="32" rx="3" fill="#f6e3d2" stroke="#b4560a"/>
+  <path d="M392 206h34M392 214h28M392 222h20" stroke="#b4560a" stroke-width="2"/>
+  <g font-family="sans-serif" font-size="14" fill="#1d2321">
+    <rect x="252" y="40" width="200" height="86" rx="14" fill="#fff" stroke="#d9d6cc"/>
+    <path d="M268 126l-14 22 32-22z" fill="#fff" stroke="#d9d6cc"/>
+    <text x="268" y="70">Was muss ich verstehen,</text>
+    <text x="268" y="92">bevor ich über KI</text>
+    <text x="268" y="114">entscheide?</text>
+  </g>
+</svg>

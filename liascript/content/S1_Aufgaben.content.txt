@@ -1,0 +1,232 @@
+# Sitzung 1 (Mo 07.12.2026, 8:30–10:45) · Aufgaben zur Präsentation „KI verstehen“
+# Build:  python3 tools/build.py            (übersetzt danach die festen Template-Beschriftungen ins Deutsche)
+# Website: https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/sitzung-1.html
+
+[course]
+AUTHOR = Hannes Tegelbeckers
+EMAIL = OVGU Magdeburg · Ingenieurpädagogik und Didaktik der technischen Bildung
+COURSE-TITLE = KI verstehen – Aufgaben zu Sitzung 1
+COURSE-SUBTITLE = Hauptseminar Referendariat · Montag, 07.12.2026, 8:30–10:45 · Begleitend zur [Präsentation (Website)](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/sitzung-1.html)
+COURSE-DESCRIPTION = Aufgaben zur ersten Sitzung der KI-Einführung im Referendariat (Rahmenwerke, Literatur, OER, Funktionsweise von Sprachmodellen).
+VERSION = 1.0.0
+LANGUAGE = de
+NARRATOR = Deutsch Female
+
+
+[Introduction_Template_2.md]
+SLIDE-TITLE = KI verstehen, bevor wir entscheiden
+NARRATION-0 = Willkommen zur ersten Sitzung der KI-Einführung im Hauptseminar.
+SUBTITLE = Sitzung 1 von 2 · Montag, 07.12.2026 · 8:30–10:45 Uhr
+NARRATION-1 = Für wen ist diese Sitzung?
+WHO = Lehrkräfte im Vorbereitungsdienst an berufsbildenden Schulen, mit und ohne KI-Erfahrung
+NARRATION-2 = Worum geht es?
+WHAT = Rahmenwerke, Orientierungsliteratur, Open Educational Resources und wie ein Sprachmodell funktioniert
+NARRATION-3 = Warum ist das wichtig?
+WHY = Lernende nutzen KI längst. Bevor wir über Regeln und Einsatz entscheiden, müssen wir verstehen, was diese Werkzeuge können und was nicht.
+NARRATION-4 = Wie arbeiten wir?
+HOW = Kurze Inputs auf der [Website](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/sitzung-1.html), dazwischen die Aufgaben auf diesen Seiten. Ihre Antworten bleiben in Ihrem Browser.
+NARRATION-5 = Zum Einstieg: ein Wort.
+TOPIC = Künstliche Intelligenz im Unterricht
+
+
+[Overview_Course_Template_3.md]
+SLIDE-TITLE = Was Sie heute mitnehmen
+NARRATION-0 = Am Ende der Sitzung können Sie drei Dinge.
+OBJECTIVE-1 = Rahmenwerke nutzen, um eigene Lernprioritäten zu KI zu setzen
+OBJECTIVE-2 = OER finden, Lizenzen prüfen und KI-Material korrekt kennzeichnen
+OBJECTIVE-3 = erklären, wie ein Sprachmodell Text erzeugt und warum es irren kann
+NARRATION-1 = Der Aufwand ist überschaubar.
+WORKLOAD = 135 Minuten heute, dazu optional das Selbstlernmodul (Teil 1–4, ca. 60 Minuten).
+ASSESSMENT = Keine Bewertung. Das Exit-Ticket am Ende hilft Ihnen und mir, den Stand zu sehen.
+CHECK-TITLE = Wo stehen Sie?
+NARRATION-CHECK-0 = Schätzen Sie sich ehrlich ein. Niemand außer Ihnen sieht das Ergebnis.
+NARRATION-CHECK-1 = Und was erwarten Sie?
+
+
+[Content_Introduction_Template_2.md]
+SLIDE-TITLE = Aufgabe 1 · Ihr KI-Kompass
+NARRATION-0 = Bevor wir Werkzeuge anschauen, brauchen wir einen Kompass. Er sagt uns, was wir als Lehrkraft können sollten.
+GUIDING-QUESTION = Woher weiß ich, was ich über KI wissen muss?
+NARRATION-1 = Das UNESCO-Kompetenzrahmenwerk für Lehrkräfte hat fünf Aspekte.
+ASPECT-1 = Menschenzentrierte Haltung (Human-centred mindset): Der Mensch entscheidet, nicht das Werkzeug.
+NARRATION-2 = Zweitens die Ethik.
+ASPECT-2 = Ethik der KI: Datenschutz, Fairness, Transparenz, Nachhaltigkeit.
+NARRATION-3 = Drittens die Grundlagen.
+ASPECT-3 = KI-Grundlagen und Anwendungen: wie KI funktioniert und welche Werkzeuge es gibt.
+NARRATION-4 = Viertens die Pädagogik, fünftens die eigene Professionalisierung.
+ASPECT-4 = KI-Pädagogik und KI für die eigene berufliche Entwicklung.
+NARRATION-5 = Darum ist das wichtig.
+WHY-IT-MATTERS = Jeder Aspekt hat drei Stufen: Aneignen (Acquire), Vertiefen (Deepen), Gestalten (Create). Priorität für den Start hat die Stufe Aneignen in allen fünf Aspekten – nicht das neueste Werkzeug. Details auf der [Website](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/sitzung-1.html#cft).
+NARRATION-6 = Markieren Sie, womit Sie sich schon sicher fühlen.
+
+
+[Interactive_Exercise_Template_2.md]
+SLIDE-TITLE = Aufgabe 2 · Rahmen und Regeln
+NARRATION-0 = Wer regelt was? Ergänzen Sie den Text.
+GAP-TEXT-1 = Das UNESCO-Rahmenwerk für Lehrkräfte ordnet 15 Kompetenzen in fünf Aspekte und
+GAP-1-CORRECT = drei Stufen
+GAP-1-WRONG-1 = zwei Stufen
+GAP-1-WRONG-2 = fünf Stufen
+GAP-TEXT-2 = . Seit Februar 2025 verlangt Artikel
+GAP-2-ANSWER = 4
+GAP-TEXT-3 = der europäischen KI-Verordnung, dass Organisationen, die KI einsetzen, für ausreichende KI-Kompetenz ihres Personals sorgen. Die Kultusministerkonferenz empfiehlt 2024 einen
+GAP-3-CORRECT = kritisch-konstruktiven
+GAP-3-DISTRACTOR = verbietenden
+GAP-TEXT-4 = Umgang mit KI in der Schule.
+GAP-HINT = Die Folien „UNESCO-Rahmenwerk“ und „Wer regelt was?“ auf der Website helfen.
+NARRATION-1 = Nun vier Aussagen zum UNESCO-Leitfaden für berufsbildende Einrichtungen.
+STATEMENT-1 = Laut UNESCO-Leitfaden bleibt die Lehrkraft die wichtigste pädagogische Entscheidungsinstanz.
+STATEMENT-2 = Der Leitfaden empfiehlt, KI möglichst gleichzeitig in allen Bereichen einer Schule einzuführen.
+STATEMENT-3 = Jedes KI-Werkzeug sollte sich durch seinen Beitrag zu einem konkreten Lernziel begründen lassen.
+STATEMENT-4 = Wenn eine KI eine Note vorschlägt, trägt die KI die Verantwortung für die Entscheidung.
+TF-HINT = Denken Sie an die fünf Kernprinzipien und an das Phasenmodell des Leitfadens.
+TF-FEEDBACK = Der Leitfaden setzt auf menschliche Verantwortung, pädagogische Zweckbindung und eine schrittweise Einführung in vier Phasen.
+
+
+[Interactive_Exercise_Template_1.md]
+SLIDE-TITLE = Aufgabe 3 · OER und Lizenzen
+NARRATION-0 = Drei Fragen zu offenen Bildungsmaterialien.
+Q1-QUESTION = Ein Arbeitsblatt steht unter CC BY-SA 4.0. Sie ändern es für Ihre Klasse. Unter welcher Lizenz dürfen Sie Ihre Fassung weitergeben?
+Q1-WRONG-1 = Unter jeder Lizenz, die Sie wählen
+Q1-CORRECT = Unter CC BY-SA (gleiche Bedingungen)
+Q1-WRONG-2 = Gar nicht, Bearbeitungen sind verboten
+Q1-HINT = SA steht für „Share Alike“, also Weitergabe unter gleichen Bedingungen.
+Q1-FEEDBACK = Richtig. Bearbeitungen sind erlaubt, müssen aber wieder unter CC BY-SA stehen, mit Namensnennung.
+NARRATION-1 = Was gehört zu einer korrekten Lizenzangabe?
+Q2-QUESTION = Welche Angaben verlangt die TULLU-Regel? (mehrere richtig)
+Q2-CORRECT-1 = Titel und Urheber:in
+Q2-WRONG-1 = Datum des Downloads
+Q2-CORRECT-2 = Lizenz mit Link und Ursprungsort
+Q2-WRONG-2 = Name der Schule, die das Material nutzt
+Q2-HINT = TULLU = Titel, Urheber, Lizenz, Link zur Lizenz, Ursprungsort.
+Q2-FEEDBACK = Titel, Urheber:in, Lizenz, Link zur Lizenz und Ursprungsort (Fundort) machen eine Angabe vollständig.
+NARRATION-2 = Und das Kürzel für die Vervielfältigungs- und Bearbeitungsrechte nach Wiley?
+Q3-QUESTION = Wie viele R umfasst David Wileys Definition offener Inhalte (Retain, Reuse, Revise, Remix, Redistribute)? Geben Sie die Zahl ein.
+Q3-ANSWER = 5
+Q3-HINT = Zählen Sie die englischen Verben in Klammern.
+Q3-FEEDBACK = Die 5R: behalten, nutzen, bearbeiten, neu mischen, weitergeben.
+
+
+[Simulation_Template_1.md]
+SLIDE-TITLE = Aufgabe 4 · Temperatur und Zufall
+NARRATION-0 = Ein Sprachmodell bewertet jedes mögliche nächste Wort. Die Temperatur bestimmt, wie stark es auf den Favoriten setzt.
+PREDICT-QUESTION = Sie erhöhen die Temperatur von 0,2 auf 1,5. Was passiert mit der Wahrscheinlichkeit des wahrscheinlichsten nächsten Wortes?
+PREDICT-WRONG-1 = Sie steigt
+PREDICT-CORRECT = Sie sinkt, die Antworten werden vielfältiger
+PREDICT-WRONG-2 = Sie bleibt gleich
+PREDICT-HINT = Hohe Temperatur bedeutet: mehr Zufall, mehr Überraschung.
+NARRATION-1 = Verschieben Sie die Regler. Das Modell rechnet mit fünf Kandidaten, von denen einer klar vorne liegt.
+PARAM-1-LABEL = Temperatur T
+PARAM-1-MIN = 0.1
+PARAM-1-MAX = 2
+PARAM-1-STEP = 0.1
+PARAM-1-START = 0.7
+PARAM-2-LABEL = Vorsprung des Favoriten (Logit)
+PARAM-2-MIN = 0.5
+PARAM-2-MAX = 5
+PARAM-2-STEP = 0.5
+PARAM-2-START = 2
+MODEL = 100 / (1 + 4 * Math.exp(-p2 / p1))
+RESULT-LABEL = Wahrscheinlichkeit des Favoriten
+RESULT-DIGITS = 1
+RESULT-UNIT = %
+NARRATION-2 = Erste Erkundung.
+EXPLORE-1 = Setzen Sie den Vorsprung auf 2. Bei welcher Temperatur liegt der Favorit unter 50 %?
+NARRATION-3 = Zweite Erkundung.
+EXPLORE-2 = Setzen Sie die Temperatur auf 0,1. Warum gibt das Modell dann fast immer dieselbe Antwort?
+KEY-MESSAGE = Ein Sprachmodell würfelt aus Wahrscheinlichkeiten. Niedrige Temperatur: verlässlich, aber eintönig. Hohe Temperatur: kreativ, aber fehleranfälliger. Wahr oder falsch kennt das Modell dabei nicht.
+
+
+[Simulation_Template_2.md]
+SLIDE-TITLE = Aufgabe 5 · Wie viele Token?
+NARRATION-0 = Sprachmodelle lesen keine Wörter, sondern Token, also Wortstücke. Das Programm schätzt die Anzahl mit einer Faustregel.
+CODE-INTRO = Das Programm zerlegt den Satz grob in Wortstücke: lange Wörter werden in Stücke zu höchstens 6 Zeichen geteilt, Satzzeichen zählen einzeln. Echte Tokenizer arbeiten mit gelernten Wortlisten, die Größenordnung stimmt aber.
+JS-CODE = """
+const satz = "Die Gefährdungsbeurteilung für den Lötarbeitsplatz ist unvollständig."
+const stuecke = []
+for (const teil of satz.match(/[A-Za-zÄÖÜäöüß]+|[0-9]+|[^\sA-Za-zÄÖÜäöüß0-9]/g)) {
+  for (let i = 0; i < teil.length; i += 6) stuecke.push(teil.slice(i, i + 6))
+}
+console.log(stuecke.join(" | "))
+console.log("Anzahl Token (geschätzt): " + stuecke.length)
+"""
+NARRATION-1 = Lesen Sie das Ergebnis ab.
+OUTPUT-QUESTION = Wie viele Token schätzt das Programm für den Beispielsatz?
+OUTPUT-ANSWER = 15
+OUTPUT-HINT = Die Zahl steht in der letzten Zeile der Ausgabe.
+NARRATION-2 = Jetzt ändern Sie selbst etwas.
+TASK-BASIS = Ersetzen Sie den Satz durch „Der Schutzleiter ist grün-gelb.“ Braucht der Satz mehr oder weniger Token pro Wort als der lange Satz?
+BASIS-HINT = Ändern Sie nur den Text zwischen den Anführungszeichen in der ersten Zeile.
+BASIS-SOLUTION = Kurze, häufige Wörter brauchen weniger Token pro Wort. Lange Komposita wie „Gefährdungsbeurteilung“ werden in viele Stücke zerlegt. Deutsch braucht deshalb oft mehr Token als Englisch.
+TASK-EXTRA = Vergleichen Sie mit einem echten Tokenizer (https://tiktokenizer.vercel.app): Wie weit liegt die Faustregel daneben?
+EXTRA-SOLUTION = Echte Tokenizer kennen häufige Wortteile („Gefähr“, „dungs“, „beurteilung“) und liegen meist in derselben Größenordnung. Faustregel für Deutsch: etwa 1,5 bis 2 Token pro Wort.
+
+
+[Media_Template_3.md]
+SLIDE-TITLE = Aufgabe 6 · Station: Transformer Explainer
+NARRATION-0 = Hier sehen Sie ein echtes, kleines Sprachmodell bei der Arbeit, direkt im Browser.
+EMBED-URL = https://poloclub.github.io/transformer-explainer/
+EMBED-TITLE = Transformer Explainer (Polo Club, Georgia Tech) · GPT-2 im Browser
+NARRATION-1 = Erste Aufgabe.
+TASK-1 = Tippen Sie einen eigenen Satzanfang ein (Englisch funktioniert am besten) und beobachten Sie die Liste der wahrscheinlichsten nächsten Token rechts. Ändern Sie dann die Temperatur.
+NARRATION-2 = Zweite Aufgabe.
+TASK-2 = Wie viele Transformer-Blöcke hat das gezeigte Modell (GPT-2 small)? Die Zahl steht an der Blockdarstellung in der Mitte.
+MEASURE-ANSWER = 12
+MEASURE-HINT = Suchen Sie die Angabe „Transformer Block … of …“ bzw. die gestapelten Blöcke in der Mitte.
+MEASURE-FEEDBACK = GPT-2 small hat 12 Blöcke. Heutige große Modelle haben ein Vielfaches davon, das Prinzip ist aber gleich: Text rein, Wahrscheinlichkeiten für das nächste Token raus.
+NARRATION-3 = Halten Sie Ihre Beobachtung fest.
+CONCLUSION-QUESTION = Was hat Sie überrascht? Was bedeutet das für die Verlässlichkeit von KI-Antworten im Unterricht?
+
+
+[Concept_Explanation_Template_2.md]
+SLIDE-TITLE = Aufgabe 7 · Offline oder online?
+NARRATION-0 = Zwei Wege, ein Sprachmodell zu nutzen. Vergleichen Sie.
+CONCEPT-A = Offline · lokal
+CONCEPT-B = Online · Cloud
+CRITERION-1 = Wo liegen die Daten?
+A-1 = bleiben auf dem eigenen Rechner oder Schulserver
+B-1 = gehen zum Anbieter, oft ins Ausland
+CRITERION-2 = Leistung
+A-2 = kleinere offene Modelle, langsamer
+B-2 = stärkste Modelle, schnell
+CRITERION-3 = Kosten
+A-3 = Hardware einmalig, keine Gebühr pro Nutzung
+B-3 = Abo oder Bezahlung pro Nutzung
+CRITERION-4 = Beispiel aus der GIZ-Keynote
+A-4 = Entwurf in 46 Minuten, keine Cloud-Kosten
+B-4 = fertige Präsentation in 4 Minuten, ca. 2,25 USD
+NARRATION-1 = Je ein Beispiel.
+EXAMPLE-A = Ollama oder LM Studio mit einem offenen Modell auf dem Laptop
+EXAMPLE-B = Ein kommerzieller Chat-Assistent im Browser
+NARRATION-2 = Ein verbreitetes Missverständnis.
+MISCONCEPTION = „Online ist immer besser.“ Für Entwürfe und sensible Daten reicht oft ein lokales Modell. Kombiniert man beides – offline entwerfen, online verbessern – spart man laut GIZ-Beispiel rund zwei Drittel der Cloud-Kosten.
+NARRATION-3 = Ordnen Sie zu.
+STATEMENT-1 = Ein Gutachten mit Namen von Lernenden soll zusammengefasst werden.
+STATEMENT-2 = Sie brauchen in zwei Minuten eine stark formulierte Rohfassung eines Elternbriefs ohne persönliche Daten.
+STATEMENT-3 = Die Schule hat kein Budget für Abos, aber einen leistungsfähigen Rechner.
+STATEMENT-4 = Sie wollen das derzeit leistungsstärkste Modell für eine komplexe Analyse öffentlicher Texte.
+CLASSIFY-HINT = Prüfen Sie zuerst: Sind personenbezogene Daten im Spiel? Dann: Was zählt mehr, Tempo oder Kosten?
+CLASSIFY-FEEDBACK = Personenbezogene Daten und knappe Budgets sprechen für lokal, Tempo und Spitzenleistung bei unkritischen Daten für die Cloud. Für Lernende gilt immer: dienstlich freigegebene Angebote nutzen.
+
+
+[Summary_Recap_Template_2.md]
+SLIDE-TITLE = Exit-Ticket Sitzung 1
+NARRATION-0 = Zum Schluss drei kurze Fragen, eine pro Lernziel.
+OBJECTIVE-1 = Rahmenwerke nutzen
+Q1-QUESTION = Womit sollten Sie laut UNESCO-Rahmenwerk beim Aufbau Ihrer KI-Kompetenz beginnen?
+Q1-CORRECT = Mit der Stufe Aneignen in allen fünf Aspekten
+Q1-WRONG-1 = Mit dem neuesten KI-Werkzeug
+Q1-WRONG-2 = Mit der Stufe Gestalten im Aspekt Pädagogik
+Q1-HINT = Erst die Breite, dann die Tiefe.
+NARRATION-1 = Zweites Lernziel.
+OBJECTIVE-2 = OER und KI-Material kennzeichnen
+Q2-QUESTION = Was gehört auf ein Arbeitsblatt, das Sie mit KI-Hilfe aus einem CC-BY-Material erstellt haben?
+Q2-CORRECT-1 = Die Angabe des Ursprungsmaterials nach TULLU
+Q2-WRONG-1 = Nichts, KI-Ausgaben sind immer gemeinfrei
+Q2-CORRECT-2 = Ein Hinweis, dass KI beim Erstellen geholfen hat
+Q2-HINT = Transparenz gilt für beide Quellen: Material und Werkzeug.
+NARRATION-2 = Drittes Lernziel.
+OBJECTIVE-3 = Funktionsweise erklären
+Q3-QUESTION = Ein Sprachmodell sagt immer das wahrscheinlichste nächste … voraus. Ergänzen Sie das Wort.
+Q3-ANSWER = Token
+Q3-HINT = Es ist ein Wortstück, keine Silbe und kein ganzer Satz.

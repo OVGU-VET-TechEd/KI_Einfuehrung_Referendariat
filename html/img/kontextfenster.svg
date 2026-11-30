@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Das Kontextfenster: Systemprompt, Skill, Wiki, bisheriger Verlauf und die eigene Nachricht liegen übereinander, darunter das Sprachmodell">
+  <rect width="480" height="300" rx="18" fill="#f7f6f2"/>
+  <rect x="40" y="18" width="400" height="210" rx="12" fill="#fff" stroke="#5b6461" stroke-dasharray="6 4"/>
+  <text x="56" y="40" font-family="sans-serif" font-size="13" font-weight="700" fill="#5b6461">Kontextfenster: das liest das Modell</text>
+  <g font-family="sans-serif" font-size="13">
+    <rect x="56" y="52" width="368" height="28" rx="6" fill="#f5ebf0"/><text x="68" y="71" fill="#7a003f">📋 Systemprompt · Rolle und Regeln</text>
+    <rect x="56" y="86" width="368" height="28" rx="6" fill="#e3f3f1"/><text x="68" y="105" fill="#00796b">📚 Skill · passende Arbeitsanweisung</text>
+    <rect x="56" y="120" width="368" height="28" rx="6" fill="#efe8f6"/><text x="68" y="139" fill="#6a3d9a">📓 Wiki · gespeichertes Wissen</text>
+    <rect x="56" y="154" width="368" height="28" rx="6" fill="#eceeef"/><text x="68" y="173" fill="#3e3f40">… bisheriger Gesprächsverlauf …</text>
+    <rect x="56" y="188" width="368" height="28" rx="6" fill="#e8f0fb"/><text x="68" y="207" fill="#1565c0">🗣️ Interaktionsprompt · Ihre Nachricht</text>
+  </g>
+  <path d="M240 230v18" stroke="#5b6461" stroke-width="2"/><path d="M233 242l7 10 7-10z" fill="#5b6461"/>
+  <rect x="140" y="254" width="200" height="34" rx="17" fill="#0b6f6a"/>
+  <text x="240" y="276" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#fff">Sprachmodell: nächstes Token</text>
+</svg>

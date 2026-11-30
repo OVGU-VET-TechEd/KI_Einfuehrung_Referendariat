@@ -1,0 +1,227 @@
+# Sitzung 2 (Mo 14.12.2026, 8:30–10:45) · Aufgaben zur Präsentation „KI anwenden“
+# Build:  python3 tools/build.py
+# Website: https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/sitzung-2.html
+# Prompt-Arten: Inhalte aus https://ovgu-vet-teched.github.io/KI_Promptarten/ (CC BY 4.0)
+
+[course]
+AUTHOR = Hannes Tegelbeckers
+EMAIL = OVGU Magdeburg · Ingenieurpädagogik und Didaktik der technischen Bildung
+COURSE-TITLE = KI anwenden – Aufgaben zu Sitzung 2
+COURSE-SUBTITLE = Hauptseminar Referendariat · Montag, 14.12.2026, 8:30–10:45 · Begleitend zur [Präsentation (Website)](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/sitzung-2.html)
+COURSE-DESCRIPTION = Aufgaben zur zweiten Sitzung der KI-Einführung im Referendariat (Prompting, Prompt-Arten, Agenten, Dos and Donts, Werkzeuge).
+VERSION = 1.0.0
+LANGUAGE = de
+NARRATOR = Deutsch Female
+
+
+[Introduction_Template_3.md]
+SLIDE-TITLE = Mach mal ein Arbeitsblatt
+NARRATION-0 = Montagabend. Lena, Lehrkraft im Vorbereitungsdienst, braucht für morgen ein Arbeitsblatt zum Schutzleiter.
+IMAGE-ALT = Skizze eines Arbeitsblatts mit einer Sprechblase: Mach mal ein Arbeitsblatt
+IMAGE-PATH = img/arbeitsblatt.svg
+IMAGE-CAPTION = Grafik: OVGU, CC BY 4.0
+CASE-TEXT = Lena tippt in den Chat: „Mach mal ein Arbeitsblatt zum Schutzleiter.“ Die Antwort kommt in Sekunden: zwei Seiten Fließtext, Aufgaben für die Mittelstufe, eine Norm, die es nicht gibt, und keine Lösungen.
+NARRATION-1 = Die Frage für heute.
+GUIDING-QUESTION = Was muss ich der KI sagen – und was liest das Modell eigentlich alles, bevor es antwortet?
+NARRATION-2 = Was meinen Sie?
+PREDICT-QUESTION = Warum ist das Ergebnis so beliebig?
+PREDICT-CORRECT = Dem Prompt fehlen Zielgruppe, Kontext, Format und Qualitätskriterien
+PREDICT-WRONG-1 = Das Modell ist für Elektrotechnik nicht geeignet
+PREDICT-WRONG-2 = Arbeitsblätter kann KI grundsätzlich nicht erstellen
+PREDICT-HINT = Was weiß das Modell über Lenas Klasse, ihr Lernfeld und ihre Erwartungen?
+PREDICT-FEEDBACK = Genau. Was nicht im Prompt steht, muss das Modell raten.
+NARRATION-3 = So ging es weiter.
+OUTCOME = Lena schreibt den Auftrag neu: mit Rolle, Aufgabe, Kontext, Format und einem Beispiel. Das Ergebnis ist brauchbar – aber erst, nachdem sie die erfundene Norm gefunden und gestrichen hat.
+
+
+[Interactive_Exercise_Template_1.md]
+SLIDE-TITLE = Aufgabe 1 · Bausteine eines guten Prompts
+NARRATION-0 = Drei Fragen zu den Bausteinen eines Interaktionsprompts.
+Q1-QUESTION = Welcher Baustein fehlt in „Erstelle 5 Quizfragen zum Schutzleiter, Multiple Choice, eine richtige Antwort“ vor allem?
+Q1-WRONG-1 = Format
+Q1-CORRECT = Zielgruppe und Kontext
+Q1-WRONG-2 = Aufgabe
+Q1-HINT = Für wen sind die Fragen? Welches Ausbildungsjahr, welches Lernfeld?
+Q1-FEEDBACK = Format und Aufgabe sind da. Es fehlt, für wen die Fragen sind: z. B. Elektroniker:innen im 1. Ausbildungsjahr, Lernfeld 2.
+NARRATION-1 = Zweite Frage, mehrere Antworten sind richtig.
+Q2-QUESTION = Welche Techniken verbessern Antworten nachweislich häufig? (mehrere richtig)
+Q2-CORRECT-1 = Ein Beispiel für das gewünschte Ergebnis mitgeben
+Q2-WRONG-1 = Den Prompt möglichst kurz halten
+Q2-CORRECT-2 = Das Modell zuerst Rückfragen stellen lassen
+Q2-WRONG-2 = Höflichkeitsformeln weglassen, damit das Modell schneller ist
+Q2-HINT = Beispiele (Few-Shot) und Rückfragen liefern dem Modell fehlenden Kontext.
+Q2-FEEDBACK = Beispiele zeigen das Ziel, Rückfragen schließen Lücken. Kürze allein hilft nicht, Höflichkeit schadet nicht.
+NARRATION-2 = Und ein Fachbegriff.
+Q3-QUESTION = Wie heißt der Prompt, der vor dem ganzen Gespräch steht und Rolle und Regeln festlegt? (ein Wort)
+Q3-ANSWER = Systemprompt
+Q3-HINT = Er gilt für jede Antwort der Sitzung, Sie sehen ihn meist nicht.
+Q3-FEEDBACK = Der Systemprompt legt fest, wer das Modell sein soll und welche Regeln immer gelten.
+
+
+[Application_Transfer_Template_2.md]
+SLIDE-TITLE = Aufgabe 2 · Finden Sie den Fehler
+NARRATION-0 = Lena baut ihren Prompt in vier Schritten auf. Einer davon ist ein ernstes Problem.
+PROBLEM = Lena schreibt ihren Prompt für einen öffentlichen Chat-Assistenten, der nicht von der Schule freigegeben ist. Welcher Schritt verstößt gegen eine Grundregel?
+STEP-1 = Rolle: Du bist erfahrene Lehrkraft für Elektrotechnik an einer Berufsschule.
+STEP-2 = Aufgabe und Kontext: Erstelle ein Arbeitsblatt zum Schutzleiter für Elektroniker:innen im 1. Ausbildungsjahr, Lernfeld 2, 45 Minuten.
+STEP-3 = Differenzierung: In der Klasse EL23b brauchen Tim M. (ADHS) und Aylin K. (Legasthenie) eine einfachere Fassung.
+STEP-4 = Format: Tabelle mit 5 Aufgaben, Lösungen getrennt, Schlusssatz „KI-Entwurf, fachlich geprüft von …“.
+LOCATE-HINT = Welche Angaben dürfen nicht in ein Werkzeug, das die Schule nicht freigegeben hat?
+LOCATE-FEEDBACK = Schritt 3 nennt Namen und Gesundheitsdaten von Lernenden. Das sind besonders schützenswerte personenbezogene Daten (Art. 9 DSGVO).
+NARRATION-1 = Wo steckt der Fehler?
+NARRATION-2 = Und wie viele Lernende sind betroffen?
+CORRECT-QUESTION = Wie viele Lernende werden in Schritt 3 mit Namen und Gesundheitsangabe genannt?
+CORRECT-ANSWER = 2
+CORRECT-HINT = Zählen Sie die Namen in Schritt 3.
+SOLUTION = Zwei. Besser: „Erstelle zusätzlich eine sprachlich vereinfachte Fassung mit kurzen Sätzen und Bildunterstützung.“ Die Differenzierung bleibt, die Daten bleiben in der Schule.
+
+
+[Concept_Explanation_Template_3.md]
+SLIDE-TITLE = Aufgabe 3 · Vom Chat zum lernenden Agenten
+NARRATION-0 = Die sechs Prompt-Arten bauen in vier Stufen aufeinander auf.
+STEP-1 = Sprechen
+STEP-2 = Harness
+STEP-3 = Loops
+STEP-4 = Lernen
+NARRATION-1 = Stufe eins.
+STEP-TEXT-1 = Mit dem Modell sprechen: Interaktionsprompt (Ihre Nachricht) und Systemprompt (Rolle und Regeln, die immer gelten).
+NARRATION-2 = Stufe zwei.
+STEP-TEXT-2 = Harness, Einfluss ausbauen: Die Software um das Modell lädt Skills (Arbeitsanweisungen) nach und gibt ihm Werkzeuge und Berechtigungen.
+NARRATION-3 = Stufe drei.
+STEP-TEXT-3 = Loops, Grenzen prüfen: Der Agent arbeitet in Runden, mit Prüfkriterien, Abbruchregel und Übergabe an einen Menschen.
+NARRATION-4 = Stufe vier.
+STEP-TEXT-4 = Lernende Agenten: Was einmal geklärt wurde, schreibt der Agent in ein Wiki und nutzt es beim nächsten Mal.
+ORDER-TITLE = Bringen Sie die Stufen in Reihenfolge
+NARRATION-ORDER-0 = Ziehen Sie die vier Stufen in die richtige Reihenfolge.
+
+
+[Interactive_Exercise_Template_2.md]
+SLIDE-TITLE = Aufgabe 4 · Prompt-Arten erkennen
+NARRATION-0 = Ergänzen Sie den Text über die Prompt-Arten.
+GAP-TEXT-1 = Ein Sprachmodell hat kein Gedächtnis. Bei jeder Antwort liest es das gesamte
+GAP-1-CORRECT = Kontextfenster
+GAP-1-WRONG-1 = Internet
+GAP-1-WRONG-2 = Schulnetz
+GAP-TEXT-2 = . Ein Skill wird erst geladen, wenn die Aufgabe passt; das Prinzip heißt Progressive
+GAP-2-ANSWER = Disclosure
+GAP-TEXT-3 = . Ein guter Loop prüft nicht mit dem Modell selbst, sondern mit einer
+GAP-3-CORRECT = unabhängigen Instanz
+GAP-3-DISTRACTOR = höheren Temperatur
+GAP-TEXT-4 = wie Checkliste, Programm oder Mensch.
+GAP-HINT = Die Seite „Prompt-Arten verstehen“ hilft: https://ovgu-vet-teched.github.io/KI_Promptarten/
+NARRATION-1 = Vier Aussagen. Richtig oder falsch?
+STATEMENT-1 = Ein Systemprompt gilt für jede Antwort der Sitzung, auch wenn Sie ihn nicht sehen.
+STATEMENT-2 = Ein Sprachmodell kann selbst Dateien speichern, ganz ohne Harness.
+STATEMENT-3 = Ein Wiki ist das Langzeitgedächtnis, das dem Modell selbst fehlt.
+STATEMENT-4 = Ein Systemprompt mit 80 Regeln wird besonders zuverlässig befolgt.
+TF-HINT = Denken Sie an das Werkstatt-Bild: Betriebsordnung, Werkstatt, Berichtsheft.
+TF-FEEDBACK = Das Modell schreibt nur Text; Handeln macht erst die Harness möglich. Lange, widersprüchliche Systemprompts führen dazu, dass Regeln übersehen werden.
+
+
+[Application_Transfer_Template_1.md]
+SLIDE-TITLE = Aufgabe 5 · Ausprobieren im Chat
+NARRATION-0 = Jetzt probieren Sie es selbst, in einem Chat-Werkzeug, das Ihre Schule freigibt, zum Beispiel emuKI oder AIS.chat in Sachsen-Anhalt.
+IMAGE-ALT = Schichten des Kontextfensters: Systemprompt, Skill, Wiki, Verlauf, Ihre Nachricht
+IMAGE-PATH = img/kontextfenster.svg
+IMAGE-CAPTION = Was das Modell liest · Grafik: OVGU, CC BY 4.0
+CASE-TEXT = **Übung Interaktion vs. System:** Stellen Sie in einem neuen Chat nur die Frage „Wie gehe ich sicher mit einem Lötkolben um?“. Öffnen Sie dann einen neuen Chat und schicken Sie als erste Nachricht: „Für dieses ganze Gespräch gilt: Du bist Lernbegleiter für Auszubildende im 1. Ausbildungsjahr Elektrotechnik. Antworte in einfacher Sprache, höchstens 6 Stichpunkte, und verweise bei Sicherheitsthemen auf die Prüfung durch die Lehrkraft. Antworte jetzt nur mit Verstanden.“ Stellen Sie die Frage erneut. Alle fünf Übungen mit Kopierknopf finden Sie auf der [Website](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/sitzung-2.html#ueben).
+DATA-LABEL-1 = Dauer
+DATA-VALUE-1 = 15 Minuten
+DATA-LABEL-2 = Werkzeug
+DATA-VALUE-2 = dienstlich freigegebener Chat
+DATA-LABEL-3 = Daten
+DATA-VALUE-3 = keine personenbezogenen Angaben
+QUESTIONS-TITLE = Was haben Sie beobachtet?
+NARRATION-Q-0 = Halten Sie Ihre Beobachtungen fest.
+QUESTION-1 = Was war beim zweiten Durchgang anders?
+MODEL-ANSWER-1 = Kürzer, einfacher, auf die Zielgruppe zugeschnitten und mit Verweis auf die Lehrkraft. Die Regeln aus der ersten Nachricht wirken wie ein Systemprompt für das ganze Gespräch.
+NARRATION-Q-1 = Zweite Frage.
+QUESTION-2 = Probieren Sie den Skill „Gefährdungsbeurteilung“ mit und ohne Arbeitsanweisung. Was liefert der Skill zusätzlich?
+MODEL-ANSWER-2 = Eine feste Form (Tabelle), die T-O-P-Reihenfolge, Ehrlichkeit bei unsicheren Rechtsgrundlagen („bitte prüfen“) und einen Prüfhinweis. Wiederverwendbar für viele Aufträge.
+NARRATION-Q-2 = Dritte Frage.
+QUESTION-3 = Loop von Hand: Stimmt die Selbstprüfung des Modells mit Ihrer eigenen Zählung überein?
+MODEL-ANSWER-3 = Oft nicht. Modelle melden „erfüllt“, obwohl z. B. mehr als 220 Wörter oder nur 4 Aufgaben da sind. Gute Loops prüfen unabhängig: Checkliste, Programm oder Mensch.
+
+
+[Concept_Explanation_Template_3.md]
+SLIDE-TITLE = Aufgabe 6 · Wie ein Agent arbeitet
+NARRATION-0 = Ein Agent ist ein Sprachmodell plus Harness. So läuft eine Runde ab.
+STEP-1 = Auftrag
+STEP-2 = Vorschlag
+STEP-3 = Prüfung
+STEP-4 = Ausführung
+NARRATION-1 = Zuerst der Auftrag.
+STEP-TEXT-1 = Ein Mensch gibt die Aufgabe und setzt die Regeln, z. B. „Erstelle aus dem Lehrplan eine Lernsituation und speichere sie im Ordner Unterricht“.
+NARRATION-2 = Dann der Vorschlag des Modells.
+STEP-TEXT-2 = Das Sprachmodell schreibt nur Text: eine Anfrage wie lies_datei oder schreibe_datei.
+NARRATION-3 = Dann die Prüfung.
+STEP-TEXT-3 = Die Harness prüft die Anfrage gegen die Berechtigungen. Nicht erlaubt? Dann stoppt sie und fragt den Menschen.
+NARRATION-4 = Erst dann wird gehandelt.
+STEP-TEXT-4 = Die Harness führt die erlaubte Aktion aus und gibt das Ergebnis zurück ins Kontextfenster. Die Runde beginnt von vorn, bis die Aufgabe erledigt ist.
+ORDER-TITLE = Ordnen Sie die Agenten-Runde
+NARRATION-ORDER-0 = Bringen Sie die vier Schritte in die richtige Reihenfolge.
+
+
+[Concept_Explanation_Template_2.md]
+SLIDE-TITLE = Aufgabe 7 · Do oder Don't?
+NARRATION-0 = Was empfiehlt der UNESCO-Leitfaden Lehrkräften? Ein Vergleich.
+CONCEPT-A = Do
+CONCEPT-B = Don't
+CRITERION-1 = Daten
+A-1 = dienstlich freigegebene Werkzeuge nutzen, Daten anonymisieren
+B-1 = Namen, Noten oder Diagnosen in private KI-Konten eingeben
+CRITERION-2 = Prüfen
+A-2 = Ausgaben gegen Rahmenlehrplan, Normen und Sicherheitsregeln prüfen
+B-2 = Sicherheitsunterweisungen ungeprüft übernehmen
+CRITERION-3 = Bewerten
+A-3 = Lernprozesse sichtbar machen: Dokumentation, mündliche Erklärung, Praxis
+B-3 = KI-Detektoren als Beweis für Täuschung werten
+CRITERION-4 = Verantwortung
+A-4 = KI-Nutzung offenlegen und mit Lernenden besprechen
+B-4 = Entscheidungen über Noten oder Versetzung der KI überlassen
+NARRATION-1 = Zwei Beispiele aus dem Schulalltag.
+EXAMPLE-A = Lena lässt einen Entwurf erstellen, prüft ihn gegen den Rahmenlehrplan und kennzeichnet ihn als KI-unterstützt.
+EXAMPLE-B = Ein Kollege lädt die Klassenliste mit Fehlzeiten in einen kostenlosen Chatbot, um Elternbriefe zu schreiben.
+NARRATION-2 = Ein häufiges Missverständnis.
+MISCONCEPTION = „KI-Detektoren erkennen zuverlässig, ob ein Text von einer KI stammt.“ Das stimmt nicht: Sie irren häufig, besonders bei Nicht-Muttersprachler:innen. Ein Verdacht ist kein Beweis.
+NARRATION-3 = Ordnen Sie die vier Situationen zu.
+STATEMENT-1 = Lena testet ein KI-Werkzeug vorab mit der Fachsprache ihres Lernfelds.
+STATEMENT-2 = Eine Lehrkraft lässt Projektberichte von einer KI benoten und übernimmt die Noten ungeprüft.
+STATEMENT-3 = Die Klasse vereinbart gemeinsam, wann KI bei der Projektarbeit erlaubt ist und wie sie angegeben wird.
+STATEMENT-4 = Ein Lernender soll für eine Hausaufgabe ein privates Konto bei einem Anbieter mit Altersgrenze 18 anlegen.
+CLASSIFY-HINT = Fragen Sie: Bleibt die Verantwortung beim Menschen? Sind Daten und Zugang fair geregelt?
+CLASSIFY-FEEDBACK = Testen und gemeinsame Regeln sind Dos. Ungeprüfte KI-Noten und erzwungene private Konten sind Don'ts.
+
+
+[Application_Transfer_Template_3.md]
+SLIDE-TITLE = Aufgabe 8 · KI in der Projektarbeit?
+NARRATION-0 = Ein echtes Dilemma aus dem Schulalltag.
+DILEMMA = Ihre Klasse schreibt eine Projektdokumentation, die benotet wird. Sollen Lernende KI-Werkzeuge dafür nutzen dürfen?
+OPTION-A = Ja, mit Regeln: offenlegen, Prozess dokumentieren, mündlich erklären
+OPTION-B = Nein, die Dokumentation entsteht ohne KI
+NARRATION-1 = Denken Sie zuerst allein nach.
+THINK-TASK = Notieren Sie zwei Argumente für Ihre Position. Denken Sie an die fünf Stufen des KI-Einsatzes (KI-unabhängig bis KI-zentriert).
+NARRATION-2 = Dann tauschen Sie sich aus.
+PAIR-TASK = Vergleichen Sie mit Ihrer Nachbarin oder Ihrem Nachbarn. Welches Argument wiegt am schwersten, welches Lernziel steht dahinter?
+NARRATION-3 = Und teilen Sie Ihr Ergebnis.
+SHARE-TASK = Jedes Paar nennt sein stärkstes Argument in einem Satz.
+AFTER-TITLE = Und jetzt?
+NARRATION-AFTER-0 = Stimmen Sie noch einmal ab: Hat sich Ihre Meinung verändert?
+NARRATION-AFTER-1 = Welches Argument hat Sie am meisten überzeugt?
+
+
+[Summary_Recap_Template_3.md]
+SLIDE-TITLE = Rückblick
+NARRATION-0 = Zum Abschluss der beiden Sitzungen: Was nehmen Sie mit?
+NARRATION-1 = Haken Sie ab, was Sie jetzt können.
+CAN-DO-1 = Ich kann einen Prompt mit Rolle, Aufgabe, Kontext, Format und Beispiel schreiben.
+CAN-DO-2 = Ich kann erklären, was ein Agent ist und wo die Kontrolle liegt.
+CAN-DO-3 = Ich kann begründen, wann ich KI im Unterricht einsetze und wann nicht.
+NARRATION-2 = Und zum Schluss: Wie hilfreich waren die beiden Sitzungen für Sie?
+TEASER-TITLE = Wie es weitergeht
+NARRATION-TEASER-0 = Im Seminar geht es praktisch weiter: Ein Crash-Kurs zeigt, wie Sie diese Grundlagen in einem konkreten Werkzeug nutzen.
+IMAGE-ALT = Eine Brücke von „KI verstehen“ zu „KI praktisch nutzen“
+IMAGE-PATH = img/bruecke.svg
+IMAGE-CAPTION = Grafik: OVGU, CC BY 4.0
+TEASER-QUESTION = Kontextfenster, Systemprompt, Skills und Agenten: Wie sehen diese Bausteine in einem konkreten KI-Assistenten aus – und wie nutze ich sie als Lehrkraft effizient?
+NEXT-DATE = Crash-Kurs im Hauptseminar (Beitrag aus dem Seminar, Termin folgt)

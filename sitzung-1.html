@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitzung 1 · KI verstehen – KI-Einführung im Referendariat</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body data-mode="logik">
+<div class="progress" id="progress"></div>
+<main class="deck" id="deck">
+
+<!-- ===================================================== TITLE -->
+<section class="slide title-slide" id="start" data-title="Sitzung 1 · KI verstehen" data-story-title="Sitzung 1 · Lena will verstehen" data-time="08:30"><div class="inner">
+  <div class="kicker">Hauptseminar Referendariat · Sitzung 1 von 2 · Montag, 07.12.2026 · 8:30–10:45</div>
+  <h1 data-only="logik">KI verstehen, bevor wir entscheiden</h1>
+  <h1 data-only="story">Lena will verstehen, bevor sie entscheidet</h1>
+  <p class="lead">Rahmenwerke · Orientierungsliteratur · Open Educational Resources · Wie ein Sprachmodell arbeitet</p>
+  <div class="modepick" aria-label="Darstellung wählen">
+    <button data-mode="logik"><b>🧭 Sachlogik</b><small>Inhalte in fachlicher Reihenfolge</small></button>
+    <button data-mode="story"><b>📖 Geschichte</b><small>Mit Lena, Lehrkraft im Vorbereitungsdienst, entlang des UNESCO-Leitfadens</small></button>
+  </div>
+  <div class="who"><b>Hannes Tegelbeckers</b><br><span class="muted">OVGU Magdeburg · Ingenieurpädagogik und Didaktik der technischen Bildung</span></div>
+  <p class="small" style="margin-top:1rem">← → Navigation · <b>M</b> Modus wechseln · <b>K</b> Kapitel & Zeitplan · <b>N</b> Notizen · <b>B</b> Lenas Notizbuch (Geschichte) · <b>F</b> Vollbild · <a href="index.html">Übersicht & Material</a></p>
+  <div class="notes">Guten Morgen. Heute und nächsten Montag geht es um KI im Unterricht – aber anders als Sie vielleicht erwarten: Wir starten nicht mit Tools, sondern mit der Frage, was wir verstehen müssen, bevor wir entscheiden. Die Präsentation gibt es in zwei Fassungen: sachlogisch oder als Geschichte von Lena, einer Lehrkraft im Vorbereitungsdienst. Umschalten jederzeit mit M.</div>
+</div></section>
+
+<!-- ===================================================== PROLOG (story) -->
+<section class="slide" id="prolog" data-only="story" data-title="Prolog" data-story-title="Prolog · Montag, 7:40 Uhr" data-note="Verbieten oder alles erlauben ist die falsche Frage. Erst verstehen, dann entscheiden – und zwar gemeinsam."><div class="inner">
+  <div class="kicker storytag">Prolog · Montag, 7:40 Uhr, Lehrerzimmer</div>
+  <div class="persona"><div class="avatar">👩‍🏫</div><div><b>Lena</b><br><span class="muted">Lehrkraft im Vorbereitungsdienst · Elektrotechnik und Deutsch · berufsbildende Schule in Sachsen-Anhalt</span></div></div>
+  <div class="scene">
+    <p>Die Schulleiterin hält Lena im Flur an: „Wir gründen eine AG KI. Bis zum Halbjahr brauchen wir einen Vorschlag, wie unsere Schule mit KI umgeht. Sie sind dabei.“</p>
+    <p class="f" data-f="1">Im Lehrerzimmer ist die Meinung schnell gemacht.
+      <span class="say">„Sofort verbieten. Die Berichtshefte schreibt doch schon der Chatbot.“</span>
+      <span class="say">„Ach was, lasst sie. Die Zukunft ist eh KI.“</span></p>
+    <p class="f" data-f="2">Lena merkt: Beides ist zu schnell. <b>Was muss ich eigentlich verstehen, bevor ich entscheide?</b></p>
+  </div>
+  <span class="note-chip f" data-f="2">📓 Erster Eintrag in Lenas Notizbuch (Taste B)</span>
+  <div class="notes">Lena ist eine fiktive Person. Ihre Geschichte folgt dem UNESCO-Leitfaden „Integrating AI in TVET“ (2026): erst Lage verstehen, dann schrittweise handeln. Die Situation kennen viele von Ihnen: KI ist längst im Alltag der Lernenden, die Schule hat noch keine Haltung.</div>
+</div></section>
+
+<!-- ===================================================== ANKOMMEN -->
+<section class="slide" id="umfrage" data-title="Ankommen: Umfrage"><div class="inner">
+  <div class="kicker">Ankommen · ca. 5 Min.</div>
+  <h2>Wo ist Ihnen KI diese Woche begegnet?</h2>
+  <div class="grid g2">
+    <div class="poll">
+      <button><span class="n">1</span>Beim Schreiben, Übersetzen oder Formulieren</button>
+      <button><span class="n">2</span>In der Unterrichtsvorbereitung</button>
+      <button><span class="n">3</span>Bei meinen Schüler:innen</button>
+      <button><span class="n">4</span>Im Alltag, ohne es zu merken (Handy, Navi, Werbung)</button>
+      <button><span class="n">5</span>Ehrlich gesagt: weiß ich nicht</button>
+    </div>
+    <div>
+      <h3>Wie sicher fühlen Sie sich beim Thema KI im Unterricht?</h3>
+      <div class="poll inline"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+      <p class="small">1 = gar nicht · 5 = sehr sicher. Hand heben oder kurz im Raum zeigen; die Knöpfe hier speichern nichts.</p>
+      <div class="lena" data-only="story">Lena würde bei „sicher“ eine 2 wählen. Sie nutzt KI für Formulierungen – aber im Unterricht? Da fehlt ihr der Überblick.</div>
+    </div>
+  </div>
+  <div class="notes">Kurze Handabfrage, kein Tool nötig. Ziel: Heterogenität sichtbar machen. Wer „weiß ich nicht“ wählt, ist in guter Gesellschaft – KI kommt leise. Die zweite Frage greifen wir im Exit-Ticket wieder auf.</div>
+</div></section>
+
+<section class="slide" id="klick-code-prompt" data-title="Klick → Code → Prompt"><div class="inner">
+  <div class="kicker">Eine neue Art, mit Computern zu sprechen</div>
+  <h2>Klick → Code → Prompt</h2>
+  <p class="muted">Dieselbe Aufgabe: „Welche Auszubildenden der Klasse haben im November mehr als drei Tage gefehlt?“</p>
+  <div class="tabs" data-group="ccp"><button data-tab="klick">🖱️ Klick</button><button data-tab="code">⌨️ Code</button><button data-tab="prompt">💬 Prompt</button></div>
+  <div class="card" style="min-height:11rem">
+    <div data-group="ccp" data-panel="klick"><ol style="margin:0;padding-left:1.2rem"><li>Fehlzeitenliste öffnen</li><li>Tabelle markieren → Daten → Filter</li><li>Monat = November filtern</li><li>Pivot-Tabelle: Zeilen = Name, Werte = Anzahl Fehltage</li><li>Absteigend sortieren, Filter &gt; 3</li></ol><p class="small" style="margin:.5rem 0 0">Sie müssen wissen, <b>wo</b> alles ist.</p></div>
+    <div data-group="ccp" data-panel="code"><pre>df = pd.read_excel("fehlzeiten.xlsx")
+nov = df[df.datum.dt.month == 11]
+n = nov[nov.fehlt].groupby("name").size()
+print(n[n &gt; 3])</pre><p class="small" style="margin:.5rem 0 0">Präzise und wiederholbar – aber Sie brauchen eine <b>Programmiersprache</b>.</p></div>
+    <div data-group="ccp" data-panel="prompt"><p style="font-size:1.15rem;font-family:var(--serif)">„Hier ist unsere Fehlzeitenliste. Wer hat im November mehr als drei Tage gefehlt? Mach eine kurze Tabelle für das Gespräch mit dem Ausbildungsbetrieb.“</p><p class="small" style="margin:0">Ihre <b>eigenen Worte</b>. Im Hintergrund schreibt die KI womöglich den Code für Sie. <mark>Aber: Diese Liste enthält personenbezogene Daten – in welches Werkzeug darf sie?</mark></p></div>
+  </div>
+  <div class="card f" data-f="1" style="margin-top:.8rem"><b>Warum das stärkt – und fordert:</b> Sprache wird zur Schnittstelle. Wer sein Fach kennt, kann jetzt Computer steuern, ohne zu programmieren. <b>Aber:</b> Um zu beurteilen, ob die Antwort stimmt und ob die Daten dort hindürfen, braucht es mehr Fachwissen, nicht weniger.</div>
+  <div class="notes">Aus der GIZ-Keynote übernommen und auf Schule übertragen. Klick: Menüwissen. Code: Programmierwissen. Prompt: eigene Sprache – die Hürde fällt. Aber zwei Dinge werden wichtiger: Fachwissen, um das Ergebnis zu prüfen, und Wissen über Daten. Die Fehlzeitenliste ist ein gutes Beispiel – personenbezogene Daten gehören nur in freigegebene Werkzeuge. Darauf kommen wir in Sitzung 2 zurück.</div>
+</div></section>
+
+<section class="slide" id="fahrplan" data-title="Fahrplan der zwei Sitzungen" data-story-title="Lenas Weg in acht Kapiteln"><div class="inner">
+  <div class="kicker">Fahrplan · Verstehen (heute) → Anwenden (14.12.)</div>
+  <h2 data-only="logik">Acht Kapitel, zwei Montage</h2>
+  <h2 data-only="story">Lenas Weg: acht Kapitel, zwei Montage</h2>
+  <div class="path8">
+    <div class="card"><span class="pn">1</span><b>Rahmenwerke</b><small>Woher weiß ich, was ich wissen muss? · 08:45</small></div>
+    <div class="card"><span class="pn">2</span><b>Orientierungsliteratur</b><small>Was lese ich zuerst? · 09:05</small></div>
+    <div class="card"><span class="pn">3</span><b>Open Educational Resources</b><small>Nicht alles neu erfinden · 09:15</small></div>
+    <div class="card"><span class="pn">4</span><b>Wie ein Sprachmodell arbeitet</b><small>Token, Kontext, Gewichte, Modelle · 09:45</small></div>
+    <div class="card s2"><span class="pn">5</span><b>Prompting</b><small>Bausteine und sechs Prompt-Arten · 14.12.</small></div>
+    <div class="card s2"><span class="pn">6</span><b>Agenten</b><small>Wenn KI handelt · 14.12.</small></div>
+    <div class="card s2"><span class="pn">7</span><b>Dos & Don'ts</b><small>Daten, Prüfen, Bewerten · 14.12.</small></div>
+    <div class="card s2"><span class="pn">8</span><b>Werkzeuge & Ausblick</b><small>Wählen und entscheiden · 14.12.</small></div>
+  </div>
+  <p class="small" style="margin-top:.8rem">Begleitend: <a href="https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/S1_Aufgaben.md" target="_blank" rel="noopener">LiaScript-Aufgaben Sitzung 1 ↗</a> (<a href="html/s1-aufgaben.html">HTML-Kopie</a>) · Danach: <a href="html/selbstlernmodul.html">Selbstlernmodul</a> · Alles unter <a href="index.html">Übersicht</a></p>
+  <div class="lena" data-only="story">Der Weg folgt dem UNESCO-Leitfaden „Integrating AI in TVET“: erst die Lage verstehen (heute), dann schrittweise und mit Regeln handeln (nächste Woche). Am Ende macht Lena der AG KI einen Vorschlag.</div>
+  <div class="notes">Heute Verstehen, nächste Woche Anwenden. Die Aufgaben laufen in LiaScript auf Ihren Geräten; der Link steht auch auf der Übersichtsseite. Alles ist offen lizenziert und bleibt nach dem Seminar verfügbar. Der Zeitplan steht unter K (Kapitel).</div>
+</div></section>
+
+<!-- ===================================================== K1 FRAMEWORKS -->
+<section class="slide section" id="k1" data-title="Kapitel 1 · Rahmenwerke" data-story-title="Kapitel 1 · Wo fange ich an?" data-time="08:45"><div class="inner">
+  <div class="kicker">Kapitel 1 · ca. 20 Min.</div>
+  <h1 data-only="logik">Woher weiß ich, was ich über KI wissen muss?</h1>
+  <h1 data-only="story">Wo fange ich an? Lena sucht einen Kompass</h1>
+  <p class="lead" data-only="logik">Rahmenwerke als Kompass: UNESCO-Kompetenzrahmen für Lehrkräfte, UNESCO-Leitfaden für berufsbildende Einrichtungen, rechtlicher Rahmen.</p>
+  <div class="scene" data-only="story"><p>Am Abend sitzt Lena vor einer Flut aus Tool-Listen, Webinaren und „10 Prompts, die Ihr Leben verändern“. Sie fragt sich: Gibt es jemanden, der schon sortiert hat, <i>was</i> Lehrkräfte können sollten? Sie findet zwei UNESCO-Dokumente.</p></div>
+  <div class="notes">Kapitel 1: Bevor wir über Tools reden, klären wir, was überhaupt wichtig ist. Dafür gibt es internationale Rahmenwerke – sie sind unser Kompass für die Priorisierung.</div>
+</div></section>
+
+<section class="slide" id="cft" data-title="UNESCO AI Competency Framework for Teachers" data-note="Mein Kompass: das UNESCO-Rahmenwerk sagt, was ich können muss. Priorität: Stufe Aneignen in allen fünf Aspekten – zuerst Haltung und Ethik, nicht Tools."><div class="inner">
+  <div class="kicker">UNESCO (2024) · AI competency framework for teachers · 5 Aspekte × 3 Stufen = 15 Kompetenzen</div>
+  <h2>Was sollte ich als Lehrkraft können?</h2>
+  <div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start">
+    <div>
+      <div class="cft" id="cftGrid"></div>
+      <p class="small" style="margin:.5rem 0 0">Klick: Beschreibung · Doppelklick: „Fühle ich mich sicher“ markieren (bleibt nur in diesem Browser) · <span style="box-shadow:inset 4px 0 0 var(--accent);padding:0 .4rem">Balken</span> = Thema in diesen zwei Sitzungen</p>
+    </div>
+    <div class="card cftinfo" id="cftInfo" aria-live="polite"></div>
+  </div>
+  <div class="card f" data-f="1" style="margin-top:.7rem;border-color:var(--accent)"><b>Priorität setzen:</b> Die Stufe <b>Aneignen (Acquire)</b> beschreibt die KI-Grundbildung, die <i>alle</i> Lehrkräfte brauchen – in <b>allen fünf</b> Aspekten. Werkzeugwissen ist nur ein Teil von Aspekt 3. Erst die Breite, dann die Tiefe.</div>
+  <div class="lena" data-only="story">Lena klickt sich durch: Tools kennt sie ein paar. Aber Ethik, Datenschutz, eigene Haltung? Da ist ihr Feld fast leer.</div>
+  <div class="notes">Das Rahmenwerk der UNESCO von 2024 (Miao & Cukurova) ist das erste globale seiner Art. Fünf Aspekte: menschenzentrierte Haltung, Ethik, Grundlagen und Anwendungen, Pädagogik, berufliche Entwicklung. Drei Stufen: Aneignen, Vertiefen, Gestalten. Für unsere zwei Sitzungen ist die Stufe Aneignen das Ziel – markiert durch die Balken. Bitte doppelklicken Sie, wo Sie sich schon sicher fühlen. Das ist Aufgabe 1 in LiaScript.</div>
+</div></section>
+
+<section class="slide" id="leitfaden" data-title="UNESCO-Leitfaden: Prinzipien und Phasen" data-note="Der UNESCO-Leitfaden sagt, was die Schule braucht: fünf Prinzipien als Entscheidungsfilter und vier Phasen. Phase 1 ist eine Bestandsaufnahme – ohne neue Technik."><div class="inner">
+  <div class="kicker">Yang, Wu & Tegelbeckers (2026) · Integrating AI in TVET: A practical guide for institutions · UNESCO-UNEVOC · CC BY-SA</div>
+  <h2>Was braucht eine berufsbildende Schule?</h2>
+  <p class="muted" style="margin-bottom:.5rem">Fünf Kernprinzipien – als Filter für jede Entscheidung über KI:</p>
+  <div class="princ">
+    <div class="card"><div class="ic">🧑‍🏫</div><b>Handlungsfähigkeit & Autorität der Lehrkraft</b><br>Lehrkräfte bleiben die pädagogischen Entscheider:innen.</div>
+    <div class="card"><div class="ic">⚖️</div><b>Gerechtigkeit & Nicht­diskriminierung</b><br>Alle Lernenden fair behandeln, Werkzeuge aktiv auf Verzerrung prüfen.</div>
+    <div class="card"><div class="ic">🎯</div><b>Pädagogische Zweckbindung</b><br>Jedes Werkzeug muss einem konkreten Lernziel dienen.</div>
+    <div class="card"><div class="ic">🔍</div><b>Transparenz & Erklärbarkeit</b><br>Nachvollziehen können, wie ein Ergebnis zustande kam.</div>
+    <div class="card"><div class="ic">🛡️</div><b>Verantwortlichkeit & Datenschutz</b><br>Ein Mensch trägt die Verantwortung; Lernendendaten sind sensibel.</div>
+  </div>
+  <div class="f" data-f="1" style="margin-top:.9rem">
+    <p class="muted" style="margin-bottom:.4rem">Vier Phasen – Einstieg dort, wo die Schule steht, nicht alles auf einmal:</p>
+    <div class="phases">
+      <div><b>Phase 1</b>Bestandsaufnahme: vorhandene Stärken erfassen und nutzen</div>
+      <div><b>Phase 2</b>Risikoarme Anwendungen mit hohem Nutzen erproben</div>
+      <div><b>Phase 3</b>Pädagogische Integration vertiefen</div>
+      <div><b>Phase 4</b>Ökosystem auf Systemebene aufbauen</div>
+    </div>
+  </div>
+  <div class="lena" data-only="story">„Phase 1 kann ganz ohne neue Technik auskommen“ – Lena unterstreicht den Satz doppelt. Das ist ihr erstes Argument gegen den schnellen Lizenzkauf.</div>
+  <div class="notes">Der Leitfaden ist 2026 bei UNESCO-UNEVOC erschienen, offen lizenziert. Kapitel 3 formuliert fünf Kernprinzipien – praktische Entscheidungswerkzeuge für Beschaffung, Curriculum, Prüfungen und Fortbildung. Kapitel 4.4 beschreibt ein Phasenmodell. Wichtig: keine Pflichtreihenfolge, man steigt dort ein, wo man steht. Vor Phase 3 sollte es eine einfache KI-Regel und eine verantwortliche Person für Datengovernance geben. Anhang A enthält ein Readiness-Werkzeug, mit dem wir nächste Woche arbeiten.</div>
+</div></section>
+
+<section class="slide" id="rahmen" data-title="Wer regelt was?" data-note="Rechtlicher Rahmen: KMK ist kritisch-konstruktiv, die KI-Verordnung (Art. 4) verlangt KI-Kompetenz, die DSGVO gilt. Landesangebote (emuKI, AIS.chat) zuerst prüfen."><div class="inner">
+  <div class="kicker">Rahmen in Europa, Deutschland, Land und Schule · Stand: November 2026, ohne Gewähr</div>
+  <h2>Wer regelt was?</h2>
+  <div class="layers" id="layers">
+    <button data-k="eu"><span class="ic">🇪🇺</span><span><b>EU</b> · KI-Verordnung (AI Act) und DSGVO</span></button>
+    <button data-k="kmk"><span class="ic">🏛️</span><span><b>Bund/Länder</b> · KMK-Handlungsempfehlung, SWK-Impulspapier</span></button>
+    <button data-k="land"><span class="ic">🗺️</span><span><b>Land Sachsen-Anhalt</b> · Landesangebote und Hinweise</span></button>
+    <button data-k="schule"><span class="ic">🏫</span><span><b>Schule</b> · Schulordnung, Bewertung, Medienbildungskonzept</span></button>
+    <button data-k="ich"><span class="ic">👤</span><span><b>Ich</b> · professionelles Urteil im Unterricht</span></button>
+  </div>
+  <div class="card" id="layerInfo" style="margin-top:.7rem;min-height:7.5rem" aria-live="polite"></div>
+  <div class="notes">Fünf Ebenen. EU: Die KI-Verordnung verpflichtet seit 2. Februar 2025 alle, die KI-Systeme einsetzen, für ausreichende KI-Kompetenz ihres Personals zu sorgen (Art. 4). Emotionserkennung in Bildungseinrichtungen ist verboten; KI-Systeme zur Bewertung von Lernergebnissen oder Prüfungsüberwachung gelten als Hochrisiko. KMK 2024: kritisch-konstruktiv, kein Verbot, Prüfungskultur weiterentwickeln. Land: Sachsen-Anhalt stellt emuKI und AIS.chat (früher telli) über den Bildungsserver bereit – bitte aktuelle Freigaben prüfen. Keine Rechtsberatung – bei Fragen Schulleitung und Datenschutzbeauftragte einbeziehen.</div>
+</div></section>
+
+<section class="slide" id="aufgabe-k1" data-title="Aufgabe 1 + 2: Kompass und Rahmen"><div class="inner">
+  <div class="kicker">Arbeitsphase · 7 Min. · Einzelarbeit</div>
+  <h2>Ihr KI-Kompass</h2>
+  <div class="grid g2">
+    <div class="card task"><h3>Aufgabe 1 · Selbsteinschätzung</h3><p>Schätzen Sie sich in den fünf Aspekten des UNESCO-Rahmenwerks ein. Wo haben Sie die größte Lücke auf der Stufe Aneignen?</p>
+      <a class="lialink" href="https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/S1_Aufgaben.md#5" target="_blank" rel="noopener">LiaScript: Aufgabe 1 ↗</a></div>
+    <div class="card task"><h3>Aufgabe 2 · Rahmen und Regeln</h3><p>Lückentext und vier Aussagen zum Rahmen: UNESCO-Leitfaden, KI-Verordnung, KMK.</p>
+      <a class="lialink" href="https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/S1_Aufgaben.md#6" target="_blank" rel="noopener">LiaScript: Aufgabe 2 ↗</a></div>
+  </div>
+  <div style="margin-top:1rem" class="timer" data-min="7"></div>
+  <p class="small">Kein Internet für LiaScript? <a href="html/s1-aufgaben.html">HTML-Kopie der Aufgaben</a> (läuft auch offline, wenn die Seite einmal geladen wurde).</p>
+  <div class="notes">Sieben Minuten. Danach kurz: Wo sind die größten Lücken? Erfahrungsgemäß bei Ethik und beim eigenen Professionalisierungs-Aspekt, nicht bei Tools.</div>
+</div></section>
+
+<!-- ===================================================== K2 LITERATUR -->
+<section class="slide section" id="k2" data-title="Kapitel 2 · Orientierungsliteratur" data-story-title="Kapitel 2 · Lenas Leseliste" data-time="09:05"><div class="inner">
+  <div class="kicker">Kapitel 2 · ca. 10 Min.</div>
+  <h1 data-only="logik">Orientierungsliteratur: Was lese ich zuerst?</h1>
+  <h1 data-only="story">Lenas Leseliste</h1>
+  <div class="scene" data-only="story"><p>Lena hat höchstens drei Abende. Sie will nicht alles lesen – nur das Richtige. Ihre Regel: ein Rahmentext, ein Technik-Erklärer, ein Didaktik-Text.</p></div>
+  <p class="lead" data-only="logik">Eine kommentierte Auswahl – sortiert nach dem, wofür Sie sie brauchen.</p>
+  <div class="notes">Kurzes Kapitel. Die Liste ist bewusst klein und kommentiert. Alle Links stehen auch auf der Übersichtsseite und in materialien/Literatur.md.</div>
+</div></section>
+
+<section class="slide" id="literatur" data-title="Literatur nach Zweck" data-note="Zum Start reichen ein Rahmentext, ein Technik-Erklärer und ein Didaktik-Text."><div class="inner">
+  <div class="kicker">Orientierungsliteratur · filtern nach Zweck</div>
+  <h2>Was lese ich wofür?</h2>
+  <div class="tabs" id="litTabs"><button data-k="start">⭐ Start-Set</button><button data-k="rahmen">Rahmen</button><button data-k="de">Deutschland</button><button data-k="technik">Technik</button><button data-k="didaktik">Didaktik</button><button data-k="oer">OER</button><button data-k="kurs">Kurse</button></div>
+  <div class="lit" id="litList"></div>
+  <div class="notes">Start-Set: UNESCO-Rahmenwerk, Wolfram oder 3Blue1Brown für die Technik, Kasneci et al. oder Mollick & Mollick für die Didaktik. Für Ihre schriftlichen Arbeiten im Referendariat sind die UNESCO-Dokumente, das SWK-Impulspapier und die Fachartikel zitierfähig. Wer Tiefe will: die Kurse am KI-Campus.</div>
+</div></section>
+
+<!-- ===================================================== K3 OER -->
+<section class="slide section" id="k3" data-title="Kapitel 3 · Open Educational Resources" data-story-title="Kapitel 3 · Nicht alles neu erfinden" data-time="09:15"><div class="inner">
+  <div class="kicker">Kapitel 3 · ca. 20 Min.</div>
+  <h1 data-only="logik">Open Educational Resources: offen, geprüft, teilbar</h1>
+  <h1 data-only="story">Nicht alles neu erfinden</h1>
+  <div class="scene" data-only="story"><p>Eine Kollegin lässt jede Woche neue Arbeitsblätter von der KI erzeugen – und korrigiert stundenlang. Lena fragt sich: Gibt es nicht längst gutes, geprüftes Material, das ich anpassen darf?</p></div>
+  <p class="lead" data-only="logik">Was OER sind, welche Lizenzen sie nutzen und warum OER und KI gut zusammenpassen.</p>
+  <div class="notes">OER sind für KI-Nutzung doppelt relevant: als geprüfte Grundlage, auf die man KI anwenden darf, und als Ziel – KI-unterstützte Materialien wieder offen teilen.</div>
+</div></section>
+
+<section class="slide" id="oer" data-title="Was sind OER?"><div class="inner">
+  <div class="kicker">UNESCO-Empfehlung zu OER (2019) · 5R nach David Wiley</div>
+  <h2>Was sind Open Educational Resources?</h2>
+  <blockquote>Lehr- und Lernmaterialien, die gemeinfrei sind oder unter einer offenen Lizenz stehen, die kostenlosen Zugang, Nutzung, Anpassung und Weitergabe durch andere erlaubt.</blockquote>
+  <p class="small" style="margin-top:-.4rem">frei übersetzt nach UNESCO (2019): Recommendation on Open Educational Resources</p>
+  <div class="grid g4 f" data-f="1" style="margin-top:.6rem">
+    <div class="card"><b>Behalten</b> <span class="muted">(Retain)</span><br><small>Kopie speichern und besitzen</small></div>
+    <div class="card"><b>Nutzen</b> <span class="muted">(Reuse)</span><br><small>im eigenen Unterricht einsetzen</small></div>
+    <div class="card"><b>Bearbeiten</b> <span class="muted">(Revise)</span><br><small>anpassen, übersetzen, kürzen</small></div>
+    <div class="card"><b>Neu mischen & teilen</b> <span class="muted">(Remix, Redistribute)</span><br><small>kombinieren und weitergeben</small></div>
+  </div>
+  <div class="card f" data-f="2" style="margin-top:.7rem"><b>Wo finde ich OER?</b> <a href="https://oersi.org" target="_blank" rel="noopener">OERSI</a> (Suchindex Hochschule) · <a href="https://www.twillo.de" target="_blank" rel="noopener">twillo</a> · <a href="https://wirlernenonline.de" target="_blank" rel="noopener">WirLernenOnline</a> · <a href="https://unterrichten.zum.de" target="_blank" rel="noopener">ZUM-Unterrichten</a> · <a href="https://mundo.schule" target="_blank" rel="noopener">Mundo</a> · <a href="https://open-educational-resources.de" target="_blank" rel="noopener">OERinfo</a> (Hintergrund und Recht)</div>
+  <div class="notes">Die UNESCO-Empfehlung von 2019 ist die maßgebliche Definition. David Wileys 5R beschreiben, was „offen“ praktisch heißt: behalten, nutzen, bearbeiten, neu mischen, weitergeben. Fundorte für Schule: WirLernenOnline, ZUM, Mundo (FWU); für berufliche Bildung und Hochschule: OERSI, twillo.</div>
+</div></section>
+
+<section class="slide" id="oer-lizenz" data-title="CC-Lizenzen verstehen"><div class="inner">
+  <div class="kicker">Creative Commons · Lizenz-Baukasten</div>
+  <h2>Welche Lizenz – und was darf ich damit?</h2>
+  <div class="grid g2" style="align-items:start">
+    <div>
+      <p class="small">Bausteine wählen (BY ist immer dabei, außer bei CC0):</p>
+      <div class="lic" id="licBtns">
+        <button data-l="cc0">CC0 · gemeinfrei</button>
+        <button data-l="sa">SA · gleiche Bedingungen</button>
+        <button data-l="nc">NC · nicht kommerziell</button>
+        <button data-l="nd">ND · keine Bearbeitung</button>
+      </div>
+      <div class="card" style="margin-top:.7rem"><div class="licname" id="licName">CC BY 4.0</div><div class="licout" id="licOut"></div></div>
+    </div>
+    <div class="card f" data-f="1">
+      <h3>Richtig angeben: die TULLU-Regel</h3>
+      <ul style="margin:.3rem 0;padding-left:1.1rem"><li><b>T</b>itel</li><li><b>U</b>rheber:in</li><li><b>L</b>izenz</li><li><b>L</b>ink zur Lizenz</li><li><b>U</b>rsprungsort (Fundort)</li></ul>
+      <p class="small" style="margin:.4rem 0 0">Beispiel: „Schutzleiter im Überblick“ von M. Muster, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>, via ZUM-Unterrichten · bearbeitet mit KI-Unterstützung</p>
+    </div>
+  </div>
+  <div class="notes">Probieren Sie Kombinationen. CC BY und CC BY-SA sind die OER-Standardlizenzen. NC und ND schränken ein – ND erlaubt keine Bearbeitung und ist damit im Sinne der 5R nicht offen. SA und ND schließen sich aus. Die TULLU-Regel von OERinfo hilft bei korrekten Angaben – Aufgabe 3 übt das.</div>
+</div></section>
+
+<section class="slide" id="oer-ki" data-title="OER und KI" data-note="OER als geprüfte Basis nutzen, KI zum Anpassen. Lizenz prüfen (TULLU), KI-Anteil kennzeichnen, Ergebnis wieder teilen."><div class="inner">
+  <div class="kicker">OER × KI · Vorteile und Fragen</div>
+  <h2>Warum OER und KI gut zusammenpassen</h2>
+  <div class="grid g2">
+    <div>
+      <ul class="big">
+        <li><b>Geprüfte Basis:</b> KI passt fachlich geprüftes Material an – statt aus dem Nichts zu erfinden.</li>
+        <li><b>Erlaubt:</b> Offene Lizenzen erlauben Bearbeitung und Übersetzung – auch mit KI-Hilfe.</li>
+        <li><b>Teilen:</b> Eigene, KI-unterstützte Materialien als OER zurückgeben – mit Kennzeichnung.</li>
+        <li><b>Fairness:</b> OER stehen allen Lernenden kostenlos zur Verfügung (UNESCO-Prinzip Gerechtigkeit).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Kurz geprüft: Was stimmt?</h3>
+      <p style="margin-bottom:.4rem">Sie lassen ein Arbeitsblatt vollständig von einer KI erzeugen. Wer hat das Urheberrecht?</p>
+      <div class="choice">
+        <button data-fb="Nein – Werkzeuge sind keine Urheber, und die Nutzungsbedingungen regeln nur die Nutzung.">Der Anbieter der KI</button>
+        <button data-ok data-fb="Richtig. Nach deutschem Recht braucht ein Werk eine persönliche geistige Schöpfung eines Menschen (§ 2 Abs. 2 UrhG). Rein KI-erzeugte Texte sind deshalb in der Regel nicht geschützt. Je mehr Sie selbst gestalten, desto eher entsteht ein eigenes Werk. Nutzungsbedingungen des Werkzeugs trotzdem beachten.">In der Regel niemand – es fehlt die menschliche Schöpfung</button>
+        <button data-fb="Nicht automatisch: Ein kurzer Prompt allein macht Sie meist nicht zur Urheberin oder zum Urheber.">Automatisch ich, weil ich den Prompt geschrieben habe</button>
+      </div><div class="fb"></div>
+    </div>
+  </div>
+  <div class="lena" data-only="story">Lena nimmt sich vor: Erst bei ZUM und WirLernenOnline suchen, dann mit KI an die Klasse anpassen, Quelle nach TULLU angeben und „mit KI-Unterstützung bearbeitet“ dazuschreiben.</div>
+  <div class="notes">Die Urheberrechtsfrage ist in Bewegung; für Deutschland gilt aktuell: Schutz setzt menschliche Schöpfung voraus. Keine Rechtsberatung. Praktisch wichtiger: Transparenz – Quelle des Ursprungsmaterials und KI-Anteil angeben. Aufgabe 3 in LiaScript vertieft Lizenzen.</div>
+</div></section>
+
+<section class="slide" id="pause" data-title="Pause" data-time="09:35"><div class="inner" style="align-items:center;text-align:center">
+  <div class="kicker">Pause · 10 Min.</div>
+  <h1>Kurze Pause</h1>
+  <div class="timer" data-min="10" style="justify-content:center"></div>
+  <p class="muted" style="margin-top:1rem">Wer mag: <a href="https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/S1_Aufgaben.md#7" target="_blank" rel="noopener">Aufgabe 3 · OER und Lizenzen ↗</a></p>
+  <div class="notes">Zehn Minuten Pause. Danach das größte Kapitel: Wie funktioniert ein Sprachmodell?</div>
+</div></section>
+
+<!-- ===================================================== K4 LLM -->
+<section class="slide section" id="k4" data-title="Kapitel 4 · Wie ein Sprachmodell arbeitet" data-story-title="Kapitel 4 · Warum so sicher – und trotzdem falsch?" data-time="09:45"><div class="inner">
+  <div class="kicker">Kapitel 4 · ca. 50 Min. inkl. Experimentierstationen</div>
+  <h1 data-only="logik">Wie funktioniert ein Sprachmodell?</h1>
+  <h1 data-only="story">Warum ist die KI so sicher – und trotzdem falsch?</h1>
+  <p class="lead" data-only="logik">Prinzip der Vorhersage · Token · Training und Gewichte · Kontextfenster · Modelle · offline und online · Experimente</p>
+  <div class="scene" data-only="story"><p>Für ihre Unterrichtsvorbereitung fragt Lena eine KI nach dem Personenschutz an Steckdosenstromkreisen. Die Antwort ist flüssig, gut gegliedert – und nennt einen <b>RCD mit 300 mA</b>. Lena stutzt: Für den Personenschutz sind es doch höchstens 30 mA. Wie kann ein so „kluges“ System so überzeugt danebenliegen?</p></div>
+  <div class="notes">Jetzt das Herzstück. Ziel ist nicht Informatik, sondern ein tragfähiges mentales Modell: Was passiert, wenn ich etwas eintippe? Daraus folgt fast alles, was wir zu Prompts, Grenzen und Dos & Don'ts sagen werden.</div>
+</div></section>
+
+<section class="slide" id="next-token" data-title="Das Prinzip: das nächste Token" data-note="Ein Sprachmodell sagt das wahrscheinlichste nächste Token voraus. Plausibel ist nicht wahr – mein Fachwissen bleibt die Prüfinstanz."><div class="inner">
+  <div class="kicker">Prinzip · Vorhersage des nächsten Tokens</div>
+  <h2>Ein Sprachmodell würfelt – mit gezinkten Würfeln</h2>
+  <p class="sentence">„Bei Arbeiten an Steckdosenstromkreisen schützt ein RCD mit einem Bemessungsdifferenzstrom von höchstens <span class="gen" id="ntkGen">…</span>“</p>
+  <div class="grid g2" style="align-items:start">
+    <div class="card"><div id="ntkBars"></div>
+      <label class="small" for="ntkT">Temperatur: <b id="ntkTv">0.7</b></label>
+      <input type="range" id="ntkT" min="0.1" max="2" step="0.1" value="0.7">
+      <div class="row" style="margin-top:.4rem"><button class="primary" id="ntkDraw">🎲 Ein Wort ziehen</button><button id="ntkDraw20">20 × ziehen</button></div>
+    </div>
+    <div>
+      <div class="card" id="ntkStats" aria-live="polite"><b>Noch nichts gezogen.</b><br><small>Ziehen Sie 20-mal bei Temperatur 0,2 und bei 1,5. Wie oft kommt eine falsche Angabe?</small></div>
+      <div class="card f" data-f="1" style="margin-top:.6rem"><b>Was das Modell tut:</b> Es berechnet für jedes mögliche nächste Token eine Wahrscheinlichkeit – gelernt aus Mustern in Trainingstexten. Dann wird gezogen. <b>Was es nicht tut:</b> nachschlagen, ob die Aussage stimmt.</div>
+    </div>
+  </div>
+  <div class="lena" data-only="story">Lena zieht 20-mal bei hoher Temperatur: Mehrmals erscheint „300 mA“. Das Modell hat nicht gelogen – es hat gewürfelt. „300 mA“ steht in vielen Texten über Brandschutz. Für das Modell klingt es plausibel.</div>
+  <div class="notes">Die Zahlen sind vereinfacht, das Prinzip ist echt. Das Modell gibt Wahrscheinlichkeiten aus; die Temperatur regelt, wie stark der Favorit bevorzugt wird. Bei niedriger Temperatur fast immer 30 mA, bei hoher Temperatur auch 300 mA. 300 mA ist ein echter Wert – für den Brandschutz. Das ist typisch für Halluzinationen: plausibel, aus einem Nachbarkontext, falsch im konkreten Fall. Aufgabe 4 in LiaScript vertieft die Temperatur.</div>
+</div></section>
+
+<section class="slide" id="tokens" data-title="Token: Wie ein Modell Text sieht"><div class="inner">
+  <div class="kicker">Token · Wortstücke statt Wörter</div>
+  <h2>Was „liest“ ein Modell?</h2>
+  <textarea id="tokIn" rows="2" aria-label="Text zum Zerlegen">Die Gefährdungsbeurteilung für den Lötarbeitsplatz ist unvollständig.</textarea>
+  <div class="toks" id="tokOut" style="margin:.6rem 0" aria-live="polite"></div>
+  <div class="grid g3">
+    <div class="card"><div class="bignum" id="tokN">0</div><small>Token (Schätzung)</small></div>
+    <div class="card"><div class="bignum" id="tokW">0</div><small>Wörter</small></div>
+    <div class="card"><div class="bignum" id="tokR">0</div><small>Token pro Wort</small></div>
+  </div>
+  <p class="small" style="margin-top:.5rem">Vereinfachte Faustregel (Wortstücke ≤ 6 Zeichen). Echte Tokenizer nutzen gelernte Wortlisten: <a href="https://tiktokenizer.vercel.app" target="_blank" rel="noopener">Tiktokenizer</a> · <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">OpenAI Tokenizer</a></p>
+  <div class="card f" data-f="1"><b>Warum das wichtig ist:</b> Kontextfenster, Kosten und Geschwindigkeit werden in Token gemessen. Deutsche Komposita und Fachsprache brauchen mehr Token als Englisch – und Modelle haben weniger deutsche Trainingsdaten. Darum: Ausgaben in der Unterrichtssprache und mit Fachbegriffen testen.</div>
+  <div class="notes">Tippen Sie eigene Sätze, z. B. Fachbegriffe aus Ihrem Fach. Zahlen werden oft in Stücke zerlegt – ein Grund, warum Modelle bei Rechnungen patzen. Faustregel Deutsch: 1,5 bis 2 Token pro Wort. Aufgabe 5 in LiaScript.</div>
+</div></section>
+
+<section class="slide" id="training" data-title="Training und Gewichte"><div class="inner">
+  <div class="kicker">Vom Text zum Modell · Training, Gewichte, Modellgröße</div>
+  <h2>Wie entsteht ein Sprachmodell?</h2>
+  <div class="phases" style="margin-bottom:.8rem">
+    <div><b>1 · Vortraining</b>Riesige Textmengen, Aufgabe: nächstes Token vorhersagen. Milliarden <b>Gewichte</b> werden eingestellt.</div>
+    <div><b>2 · Feinabstimmung</b>Beispiele für Anweisungen und Dialoge: Das Modell wird zum Assistenten.</div>
+    <div><b>3 · Ausrichtung</b>Menschen bewerten Antworten (z. B. RLHF): hilfreicher, vorsichtiger – nicht automatisch wahrer.</div>
+    <div><b>4 · Nutzung</b>Gewichte sind fest. Das Modell lernt beim Chatten nichts dazu; es hat einen Wissensstichtag.</div>
+  </div>
+  <div class="grid g2 f" data-f="1" style="align-items:start">
+    <div class="card"><h3>Passt das Modell auf meinen Rechner?</h3>
+      <label class="small" for="wP">Parameter: <b id="wPv">8</b> Mrd.</label><input type="range" id="wP" min="1" max="400" step="1" value="8">
+      <label class="small" for="wB">Genauigkeit: <b id="wBv">4</b> Bit pro Gewicht</label><input type="range" id="wB" min="4" max="16" step="4" value="4">
+    </div>
+    <div class="card"><div class="bignum" id="wGB">0</div><small>GB Speicher (inkl. 20 % Puffer)</small><p id="wWhere" style="margin:.5rem 0 0"></p></div>
+  </div>
+  <div class="notes">Gewichte – auch Parameter genannt – sind Zahlen, in denen das gelernte Muster steckt; keine Datenbank mit Fakten. Größe mal Genauigkeit ergibt den Speicherbedarf. Beispiel GIZ-Keynote: Ein offenes 27-Milliarden-Modell lief auf einem Uni-Server (GX10), Cloud-Modelle sind viel größer. Kleine Modelle mit 4 Bit laufen auf Laptops – das ist die Grundlage für Offline-KI.</div>
+</div></section>
+
+<section class="slide" id="kontext" data-title="Das Kontextfenster"><div class="inner">
+  <div class="kicker">Kontextfenster · das Kurzzeitgedächtnis</div>
+  <h2>Ein Modell hat kein Gedächtnis – nur ein Fenster</h2>
+  <div class="grid g2" style="align-items:start">
+    <div>
+      <label class="small" for="cxN">Länge des Chats: <b id="cxNv">6</b> Nachrichten</label>
+      <input type="range" id="cxN" min="1" max="40" step="1" value="6">
+      <div class="ctxwin" id="cxWin" aria-live="polite"></div>
+      <p class="small" id="cxCap" style="margin-top:.4rem"></p>
+    </div>
+    <div class="card">
+      <ul style="margin:0;padding-left:1.1rem">
+        <li>Bei <b>jeder</b> Antwort schickt die App den ganzen bisherigen Verlauf erneut mit. Nur so „erinnert“ sich der Chat.</li>
+        <li>Das Fenster ist begrenzt (heute oft 100 000 bis über 1 Mio. Token, also Hunderte Seiten). Ist es voll, wird gekürzt oder zusammengefasst.</li>
+        <li class="f" data-f="1">Im Fenster steht mehr als Ihre Nachricht: <b>Systemprompt</b>, ggf. Dateien, Werkzeuge, Verlauf. Dazu mehr in Sitzung 2 (Prompt-Arten).</li>
+        <li class="f" data-f="1">Folge: lange Chats werden ungenauer. Für ein neues Thema lieber einen neuen Chat beginnen.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="notes">Schieben Sie den Regler: Ab einer gewissen Länge fallen frühe Nachrichten heraus – der Systemprompt bleibt. Dieses Bild ist die wichtigste Brücke zu Sitzung 2: Prompt-Arten beschreiben, wer welchen Teil dieses Fensters schreibt. Und es ist die Grundlage für Funktionen wie Projekte oder Wissensdateien, die viele Assistenten anbieten.</div>
+</div></section>
+
+<section class="slide" id="modelle" data-title="Modelle und Ein-/Ausgaben"><div class="inner">
+  <div class="kicker">Modelllandschaft · Stand Ende 2026, schnell veränderlich</div>
+  <h2>Welche Modelle gibt es – und was geht rein und raus?</h2>
+  <div class="grid g2" style="align-items:start">
+    <div class="table-wrap"><table>
+      <tr><th>Art</th><th>Beispiele</th><th>Wo läuft es?</th></tr>
+      <tr><td><b>Kommerzielle Spitzenmodelle</b></td><td>GPT (OpenAI), Claude (Anthropic), Gemini (Google)</td><td>Cloud des Anbieters</td></tr>
+      <tr><td><b>Europäische Anbieter</b></td><td>Mistral (Le Chat)</td><td>Cloud in der EU, teils offen</td></tr>
+      <tr><td><b>Offene Modelle</b> (open weights)</td><td>Llama, Gemma, Qwen, Mistral, DeepSeek</td><td>lokal (Ollama, LM Studio) oder Schulserver</td></tr>
+      <tr><td><b>Landesangebote</b></td><td>emuKI, AIS.chat (Sachsen-Anhalt)</td><td>Zugang über den Bildungsserver; Modelle dahinter variieren</td></tr>
+    </table></div>
+    <div class="card"><h3>Ein- und Ausgaben (multimodal)</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Rein</th><th>Raus</th><th>Beispiel</th></tr>
+        <tr><td>Text</td><td>Text, Code</td><td>Arbeitsblatt, Formel in Tabellen</td></tr>
+        <tr><td>Bild, Foto</td><td>Text</td><td>Schaltplan erklären lassen</td></tr>
+        <tr><td>Text</td><td>Bild</td><td>Diffusionsmodelle, Illustrationen</td></tr>
+        <tr><td>Audio</td><td>Text</td><td>Transkription (z. B. Whisper, lokal möglich)</td></tr>
+        <tr><td>Text</td><td>Audio, Video</td><td>Vorlesen, Erklärvideos</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <p class="small f" data-f="1" style="margin-top:.6rem"><b>Reasoning-Modelle</b> „denken“ vor der Antwort in Zwischenschritten – besser bei Logik und Rechnen, langsamer und teurer. Das Grundprinzip bleibt: Token für Token.</p>
+  <div class="notes">Keine Kaufempfehlung, nur Orientierung. Wichtig ist die Unterscheidung kommerziell/Cloud gegenüber offen/lokal – das hängt direkt am Datenschutz. Für Schulen in Sachsen-Anhalt sind die Landesangebote der erste Anlaufpunkt. Multimodal heißt: Ein- und Ausgabe können Bild, Ton, Video sein – Stationen dazu gleich.</div>
+</div></section>
+
+<section class="slide" id="offline-online" data-title="Offline oder online?" data-note="Wo laufen die Daten hin? Lokal bleiben sie im Haus, die Cloud ist schneller und stärker. Kombinieren spart Kosten – bei personenbezogenen Daten nur freigegebene Angebote."><div class="inner">
+  <div class="kicker">Beispiel aus der GIZ-Keynote · eine Präsentation, drei Wege gebaut</div>
+  <h2>Offline oder online – und wer behält die Kontrolle?</h2>
+  <div class="grid g2">
+    <div>
+      <div class="oo off"><b>🏫 Offline · lokal</b><span class="small"> offenes Modell auf eigenem Rechner oder Schulserver</span>
+        <ul><li>Daten bleiben im Haus</li><li>Hardware einmal, keine Gebühr pro Nutzung</li><li>langsamer, gut für Entwürfe</li></ul></div>
+      <div class="oo on"><b>☁️ Online · Cloud</b><span class="small"> kommerzieller Dienst, Rechenzentrum oft im Ausland</span>
+        <ul><li>Daten gehen zum Anbieter</li><li>Bezahlung pro Nutzung oder Abo</li><li>schnell, stärkste Modelle</li></ul></div>
+    </div>
+    <div class="card">
+      <h3>Gemessen: dieselbe Keynote, drei Wege</h3>
+      <div class="hbar"><span>V1 offline</span><div class="tr"><div class="fl" style="width:100%"></div><span class="vl">46 Min. · 0 USD Cloud</span></div></div>
+      <div class="hbar"><span>V2 nur Cloud</span><div class="tr"><div class="fl" style="width:9%;background:var(--warm-soft);border-color:var(--warm)"></div><span class="vl" style="left:calc(9% + .4rem)">4 Min. · ≈ 2,25 USD</span></div></div>
+      <div class="hbar"><span>V3 offline + Cloud</span><div class="tr"><div class="fl" style="width:100%;background:var(--surface-2)"></div><span class="vl">46 + 3 Min. · ≈ 0,76 USD (−64 %)</span></div></div>
+      <p class="small" style="margin:.4rem 0 0">Lokales Modell qwen3.8:27b auf dem Uni-Server GX10 vs. Claude Opus 5.5. Quelle: <a href="https://ovgu-vet-teched.github.io/GIZ_impulse_lecture/behind-the-scenes.html" target="_blank" rel="noopener">GIZ-Keynote · Behind the scenes ↗</a></p>
+    </div>
+  </div>
+  <div class="card f" data-f="1" style="margin-top:.7rem"><b>Lehre daraus:</b> Lokale Modelle reichen für Entwürfe und halten sensible Daten im Haus. Qualität entsteht im Verbesserungsschritt – durch ein stärkeres Modell <i>und</i> durch Menschen. Und: Die Selbstprüfung des lokalen Modells meldete „alles in Ordnung“ – mit falschem Datum. Nie dem Qualitätsbericht der KI selbst vertrauen.</div>
+  <div class="notes">Das Beispiel stammt aus meiner GIZ-Keynote: dieselbe Aufgabe, dasselbe Material, drei Wege. Offline 46 Minuten, Cloud 4 Minuten, Kombination spart zwei Drittel der Cloud-Kosten. Für Schule heißt das: Für alles mit personenbezogenen Daten nur freigegebene oder lokale Lösungen; für unkritische Entwürfe dürfen auch Cloud-Dienste helfen – nach den Regeln der Schule. Aufgabe 7 in LiaScript.</div>
+</div></section>
+
+<section class="slide" id="stationen" data-title="Experimentierstationen"><div class="inner">
+  <div class="kicker">Arbeitsphase · 15 Min. · allein oder zu zweit · eine Station wählen</div>
+  <h2>Selbst ausprobieren: Experimentierstationen</h2>
+  <div class="grid g3 links" style="gap:.5rem">
+    <a class="card" href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener"><b>A · Transformer Explainer ↗</b><br><small>GPT-2 im Browser: Text rein, Wahrscheinlichkeiten raus, Temperatur verändern. → Aufgabe 6</small></a>
+    <a class="card" href="https://tiktokenizer.vercel.app" target="_blank" rel="noopener"><b>B · Tiktokenizer ↗</b><br><small>Echte Token zählen: Deutsch vs. Englisch, Fachbegriffe, Zahlen. → Aufgabe 5</small></a>
+    <a class="card" href="https://bbycroft.net/llm" target="_blank" rel="noopener"><b>C · LLM Visualization ↗</b><br><small>Ein Modell in 3D – von der Architektur bis zur einzelnen Rechnung.</small></a>
+    <a class="card" href="https://teachablemachine.withgoogle.com" target="_blank" rel="noopener"><b>D · Teachable Machine ↗</b><br><small>Eigenes Bildmodell mit der Webcam trainieren: Daten rein, Vorhersage raus.</small></a>
+    <a class="card" href="https://playground.tensorflow.org" target="_blank" rel="noopener"><b>E · TensorFlow Playground ↗</b><br><small>Einem neuronalen Netz beim Lernen zusehen: Schichten, Gewichte, Lernrate.</small></a>
+    <a class="card" href="https://poloclub.github.io/diffusion-explainer/" target="_blank" rel="noopener"><b>F · Diffusion Explainer ↗</b><br><small>Wie aus Rauschen ein Bild wird: Text rein, Bild raus.</small></a>
+    <a class="card" href="https://apple.github.io/embedding-atlas/" target="_blank" rel="noopener"><b>G · Embedding Atlas ↗</b><br><small>Bedeutung als Ort im Raum: Cluster, Nachbarn, Ausreißer.</small></a>
+    <a class="card" href="https://pair.withgoogle.com/explorables/" target="_blank" rel="noopener"><b>H · PAIR Explorables ↗</b><br><small>Interaktive Essays zu Verzerrung, Verallgemeinerung, Modellverhalten.</small></a>
+    <a class="card" href="https://www.3blue1brown.com/?topic=neural-networks" target="_blank" rel="noopener"><b>I · 3Blue1Brown ↗</b><br><small>Videos: neuronale Netze, Attention, Transformer (englisch, Untertitel).</small></a>
+  </div>
+  <div class="row" style="margin-top:.7rem"><div class="timer" data-min="15"></div>
+    <a class="lialink" href="https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/S1_Aufgaben.md#8" target="_blank" rel="noopener">LiaScript: Aufgaben 4–7 ↗</a></div>
+  <p class="small">Leitfrage für alle Stationen: <b>Was geht rein, was kommt raus – und wo könnte es schiefgehen?</b> Weitere Visualisierungen auf der <a href="index.html#experimente">Übersichtsseite</a>.</p>
+  <div class="notes">Fünfzehn Minuten. Jede Person wählt eine Station; A und B passen direkt zu den LiaScript-Aufgaben 5 und 6. Danach: zwei bis drei Beobachtungen im Plenum. Alle Stationen laufen im Browser ohne Anmeldung.</div>
+</div></section>
+
+<section class="slide" id="plausibel" data-title="Plausibel ist nicht wahr"><div class="inner">
+  <div class="kicker">Konsequenz · Halluzinationen verstehen</div>
+  <h2>Plausibel ist nicht wahr</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Warum Modelle irren</h3><ul style="margin:0;padding-left:1.1rem">
+      <li>Sie erzeugen <b>wahrscheinlichen</b> Text, keinen geprüften.</li>
+      <li>Trainingsdaten haben Lücken und einen <b>Stichtag</b>.</li>
+      <li>Weniger Daten in <b>Deutsch und Fachsprache</b>, kaum regionale Regeln.</li>
+      <li>Ausrichtung belohnt <b>gefällige</b> Antworten – Modelle stimmen gern zu.</li>
+    </ul></div>
+    <div class="card f" data-f="1"><h3>Was hilft</h3><ul style="margin:0;padding-left:1.1rem">
+      <li>Fachlich prüfen: Normen, Rahmenlehrplan, Sicherheitsregeln.</li>
+      <li>Geprüfte Quellen mitgeben (OER, Lehrbuchauszug) statt frei fragen.</li>
+      <li>Unsicherheit erlauben: „Wenn du unsicher bist, sag es.“</li>
+      <li>Nie die Selbstprüfung des Modells als Beweis nehmen.</li>
+    </ul></div>
+  </div>
+  <div class="lena" data-only="story">Lena versteht jetzt: Die KI war nicht „dumm“. Sie hat getan, wofür sie gebaut ist – plausiblen Text erzeugen. Prüfen ist Lenas Job. Und genau dafür braucht es ihr Fachwissen.</div>
+  <div class="notes">Fazit des Kapitels. Der UNESCO-Leitfaden sagt es so: KI-Ausgaben können plausibel und zugleich ungenau sein; Lehrkräfte müssen Fehler, Auslassungen, Verzerrungen und unsichere Empfehlungen erkennen. Das ist keine Schwäche der Lehrkraft, sondern ihre Kernkompetenz.</div>
+</div></section>
+
+<!-- ===================================================== ABSCHLUSS -->
+<section class="slide section" id="abschluss" data-title="Abschluss Sitzung 1" data-story-title="Lenas Zwischenstand" data-time="10:35"><div class="inner">
+  <div class="kicker">Abschluss · 10 Min.</div>
+  <h2 data-only="logik">Was nehmen Sie heute mit?</h2>
+  <h2 data-only="story">Lenas Zwischenstand nach Sitzung 1</h2>
+  <div class="grid g2">
+    <div>
+      <ul class="big">
+        <li><b>Kompass:</b> UNESCO-Rahmenwerk (ich) + UNESCO-Leitfaden (Schule). Erst Aneignen in allen Aspekten.</li>
+        <li><b>OER:</b> geprüftes offenes Material als Basis, TULLU, KI-Anteil kennzeichnen.</li>
+        <li><b>Prinzip:</b> nächstes Token, Wahrscheinlichkeit, kein Faktencheck.</li>
+        <li><b>Daten:</b> offline/lokal vs. Cloud – Landesangebote zuerst.</li>
+      </ul>
+    </div>
+    <div class="card task"><h3>Exit-Ticket (3 Fragen)</h3><p>Ein Item pro Lernziel – zwei Minuten.</p>
+      <a class="lialink" href="https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/S1_Aufgaben.md#12" target="_blank" rel="noopener">LiaScript: Exit-Ticket ↗</a>
+      <h3 style="margin-top:1rem">Bis zum 14.12.</h3><p class="small" style="margin:0">Optional: <a href="html/selbstlernmodul.html">Selbstlernmodul</a> Etappe 1–3 (ca. 60 Min.) · eine Experimentierstation, die Sie heute nicht geschafft haben · Lesestart aus dem Start-Set.</p></div>
+  </div>
+  <div class="lena" data-only="story">Lena schaut in ihr Notizbuch (Taste B): Sie weiß jetzt, wonach sie Prioritäten setzt und warum die KI irrt. Nächste Woche will sie lernen, wie man sie steuert – und wo die Grenzen liegen.</div>
+  <p class="small" style="margin-top:.8rem">Weiter am 14.12.: <a href="sitzung-2.html">Sitzung 2 · KI anwenden →</a></p>
+  <div class="notes">Zusammenfassung, Exit-Ticket, Ausblick. Nächste Woche: Prompting mit den sechs Prompt-Arten, Agenten, Dos & Don'ts, Werkzeuge und Lenas Entscheidung – und eine Brücke zum praktischen Crash-Kurs im Seminar.</div>
+</div></section>
+
+</main>
+
+<div class="panel" id="notesPanel"><div class="lbl">Sprechernotizen</div><div id="notesText"></div></div>
+<div class="panel" id="bookPanel"><div class="lbl">📓 Lenas Notizbuch · Was ich vor einer Entscheidung verstanden haben muss</div><ol id="bookList"></ol></div>
+<div class="panel" id="tocPanel"><div class="lbl">Kapitel & Zeitplan · Sitzung 1 · Mo 07.12.2026</div><ol id="tocList"></ol><p class="small" style="margin:.6rem 0 0"><a href="sitzung-2.html">→ Sitzung 2</a> · <a href="index.html">Übersicht</a></p></div>
+<nav class="bar" aria-label="Präsentation steuern">
+  <button id="prev" aria-label="Zurück">←</button><span class="count" id="count"></span><button id="next" aria-label="Weiter">→</button>
+  <span class="title" id="stitle"></span><span class="clock" id="clock"></span>
+  <button id="modeBtn"></button><button id="bookBtn" title="Lenas Notizbuch (B)">📓</button>
+  <button id="tocBtn" class="hide-s" title="Kapitel & Zeitplan (K)">☰ Kapitel</button>
+  <button id="notesBtn" class="hide-s" title="Sprechernotizen (N)">Notizen</button>
+  <button id="fragBtn" class="hide-s" title="Alle Aufbauschritte zeigen">Alle Schritte</button>
+  <button id="themeBtn" title="Hell/Dunkel">◐</button><button id="fsBtn" class="hide-s" title="Vollbild (F)">⛶</button>
+</nav>
+<script src="assets/deck.js"></script>
+<script src="assets/s1.js"></script>
+</body>
+</html>

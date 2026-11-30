@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI verstehen und anwenden – KI-Einführung im Referendariat</title>
+<meta name="description" content="Zwei Sitzungen KI-Einführung für Lehrkräfte im Vorbereitungsdienst an berufsbildenden Schulen: Rahmenwerke, OER, Sprachmodelle, Prompting, Agenten, Dos & Don'ts, Werkzeuge.">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  body { overflow-y: auto; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 16px 64px; }
+  section { margin: 2.6rem 0; }
+  header .row a { font-size: .95rem; }
+  .big a.card { display: block; text-decoration: none; color: var(--fg); }
+  .big a.card:hover { border-color: var(--accent); }
+  .big .card b { color: var(--accent); font-size: 1.08rem; }
+  .fmt { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem; }
+  .fmt a { font-size: .85rem; padding: .25rem .6rem; border: 1px solid var(--line); border-radius: 99px; text-decoration: none; }
+  .fmt a:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .tl td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; }
+  .litl li { margin: .35rem 0; }
+  .s2 { color: var(--warm) !important; }
+  footer { border-top: 1px solid var(--line); padding-top: 1rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Hauptseminar Referendariat · berufsbildende Schulen · Mo 07.12. und Mo 14.12.2026, jeweils 8:30–10:45</div>
+  <h1>KI verstehen und anwenden</h1>
+  <p class="lead">Eine Einführung in Künstliche Intelligenz für Lehrkräfte im Vorbereitungsdienst – erst verstehen, dann entscheiden. Mit den Prioritäten des <b>UNESCO AI Competency Framework for Teachers</b> und dem Weg des UNESCO-Leitfadens <b>„Integrating AI in TVET“</b>.</p>
+  <div class="row" style="margin-top:1rem">
+    <a class="btn" href="sitzung-1.html" style="background:var(--accent);color:#fff;border-color:var(--accent);text-decoration:none">▶ Sitzung 1 · KI verstehen</a>
+    <a class="btn" href="sitzung-2.html" style="text-decoration:none">▶ Sitzung 2 · KI anwenden</a>
+    <a class="btn" href="html/selbstlernmodul.html" style="text-decoration:none">📘 Selbstlernmodul</a>
+  </div>
+</header>
+
+<section>
+  <h2>Zwei Wege durch dieselben Inhalte</h2>
+  <div class="grid g2">
+    <div class="card"><h3>🧭 Sachlogik</h3><p style="margin:0">Die Inhalte in fachlicher Reihenfolge: Rahmenwerke → Literatur → OER → Sprachmodelle → Prompting → Agenten → Dos & Don'ts → Werkzeuge.</p>
+      <div class="fmt"><a href="sitzung-1.html?modus=logik">Sitzung 1</a><a href="sitzung-2.html?modus=logik">Sitzung 2</a></div></div>
+    <div class="card"><h3>📖 Geschichte mit Lena</h3><p style="margin:0">Lena, Lehrkraft im Vorbereitungsdienst, soll in der AG KI ihrer Schule mitentscheiden. Sie will erst verstehen – ihr Weg folgt dem UNESCO-Leitfaden: Bestandsaufnahme, kleine Schritte, klare Regeln. Ihr Notizbuch wächst mit jedem Kapitel.</p>
+      <div class="fmt"><a href="sitzung-1.html?modus=story">Sitzung 1</a><a href="sitzung-2.html?modus=story">Sitzung 2</a></div></div>
+  </div>
+  <p class="small">In der Präsentation jederzeit umschalten: Taste <b>M</b> oder Knopf unten rechts. Weitere Tasten: <b>K</b> Kapitel & Zeitplan, <b>N</b> Sprechernotizen, <b>B</b> Lenas Notizbuch, <b>F</b> Vollbild. Alle interaktiven Elemente laufen im Browser; es werden keine Daten gesendet und keine KI-Dienste aufgerufen.</p>
+</section>
+
+<section id="ablauf">
+  <h2>Ablauf</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Sitzung 1 · Mo 07.12.2026 · Verstehen</h3><div class="table-wrap"><table class="tl">
+      <tr><td>08:30</td><td>Ankommen, Umfrage, Klick → Code → Prompt, Fahrplan</td></tr>
+      <tr><td>08:45</td><td><b>1 · Rahmenwerke</b>: UNESCO-Rahmenwerk, UNESCO-Leitfaden, wer regelt was · Aufgaben 1–2</td></tr>
+      <tr><td>09:05</td><td><b>2 · Orientierungsliteratur</b></td></tr>
+      <tr><td>09:15</td><td><b>3 · Open Educational Resources</b>: 5R, Lizenzen, OER × KI · Aufgabe 3</td></tr>
+      <tr><td>09:35</td><td>Pause</td></tr>
+      <tr><td>09:45</td><td><b>4 · Wie ein Sprachmodell arbeitet</b>: nächstes Token, Token, Training & Gewichte, Kontextfenster, Modelle, offline/online · Experimentierstationen · Aufgaben 4–7</td></tr>
+      <tr><td>10:35</td><td>Zusammenfassung, Exit-Ticket</td></tr>
+    </table></div></div>
+    <div class="card"><h3 class="s2">Sitzung 2 · Mo 14.12.2026 · Anwenden</h3><div class="table-wrap"><table class="tl">
+      <tr><td>08:30</td><td>Rückblick in drei Fragen</td></tr>
+      <tr><td>08:40</td><td><b>5 · Prompting</b>: Bausteine, Techniken, sechs Prompt-Arten, Simulation, Quiz · Übung im Chat (15 Min.)</td></tr>
+      <tr><td>09:25</td><td><b>6 · Agenten</b>: Modell + Harness, Agent bei der Arbeit, Berechtigungen</td></tr>
+      <tr><td>09:45</td><td>Pause</td></tr>
+      <tr><td>09:55</td><td><b>7 · Dos & Don'ts</b>: fünf Lernräume, Sortieren, Fehler finden, Recht kompakt, UNESCO-Empfehlungen</td></tr>
+      <tr><td>10:15</td><td><b>8 · Werkzeuge & Ausblick</b>: Werkzeuglandschaft, Tool-Check, Readiness-Check</td></tr>
+      <tr><td>10:35</td><td>Entscheidung, Brücke zum Crash-Kurs, Feedback</td></tr>
+    </table></div></div>
+  </div>
+  <p class="small">Ausführlicher Moderationsleitfaden: <a href="https://github.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/blob/main/materialien/Ablaufplan.md">materialien/Ablaufplan.md</a></p>
+</section>
+
+<section id="material">
+  <h2>Material in allen Formaten</h2>
+  <div class="grid g3 big">
+    <div class="card"><b>Aufgaben Sitzung 1</b><p class="small" style="margin:.3rem 0">Kompass, Rahmen, OER-Lizenzen, Temperatur, Token, Transformer Explainer, offline/online, Exit-Ticket</p>
+      <div class="fmt"><a href="https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/S1_Aufgaben.md">LiaScript ↗</a><a href="html/s1-aufgaben.html">HTML-Kopie</a><a href="liascript/S1_Aufgaben.md">Markdown</a></div></div>
+    <div class="card"><b>Aufgaben Sitzung 2</b><p class="small" style="margin:.3rem 0">Prompt-Bausteine, Fehler finden, Prompt-Arten, Übung im Chat, Agenten-Runde, Do or Don't, Dilemma, Rückblick</p>
+      <div class="fmt"><a href="https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/S2_Aufgaben.md">LiaScript ↗</a><a href="html/s2-aufgaben.html">HTML-Kopie</a><a href="liascript/S2_Aufgaben.md">Markdown</a></div></div>
+    <div class="card"><b>Selbstlernmodul (ca. 120 Min.)</b><p class="small" style="margin:.3rem 0">Alle acht Kapitel als Geschichte mit Lena in fünf Etappen, mit Sprachausgabe – zum Nacharbeiten oder für Abwesende</p>
+      <div class="fmt"><a href="https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/Selbstlernmodul.md">LiaScript ↗</a><a href="html/selbstlernmodul.html">HTML-Kopie</a><a href="scorm/Selbstlernmodul_SCORM12.zip">SCORM 1.2 (Moodle)</a></div></div>
+  </div>
+  <p class="small"><b>LiaScript</b> öffnet die Markdown-Dateien direkt aus GitHub im offiziellen Viewer. Die <b>HTML-Kopie</b> ist derselbe Inhalt als eigenständige Webseite auf diesem Server (funktioniert auch, wenn liascript.github.io gesperrt ist; Antworten werden im Browser gespeichert). Das <b>SCORM-Paket</b> lässt sich in Moodle oder ILIAS als Lernaktivität hochladen.</p>
+</section>
+
+<section id="literatur">
+  <h2>Orientierungsliteratur</h2>
+  <div class="grid g2">
+    <div><h3>Rahmen</h3><ul class="litl">
+      <li>UNESCO (2024): <a href="https://unesdoc.unesco.org/ark:/48223/pf0000391104">AI competency framework for teachers</a>. Paris. (Miao & Cukurova)</li>
+      <li>Yang, C., Wu, W. & Tegelbeckers, H. (2026): <a href="https://connect.unevoc.unesco.org/home/UNESCO+Publications/lang=en/akt=detail/qs=6849">Integrating AI in TVET: A practical guide for institutions</a>. UNESCO-UNEVOC, CC BY-SA.</li>
+      <li>UNESCO (2023): <a href="https://unesdoc.unesco.org/ark:/48223/pf0000386693">Guidance for generative AI in education and research</a>.</li>
+      <li>Europäische Kommission (2022): <a href="https://op.europa.eu/de/publication-detail/-/publication/d81a0d54-5348-11ed-92ed-01aa75ed71a1">Ethische Leitlinien für Lehrkräfte über die Nutzung von KI und Daten für Lehr- und Lernzwecke</a>.</li>
+      <li>Verordnung (EU) 2024/1689 (<a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">KI-Verordnung</a>).</li>
+    </ul>
+    <h3>Deutschland</h3><ul class="litl">
+      <li>KMK (2024): <a href="https://www.kmk.org/fileadmin/veroeffentlichungen_beschluesse/2024/2024_10_10-Handlungsempfehlung-KI.pdf">Handlungsempfehlung für die Bildungsverwaltung zum Umgang mit Künstlicher Intelligenz in schulischen Bildungsprozessen</a>.</li>
+      <li>SWK (2024): <a href="https://www.kmk.org/fileadmin/Dateien/pdf/KMK/SWK/2024/SWK-2024-Impulspapier_LargeLanguageModels.pdf">Large Language Models und ihre Potenziale und Risiken für Lehren und Lernen in der Schule</a>. Impulspapier.</li>
+      <li>Tegelbeckers, H., Dietrich, A., Bünning, F. & Zug, S. (2025): <a href="https://atlas.unevoc.unesco.org/research-briefs/european-insights-ai-integration-in-tvet-policies-practices-and-pathways-for-inclusive-innovation">European Insights: AI Integration in TVET</a>. UNESCO-UNEVOC.</li>
+    </ul></div>
+    <div><h3>Technik</h3><ul class="litl">
+      <li>Wolfram, S. (2023): <a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/">What Is ChatGPT Doing … and Why Does It Work?</a></li>
+      <li>3Blue1Brown (2024): <a href="https://www.youtube.com/watch?v=LPZh9BOjkQs">Large Language Models explained briefly</a> (Video, 8 Min.).</li>
+      <li>Alammar, J.: <a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a>.</li>
+      <li>Vaswani, A. et al. (2017): <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>.</li>
+      <li>Bender, E. M. et al. (2021): <a href="https://doi.org/10.1145/3442188.3445922">On the Dangers of Stochastic Parrots</a>. FAccT.</li>
+    </ul>
+    <h3>Didaktik und OER</h3><ul class="litl">
+      <li>Kasneci, E. et al. (2023): <a href="https://doi.org/10.1016/j.lindif.2023.102274">ChatGPT for good?</a> Learning and Individual Differences 103.</li>
+      <li>Mollick, E. & Mollick, L. (2023): <a href="https://doi.org/10.2139/ssrn.4475995">Assigning AI: Seven Approaches for Students, with Prompts</a>.</li>
+      <li>Long, D. & Magerko, B. (2020): <a href="https://doi.org/10.1145/3313831.3376727">What is AI Literacy?</a> CHI '20.</li>
+      <li>Schmohl, T., Watanabe, A. & Schelling, K. (Hrsg.) (2023): <a href="https://doi.org/10.14361/9783839457696">Künstliche Intelligenz in der Hochschulbildung</a>. transcript, Open Access.</li>
+      <li>UNESCO (2019): <a href="https://www.unesco.org/en/legal-affairs/recommendation-open-educational-resources-oer">Recommendation on Open Educational Resources</a> · <a href="https://open-educational-resources.de">OERinfo</a> · Wiley: <a href="https://opencontent.org/definition/">5R</a></li>
+      <li>OVGU: <a href="https://ovgu-vet-teched.github.io/KI_Promptarten/">Prompt-Arten verstehen</a> (Lerneinheit mit Starter-Kit).</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="experimente">
+  <h2>Experimentieren: KI sichtbar machen</h2>
+  <p class="muted">Interaktive Visualisierungen zu Transformern, Sprachmodellen, Embeddings, Diffusion und Inferenz – alle im Browser, ohne Anmeldung.</p>
+  <div class="grid g3 big">
+    <a class="card" href="https://poloclub.github.io/transformer-explainer/"><b>Transformer Explainer ↗</b><br><small>GPT verarbeitet Text: Embeddings, Attention, MLP, nächstes Token.</small></a>
+    <a class="card" href="https://bbycroft.net/llm"><b>LLM Visualization (Bycroft) ↗</b><br><small>Ein LLM von der Architektur bis zu Tensoren und Operationen.</small></a>
+    <a class="card" href="https://www.3blue1brown.com/?topic=neural-networks"><b>3Blue1Brown ↗</b><br><small>Lineare Algebra, neuronale Netze, Backprop, Attention, Transformer.</small></a>
+    <a class="card" href="https://jalammar.github.io/illustrated-transformer/"><b>The Illustrated Transformer ↗</b><br><small>Embeddings, Q/K/V und Attention in Bildern.</small></a>
+    <a class="card" href="https://playground.tensorflow.org"><b>TensorFlow Playground ↗</b><br><small>Einem Netz beim Lernen zusehen: Schichten, Aktivierung, Lernrate.</small></a>
+    <a class="card" href="https://pair.withgoogle.com/explorables/"><b>Google PAIR Explorables ↗</b><br><small>Interaktive Essays zu LLMs, Verallgemeinerung, Interpretierbarkeit.</small></a>
+    <a class="card" href="https://distill.pub/"><b>Distill ↗</b><br><small>Visuelle Essays: t-SNE, Feature Visualization, Interpretierbarkeit.</small></a>
+    <a class="card" href="https://www.abhik.ai/concepts/category/transformers"><b>Transformer-Visualisierungen (Sarkar) ↗</b><br><small>RoPE, KV-Cache, FlashAttention, MQA, GQA.</small></a>
+    <a class="card" href="https://magazine.sebastianraschka.com/p/visual-attention-variants"><b>Attention-Varianten (Raschka) ↗</b><br><small>MHA, MQA, GQA und MLA im Vergleich.</small></a>
+    <a class="card" href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mixture-of-experts"><b>Mixture of Experts (Grootendorst) ↗</b><br><small>Routing, Experten, sparsame Aktivierung.</small></a>
+    <a class="card" href="https://handbook.modular.com/llm-inference-basics/what-is-llm-inference/"><b>LLM Inference Handbook ↗</b><br><small>Prefill, Decode, KV-Cache, Batching, Quantisierung.</small></a>
+    <a class="card" href="https://apple.github.io/embedding-atlas/"><b>Embedding Atlas ↗</b><br><small>Cluster, Nachbarschaften, Ausreißer in Embedding-Räumen.</small></a>
+    <a class="card" href="https://poloclub.github.io/diffusion-explainer/"><b>Diffusion Explainer ↗</b><br><small>Stable Diffusion Schritt für Schritt: Text rein, Bild raus.</small></a>
+    <a class="card" href="https://www.neuronpedia.org"><b>Neuronpedia ↗</b><br><small>Features, Aktivierungen und Attributionsgraphen in echten Modellen.</small></a>
+    <a class="card" href="https://seeing-theory.brown.edu"><b>Seeing Theory ↗</b><br><small>Wahrscheinlichkeit, Bayes, Verteilungen, Regression interaktiv.</small></a>
+    <a class="card" href="https://poloclub.github.io/cnn-explainer/"><b>CNN Explainer ↗</b><br><small>Faltungen, Feature Maps, Aktivierungen, Pooling.</small></a>
+    <a class="card" href="https://poloclub.github.io/ganlab/"><b>GAN Lab ↗</b><br><small>Ein GAN im Browser trainieren.</small></a>
+    <a class="card" href="https://tiktokenizer.vercel.app"><b>Tiktokenizer ↗</b><br><small>Echte Token zählen: Deutsch, Englisch, Fachsprache, Zahlen.</small></a>
+    <a class="card" href="https://teachablemachine.withgoogle.com"><b>Teachable Machine ↗</b><br><small>Eigenes Bild-, Ton- oder Posenmodell mit der Webcam trainieren.</small></a>
+  </div>
+</section>
+
+<section id="hintergrund">
+  <h2>Hintergrund</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Prioritäten: UNESCO-Rahmenwerk</h3><p class="small" style="margin:0">Ziel beider Sitzungen ist die Stufe <b>Aneignen (Acquire)</b> in allen fünf Aspekten: menschenzentrierte Haltung, Ethik, Grundlagen und Anwendungen, Pädagogik, berufliche Entwicklung. Werkzeugwissen ist nur ein Teil.</p></div>
+    <div class="card"><h3>Weg: UNESCO-Leitfaden</h3><p class="small" style="margin:0">Fünf Kernprinzipien (Autorität der Lehrkraft, Gerechtigkeit, pädagogische Zweckbindung, Transparenz, Verantwortlichkeit und Datenschutz), vier Phasen, Readiness-Werkzeug (Anhang A) und Empfehlungen für Lehrkräfte (6.3).</p></div>
+    <div class="card"><h3>Wiederverwendet</h3><p class="small" style="margin:0">Präsentationsmaschine, Klick → Code → Prompt, offline/online-Vergleich und Kontrollkette aus der <a href="https://ovgu-vet-teched.github.io/GIZ_impulse_lecture/">GIZ-Keynote</a>; Inhalte der Lerneinheit <a href="https://ovgu-vet-teched.github.io/KI_Promptarten/">Prompt-Arten verstehen</a>; LiaScript-Aufgaben aus den <a href="https://github.com/OVGU-VET-TechEd/liascript-slide-templates">LiaScript-Slide-Templates</a>.</p></div>
+    <div class="card"><h3>Wie es weitergeht</h3><p class="small" style="margin:0">Im Hauptseminar folgt ein praktischer Crash-Kurs zu einem konkreten KI-Assistenten (Projekte, Prompts, Skills). Anschlussstellen und offene Fragen: <a href="https://github.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/blob/main/materialien/Bruecke_Crashkurs.md">Handout „Brücke“</a>.</p></div>
+  </div>
+</section>
+
+<footer class="small">
+  Hannes Tegelbeckers · OVGU Magdeburg · Ingenieurpädagogik und Didaktik der technischen Bildung ·
+  Texte und Material <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code MIT, sofern nicht anders angegeben · Lena ist eine fiktive Person ·
+  <a href="https://github.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat">Quellen auf GitHub</a>
+</footer>
+</div>
+</body>
+</html>

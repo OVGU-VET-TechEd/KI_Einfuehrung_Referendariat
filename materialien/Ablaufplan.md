@@ -1,0 +1,46 @@
+# Ablaufplan und Moderationsleitfaden
+
+Hauptseminar Referendariat (berufsbildende Schulen) · zwei Sitzungen à 135 Minuten · Mo 07.12. und Mo 14.12.2026, 8:30–10:45
+
+**Leitidee:** Erst verstehen, dann entscheiden. Prioritäten nach dem UNESCO AI Competency Framework for Teachers (Stufe *Aneignen* in allen fünf Aspekten), Weg nach dem UNESCO-Leitfaden *Integrating AI in TVET* (Bestandsaufnahme → kleine Schritte → Regeln).
+
+**Darstellung:** Jede Präsentation hat zwei Modi (Taste `M`): *Sachlogik* und *Geschichte* mit Lena, einer fiktiven Lehrkraft im Vorbereitungsdienst. Im Geschichtsmodus kommen Szenen-Folien und Lena-Kästen hinzu; `B` öffnet Lenas Notizbuch, das mit jedem Kapitel wächst. Die Zeitanzeige unten rechts vergleicht die Uhrzeit mit dem Plan (orange = mehr als 5 Minuten Verzug).
+
+**Technik:** Beamer mit Browser, WLAN für die Teilnehmenden (LiaScript-Aufgaben, Experimentierstationen). Ausweichlösung ohne liascript.github.io: HTML-Kopien unter `html/`. Für Sitzung 2: Zugang zu einem dienstlich freigegebenen Chat (in Sachsen-Anhalt z. B. emuKI oder AIS.chat) vorab prüfen.
+
+## Sitzung 1 · Verstehen
+
+| Zeit | Kapitel | Inhalt | Methode | Material |
+|---|---|---|---|---|
+| 08:30 | Ankommen | Umfrage „Wo ist Ihnen KI begegnet?“, Selbsteinschätzung 1–5, Klick → Code → Prompt, Fahrplan | Handabfrage, Input | `sitzung-1.html#start` |
+| 08:45 | 1 · Rahmenwerke | UNESCO-Rahmenwerk (5 × 3, Doppelklick = „sicher“), UNESCO-Leitfaden (5 Prinzipien, 4 Phasen), Wer regelt was? (EU, KMK, Land, Schule, ich) | Input, interaktive Matrix | `#cft`, `#leitfaden`, `#rahmen` |
+| 08:58 | | Aufgaben 1–2: Kompass und Rahmen (7 Min.) | Einzelarbeit LiaScript | S1_Aufgaben #5–6 |
+| 09:05 | 2 · Literatur | Start-Set und Filter nach Zweck | Input | `#literatur` |
+| 09:15 | 3 · OER | Definition, 5R, Fundorte, Lizenz-Baukasten, TULLU, OER × KI, Urheberrecht an KI-Ausgaben | Input, Quiz | `#oer` bis `#oer-ki`, Aufgabe 3 |
+| 09:35 | Pause | 10 Min. | | |
+| 09:45 | 4 · Sprachmodelle | Nächstes Token (Würfeln mit Temperatur, RCD 30/300 mA), Token, Training und Gewichte, Kontextfenster, Modelle und Modalitäten, offline/online (GIZ-Messung) | Input mit Simulationen | `#next-token` bis `#offline-online` |
+| 10:15 | | Experimentierstationen A–I (15 Min.), Aufgaben 4–7 | Einzel-/Partnerarbeit | `#stationen`, S1_Aufgaben #8–11 |
+| 10:30 | | Plausibel ist nicht wahr | Plenum: 2–3 Beobachtungen | `#plausibel` |
+| 10:35 | Abschluss | Zusammenfassung, Exit-Ticket, Hinweis Selbstlernmodul | Einzelarbeit | `#abschluss`, S1_Aufgaben #12 |
+
+**Puffer:** Kapitel 2 lässt sich auf 5 Minuten kürzen (Liste steht auf der Website). Bei Zeitnot in Kapitel 4: „Modelle“ nur kurz zeigen.
+
+## Sitzung 2 · Anwenden
+
+| Zeit | Kapitel | Inhalt | Methode | Material |
+|---|---|---|---|---|
+| 08:30 | Rückblick | Drei Fragen zu Sitzung 1 | Handzeichen | `sitzung-2.html#rueckblick` |
+| 08:40 | 5 · Prompting | Prompt-Baukasten, sieben Techniken, Prompt-Arten (großes Bild, sechs Arten, Simulation, Vergleich, Quiz) | Input, Simulation | `#prompt-bausteine` bis `#quiz`, Aufgaben 1–4 |
+| 09:10 | | Übung im Chat (15 Min.): mindestens Interaktion vs. System und Loop von Hand | Partnerarbeit, freigegebener Chat | `#ueben`, S2_Aufgaben #8–9 |
+| 09:25 | 6 · Agenten | Agent = Modell + Harness, Kontrollkette, Agent bei der Arbeit (Sie entscheiden bei Rückfragen), Berechtigungen sortieren | Simulation, Diskussion | `#agent-was` bis `#agent-grenzen`, Aufgabe 6 |
+| 09:45 | Pause | 10 Min. | | |
+| 09:55 | 7 · Dos & Don'ts | Fünf Lernräume (Riis/UNESCO 5.3), Do or Don't, drei Fehler im Sicherheitshinweis, Recht kompakt, zehn Empfehlungen (UNESCO 6.3) | Sortieren, Plenum | `#stufen` bis `#regeln`, Aufgaben 7–8 |
+| 10:15 | 8 · Werkzeuge & Ausblick | Werkzeuglandschaft mit Datenschutz-Ampel, Tool-Check, Ausblick, Readiness-Check (Anhang A) | Einzelarbeit, Austausch | `#werkzeuge` bis `#readiness` |
+| 10:35 | Entscheidung | Acht Prüffragen bzw. Lenas Vorschlag; Brücke zum Crash-Kurs; Feedback | Plenum | `#entscheidung`, `#bruecke`, S2_Aufgaben #15 |
+
+**Puffer:** Das Dilemma (Aufgabe 8, Think-Pair-Share) ist optional und kann ins Selbstlernen wandern. Der Ausblick lässt sich auf 2 Minuten kürzen.
+
+## Nach den Sitzungen
+
+- Selbstlernmodul (LiaScript, HTML oder SCORM in Moodle) für Abwesende und zur Vertiefung, ca. 120 Minuten in fünf Etappen.
+- Handout [Brücke zum Crash-Kurs](Bruecke_Crashkurs.md) für die Fortsetzung im Seminar.

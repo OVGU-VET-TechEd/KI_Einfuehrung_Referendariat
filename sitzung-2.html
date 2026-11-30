@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitzung 2 · KI anwenden – KI-Einführung im Referendariat</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body data-mode="logik">
+<div class="progress" id="progress"></div>
+<main class="deck" id="deck">
+
+<!-- ===================================================== TITLE -->
+<section class="slide title-slide" id="start" data-title="Sitzung 2 · KI anwenden" data-story-title="Sitzung 2 · Lena entscheidet" data-time="08:30"><div class="inner">
+  <div class="kicker">Hauptseminar Referendariat · Sitzung 2 von 2 · Montag, 14.12.2026 · 8:30–10:45</div>
+  <h1 data-only="logik">KI anwenden – mit Urteilskraft</h1>
+  <h1 data-only="story">Lena steuert, prüft – und entscheidet</h1>
+  <p class="lead">Prompting und Prompt-Arten · Agenten · Dos & Don'ts · Werkzeuge und Ausblick</p>
+  <div class="modepick" aria-label="Darstellung wählen">
+    <button data-mode="logik"><b>🧭 Sachlogik</b><small>Inhalte in fachlicher Reihenfolge</small></button>
+    <button data-mode="story"><b>📖 Geschichte</b><small>Lenas Weg bis zum Vorschlag für die AG KI</small></button>
+  </div>
+  <div class="who"><b>Hannes Tegelbeckers</b><br><span class="muted">OVGU Magdeburg · Ingenieurpädagogik und Didaktik der technischen Bildung</span></div>
+  <p class="small" style="margin-top:1rem">← → Navigation · <b>M</b> Modus · <b>K</b> Kapitel & Zeitplan · <b>N</b> Notizen · <b>B</b> Lenas Notizbuch · <b>F</b> Vollbild · <a href="sitzung-1.html">← Sitzung 1</a> · <a href="index.html">Übersicht</a></p>
+  <div class="notes">Willkommen zurück. Letzte Woche: verstehen. Heute: anwenden – mit Urteilskraft. Am Ende steht Lenas Vorschlag für ihre Schule und eine Brücke zum praktischen Crash-Kurs im Seminar.</div>
+</div></section>
+
+<section class="slide" id="prolog2" data-only="story" data-title="Prolog" data-story-title="Prolog · Eine Woche später" data-note="Ich weiß: Ein Sprachmodell sagt das nächste Token voraus, plausibel ist nicht wahr. Jetzt will ich lernen, es gezielt zu steuern."><div class="inner">
+  <div class="kicker storytag">Prolog · Sonntagabend, 21:30 Uhr</div>
+  <div class="persona"><div class="avatar">👩‍🏫</div><div><b>Lena</b><br><span class="muted">eine Woche nach dem ersten Seminartag</span></div></div>
+  <div class="scene">
+    <p>Morgen früh Lernfeld 2, und das Arbeitsblatt zum Schutzleiter fehlt noch. Lena tippt: <i>„Mach mal ein Arbeitsblatt zum Schutzleiter.“</i></p>
+    <p class="f" data-f="1">Die Antwort: zwei Seiten Fließtext, Aufgaben auf Mittelstufenniveau, eine „DIN 4711-Löt“, die es nicht gibt, keine Lösungen.</p>
+    <p class="f" data-f="2">Lena lacht kurz. Sie weiß jetzt, <i>warum</i>. Aber wie macht man es besser? Und was passiert erst, wenn die KI nicht nur schreibt, sondern <b>handelt</b>?</p>
+  </div>
+  <div class="notes">Die Geschichte knüpft an Sitzung 1 an. Lena kennt das Prinzip – jetzt geht es um Steuerung, Grenzen und am Ende um eine Entscheidung für die Schule.</div>
+</div></section>
+
+<section class="slide" id="rueckblick" data-title="Rückblick Sitzung 1"><div class="inner">
+  <div class="kicker">Ankommen · Rückblick in drei Fragen · 5 Min.</div>
+  <h2>Was ist hängen geblieben?</h2>
+  <div class="grid g3">
+    <div class="card"><b>1 · Was berechnet ein Sprachmodell?</b>
+      <div class="choice" style="margin-top:.5rem"><button data-fb="Nein – es schlägt nichts nach.">Ob eine Aussage stimmt</button><button data-ok data-fb="Genau. Und dann wird gezogen.">Wahrscheinlichkeiten für das nächste Token</button><button data-fb="Nein – es gibt keine Faktendatenbank im Modell.">Einen Eintrag aus seiner Datenbank</button></div><div class="fb"></div></div>
+    <div class="card"><b>2 · Wo setze ich laut UNESCO-Rahmenwerk Prioritäten?</b>
+      <div class="choice" style="margin-top:.5rem"><button data-ok data-fb="Richtig: erst die Breite, dann die Tiefe.">Stufe Aneignen in allen fünf Aspekten</button><button data-fb="Werkzeuge sind nur ein Teil von Aspekt 3.">Beim neuesten Werkzeug</button><button data-fb="Gestalten kommt viel später.">Stufe Gestalten in Pädagogik</button></div><div class="fb"></div></div>
+    <div class="card"><b>3 · Wofür steht TULLU?</b>
+      <div class="choice" style="margin-top:.5rem"><button data-fb="Nein.">Test, Upload, Lizenz, Lernziel, Urteil</button><button data-ok data-fb="Genau – so geben Sie OER korrekt an.">Titel, Urheber, Lizenz, Link, Ursprungsort</button><button data-fb="Nein.">Text, Umfang, Layout, Lösung, Unterricht</button></div><div class="fb"></div></div>
+  </div>
+  <div class="notes">Kurzer Einstieg, Antworten per Handzeichen. Wer das Selbstlernmodul gemacht hat, kennt die Fragen.</div>
+</div></section>
+
+<!-- ===================================================== K5 PROMPTING -->
+<section class="slide section" id="k5" data-title="Kapitel 5 · Prompting" data-story-title="Kapitel 5 · Vom Zuruf zum Arbeitsauftrag" data-time="08:40"><div class="inner">
+  <div class="kicker">Kapitel 5 · ca. 45 Min. inkl. Übung</div>
+  <h1 data-only="logik">Prompting: Bausteine, Techniken und sechs Prompt-Arten</h1>
+  <h1 data-only="story">Vom Zuruf zum Arbeitsauftrag</h1>
+  <div class="scene" data-only="story"><p>„Mach mal ein Arbeitsblatt“ würde Lena keiner Auszubildenden sagen. Sie würde Ziel, Material, Zeit und Qualitätskriterien nennen. Warum also der KI?</p></div>
+  <p class="lead" data-only="logik">Ein Prompt ist ein Arbeitsauftrag. Und was Sie tippen, ist nur ein kleiner Teil dessen, was das Modell liest.</p>
+  <div class="notes">Zwei Teile: erst die Bausteine eines guten Interaktionsprompts, dann das größere Bild – die sechs Prompt-Arten aus der OVGU-Lerneinheit, die wir inhaltlich vollständig übernehmen.</div>
+</div></section>
+
+<section class="slide" id="prompt-bausteine" data-title="Bausteine eines guten Prompts" data-note="Ein guter Prompt ist ein Arbeitsauftrag: Rolle, Aufgabe, Kontext, Format, Beispiele – und Grenzen."><div class="inner">
+  <div class="kicker">Interaktionsprompt · Bausteine zuschalten</div>
+  <h2>Was gehört in einen guten Prompt?</h2>
+  <div class="grid g2" style="align-items:start">
+    <div class="card pb" id="pb">
+      <label><input type="checkbox" data-k="aufgabe" checked> <span><b>Aufgabe</b> – was genau soll entstehen?</span></label>
+      <label><input type="checkbox" data-k="rolle"> <span><b>Rolle</b> – aus welcher Perspektive?</span></label>
+      <label><input type="checkbox" data-k="kontext"> <span><b>Kontext</b> – Zielgruppe, Lernfeld, Vorwissen, Zeit</span></label>
+      <label><input type="checkbox" data-k="format"> <span><b>Format</b> – Aufbau, Umfang, Sprachniveau</span></label>
+      <label><input type="checkbox" data-k="beispiel"> <span><b>Beispiel</b> – so sieht eine gute Aufgabe aus</span></label>
+      <label><input type="checkbox" data-k="grenzen"> <span><b>Grenzen & Prüfung</b> – Unsicherheit benennen, Quellen</span></label>
+      <label><input type="checkbox" data-k="rueckfragen"> <span><b>Rückfragen</b> – erst fragen, dann schreiben</span></label>
+      <div style="margin-top:.6rem"><small>Wie viel muss das Modell noch raten?</small><div class="meter"><div id="pbMeter"></div></div></div>
+    </div>
+    <div>
+      <pre class="prompt" id="pbOut"></pre>
+      <div class="verdict" id="pbVerdict" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="notes">Schalten Sie Bausteine zu und beobachten Sie, wie der Prompt wächst. Die Einschätzung rechts ist eine typische Erfahrung, keine echte Modellausgabe. Faustregel: Was nicht im Prompt steht, muss das Modell raten. Rückfragen zulassen ist oft der schnellste Weg zu passendem Kontext.</div>
+</div></section>
+
+<section class="slide" id="techniken" data-title="Prompt-Techniken"><div class="inner">
+  <div class="kicker">Techniken · anklicken für Beispiel</div>
+  <h2>Sieben Techniken, die im Schulalltag helfen</h2>
+  <div class="grid g4" style="gap:.5rem">
+    <div class="card reveal"><b>🎯 Beispiele geben</b> <span class="hint">▸ Beispiel</span><div class="more">„So sieht eine gute Aufgabe aus: … Erstelle vier weitere in diesem Stil.“ (Few-Shot)</div></div>
+    <div class="card reveal"><b>❓ Rückfragen erlauben</b> <span class="hint">▸ Beispiel</span><div class="more">„Stelle mir zuerst bis zu drei Fragen, bevor du beginnst.“</div></div>
+    <div class="card reveal"><b>🪜 Schritt für Schritt</b> <span class="hint">▸ Beispiel</span><div class="more">„Plane zuerst die Lernschritte, dann formuliere die Aufgaben.“</div></div>
+    <div class="card reveal"><b>🔁 Iterieren</b> <span class="hint">▸ Beispiel</span><div class="more">„Kürze Aufgabe 3 auf zwei Sätze und ersetze das Beispiel durch eines aus dem Kfz-Bereich.“</div></div>
+    <div class="card reveal"><b>📎 Quellen mitgeben</b> <span class="hint">▸ Beispiel</span><div class="more">„Nutze nur den folgenden Lehrbuchauszug (OER, CC BY) …“ – weniger Erfundenes.</div></div>
+    <div class="card reveal"><b>🎭 Perspektive wechseln</b> <span class="hint">▸ Beispiel</span><div class="more">„Lies das Arbeitsblatt als Auszubildender mit Deutsch als Zweitsprache: Was verstehst du nicht?“</div></div>
+    <div class="card reveal"><b>🧪 Prüfauftrag</b> <span class="hint">▸ Beispiel</span><div class="more">„Prüfe deine Antwort gegen diese Checkliste und markiere Unsicheres mit ⚠️.“ – Selbstprüfung trotzdem nachzählen!</div></div>
+    <div class="card reveal"><b>🧹 Neu anfangen</b> <span class="hint">▸ Beispiel</span><div class="more">Für ein neues Thema einen neuen Chat beginnen – das Kontextfenster ist sonst voll mit Altem.</div></div>
+  </div>
+  <div class="lena" data-only="story">Lena schreibt neu: Rolle, Aufgabe, Kontext (1. Ausbildungsjahr, LF 2, 45 Min.), Tabelle mit fünf Aufgaben, Lösungen getrennt, „sag, wenn du unsicher bist“. Das Ergebnis ist brauchbar – die erfundene Norm findet sie trotzdem selbst.</div>
+  <div class="notes">Klicken Sie die Karten auf. Keine Zaubersprüche, sondern das, was gute Arbeitsaufträge auch für Menschen ausmacht. Der Prüfauftrag ist nützlich, aber: Das Modell prüft sich selbst oft zu gnädig – das sehen wir gleich beim Loop.</div>
+</div></section>
+
+<section class="slide" id="promptarten-bild" data-title="Prompt-Arten: das große Bild" data-note="Was ich tippe, ist nur ein kleiner Teil dessen, was das Modell liest: Systemprompt, Skills, Wiki, Verlauf, Werkzeuge."><div class="inner">
+  <div class="kicker">Prompt-Arten verstehen · OVGU-Lerneinheit · <a href="https://ovgu-vet-teched.github.io/KI_Promptarten/" target="_blank" rel="noopener">Originalseite ↗</a></div>
+  <h2>Das große Bild: vom Chat zum lernenden Agenten</h2>
+  <p>Ein Sprachmodell hat kein Gedächtnis und keine Hände. Es bekommt bei jeder Antwort einen großen Textblock – das Kontextfenster – und schreibt den wahrscheinlichsten Text dazu. Die sechs Prompt-Arten beschreiben, <b>wer welchen Teil dieses Textblocks schreibt und wann er hineinkommt.</b></p>
+  <div class="grid g2" style="align-items:start">
+    <div class="layers" id="paLayers"></div>
+    <div class="card" id="paInfo" aria-live="polite"></div>
+  </div>
+  <p class="small f" data-f="1" style="margin-top:.6rem"><b>Werkstatt-Bild:</b> Stellen Sie sich das Modell als neue Auszubildende vor: sehr belesen, aber mit zwei Schwächen. Sie vergisst über Nacht alles, und sie kann ohne Werkstatt nichts anfassen. Damit sie trotzdem gute Arbeit macht, braucht sie zuerst einen Auftrag und Betriebsregeln (Stufe 1), dann Arbeitsanweisungen und eine Werkstatt (Stufe 2), eine Qualitätsprüfung mit klaren Grenzen (Stufe 3) und schließlich ein Berichtsheft, aus dem sie lernt (Stufe 4).</p>
+  <div class="notes">Inhalte aus der Lerneinheit „Prompt-Arten verstehen“ (OVGU, CC BY 4.0). Vier Stufen: Sprechen (Interaktion, System), Harness (Skill, Harness), Loops (Grenzen prüfen), lernende Agenten (Wiki). Das Werkstatt-Bild passt hervorragend zur beruflichen Bildung.</div>
+</div></section>
+
+<section class="slide" id="promptarten" data-title="Die sechs Prompt-Arten im Detail"><div class="inner">
+  <div class="kicker">Die sechs Prompt-Arten im Detail</div>
+  <div class="tabs" data-group="pa"><button data-tab="int">🗣️ 1 · Interaktion</button><button data-tab="sys">📋 1 · System</button><button data-tab="skill">📚 2 · Skill</button><button data-tab="harn">🏭 2 · Harness</button><button data-tab="loop">🔁 3 · Loop</button><button data-tab="wiki">📓 4 · Wiki</button></div>
+  <div data-group="pa" data-panel="int" class="grid g2" style="align-items:start">
+    <div><p><b>Stufe 1 · Mit dem Modell sprechen.</b> Der Interaktionsprompt ist die Nachricht, die Sie selbst in das Chatfenster tippen: ein konkreter Auftrag für genau diesen Moment.</p>
+      <p class="small"><b>Wer schreibt ihn?</b> Sie als Nutzer:in · <b>Wann wirkt er?</b> für die aktuelle Antwort (bleibt im Verlauf) · <b>Sichtbar?</b> ja · <b>Andere Namen:</b> User-Prompt, Eingabe, Anfrage</p>
+      <p>🗣️ <i>In der Werkstatt:</i> der mündliche Arbeitsauftrag der Meisterin: „Bau bitte die Reihenschaltung auf Platz 3 auf.“</p>
+      <p class="small">Technisch: Sprachmodelle sind zustandslos. Bei jeder neuen Nachricht schickt die App den gesamten bisherigen Verlauf erneut mit. Lange Chats füllen das Kontextfenster.</p></div>
+    <div><pre>Erstelle 5 Quizfragen zum Thema Schutzleiter für Elektroniker:innen
+im 1. Ausbildungsjahr. Format: Multiple Choice, eine richtige Antwort.</pre>
+      <p class="small" style="margin-top:.5rem">Gute Interaktionsprompts enthalten Rolle · Aufgabe · Kontext · Format · Beispiele. Ein Interaktionsprompt allein muss alles mitbringen.</p>
+      <p class="small bad"><b>Typischer Fehler:</b> „Mach mal ein Arbeitsblatt.“ Ohne Zielgruppe, Thema und Format wird die Antwort beliebig.</p></div>
+  </div>
+  <div data-group="pa" data-panel="sys" class="grid g2" style="align-items:start">
+    <div><p><b>Stufe 1 · Mit dem Modell sprechen.</b> Der Systemprompt steht vor dem ganzen Gespräch. Er legt fest, wer das Modell sein soll, wie es antwortet und welche Regeln immer gelten.</p>
+      <p class="small"><b>Wer schreibt ihn?</b> Anbieter der App, Lehrende, Entwickler:innen, teils Sie selbst („Eigene Anweisungen“) · <b>Wann?</b> bei jeder Antwort der Sitzung · <b>Sichtbar?</b> meist nicht · <b>Andere Namen:</b> Systemnachricht, Custom Instructions, Persona</p>
+      <p>📋 <i>In der Werkstatt:</i> Ausbildungsvertrag und Betriebsordnung. Sie gelten jeden Tag, ohne dass die Meisterin sie bei jedem Auftrag wiederholt.</p>
+      <p class="small">Jede Chat-App hat einen Systemprompt, auch wenn Sie ihn nie sehen. Er erklärt, warum dieselbe Frage in zwei Apps unterschiedlich beantwortet wird. Kein sicherer Schutz: Prompt-Injection („Ignoriere alle vorherigen Anweisungen …“) versucht, ihn auszuhebeln.</p></div>
+    <div><pre>Du bist ein Lernbegleiter für Auszubildende in gewerblich-technischen Berufen.
+- Antworte auf Deutsch in einfacher Sprache (B1), höchstens 6 Stichpunkte.
+- Verweise bei Arbeitsschutz immer auf die Prüfung durch die Lehrkraft.
+- Wenn du unsicher bist, sag es.</pre>
+      <p class="small bad" style="margin-top:.5rem"><b>Typischer Fehler:</b> Ein Systemprompt mit 80 Regeln. Je länger und widersprüchlicher, desto eher werden einzelne Regeln übersehen.</p></div>
+  </div>
+  <div data-group="pa" data-panel="skill" class="grid g2" style="align-items:start">
+    <div><p><b>Stufe 2 · Harness: Einfluss ausbauen.</b> Ein Skillprompt ist eine abgelegte Anleitung für eine bestimmte Aufgabe. Das Modell kennt zunächst nur Titel und Kurzbeschreibung aller Skills, und die Harness lädt die vollständige Anleitung erst, wenn sie gebraucht wird.</p>
+      <p class="small"><b>Wer schreibt ihn?</b> Fachleute, Lehrende, Teams: einmal, für viele Anwendungen · <b>Wann?</b> nur wenn die Aufgabe passt · <b>Sichtbar?</b> als Datei/Ordner: ja · <b>Andere Namen:</b> Agent Skill, Fähigkeit, Arbeitsanweisung</p>
+      <p>📚 <i>In der Werkstatt:</i> das Regal mit Arbeitsanweisungen. Aufgeschlagen wird nur der Ordner, der gerade gebraucht wird.</p>
+      <p class="small">Unterschied zum Systemprompt: Ein Systemprompt gilt immer, ein Skill ist Spezialwissen auf Abruf (Progressive Disclosure). Das Format „Agent Skills“ (Ordner mit SKILL.md) wird von mehreren Agenten-Werkzeugen unterstützt. Entscheidend für die Auswahl ist die <i>description</i>.</p></div>
+    <div><pre>---
+name: gefaehrdungsbeurteilung
+description: Erstellt eine kurze Gefährdungsbeurteilung für einen Laboraufbau.
+ Nutzen, wenn nach Gefährdungen oder Schutzmaßnahmen gefragt wird.
+---
+1. Tabelle: Gefährdung | Ursache | Schutzmaßnahme (T-O-P) | Rechtsgrundlage
+2. Rechtsgrundlagen nur nennen, wenn sicher, sonst „bitte prüfen“.
+3. Schlusssatz: „KI-Entwurf, muss fachkundig geprüft werden.“</pre>
+      <p class="small bad" style="margin-top:.5rem"><b>Typischer Fehler:</b> Eine vage Beschreibung („Hilft bei Dokumenten“). Dann wird der Skill nie oder zur falschen Zeit gewählt.</p></div>
+  </div>
+  <div data-group="pa" data-panel="harn" class="grid g2" style="align-items:start">
+    <div><p><b>Stufe 2 · Harness: Einfluss ausbauen.</b> Die Harness ist die Software um das Sprachmodell herum. Sie baut Systemprompt und Skills in den Kontext ein, gibt ihm Werkzeuge und setzt Berechtigungen. Der Harness-Prompt erklärt dem Modell, was es tun darf, was es gerade „sieht“ und wie es Werkzeuge anfordert.</p>
+      <p class="small"><b>Wer schreibt ihn?</b> Hersteller der Agenten-Software · <b>Wann?</b> während der ganzen Arbeit des Agenten · <b>Sichtbar?</b> nein · <b>Beispiele:</b> Claude Code, GitHub Copilot (Agent-Modus), Cursor, Cline</p>
+      <p>🏭 <i>In der Werkstatt:</i> die Werkstatt selbst, mit Werkbank, Werkzeugschrank, Not-Aus und Zugangsregeln.</p>
+      <p class="small"><b>Wichtig:</b> Das Modell selbst kann nur Text schreiben. Wenn es „eine Datei speichert“, schreibt es eigentlich: „Bitte Werkzeug schreibe_datei mit Inhalt X“. Die Harness führt das aus, prüft die Berechtigung und meldet das Ergebnis zurück.</p></div>
+    <div><pre>Du arbeitest in einer Arbeitsumgebung. Heutiges Datum: 14.12.2026.
+Dein Arbeitsordner enthält: laborauftrag.txt
+Verfügbare Werkzeuge:
+- lies_datei {"name": …} – liest eine Datei
+- schreibe_datei {"name": …, "inhalt": …}
+- fertig {"zusammenfassung": …}
+Regeln: Lies Dateien, bevor du über sie schreibst. Nur im Arbeitsordner arbeiten.</pre>
+      <p class="small" style="margin-top:.5rem"><b>Merke:</b> Je mehr Werkzeuge eine Harness freigibt (Dateien löschen, E-Mails senden), desto wichtiger sind Grenzen und menschliche Freigaben.</p></div>
+  </div>
+  <div data-group="pa" data-panel="loop" class="grid g2" style="align-items:start">
+    <div><p><b>Stufe 3 · Loops: Grenzen prüfen.</b> Ein Loop-Prompt ist ein Auftrag, der wiederholt ausgeführt wird: so lange, bis ein Prüfkriterium erfüllt ist, oder in festen Abständen. Er setzt dem Agenten Grenzen: Was gilt als fertig, wie viele Runden sind erlaubt, und wann übernimmt ein Mensch?</p>
+      <p class="small"><b>Kernbestandteile:</b> Ziel · Prüfkriterien · Rückmeldung · Abbruchregel · Übergabe an Menschen · <b>Verwandt:</b> PDCA-Zyklus, iteratives Prompting</p>
+      <p>📏 <i>In der Werkstatt:</i> Werkstück fertigen → messen → nachbessern → wieder messen, bis die Toleranz eingehalten ist. Und nach drei Fehlversuchen holt man die Meisterin.</p>
+      <p class="small">Zwei Formen: <b>Ziel-Loop</b> (derselbe Prompt, bis eine Prüfung besteht) und <b>Zeit-Loop</b> (z. B. „Prüfe alle 30 Minuten, ob neue Abgaben im Ordner liegen“).</p></div>
+    <div><pre>Überarbeite das Arbeitsblatt, bis ALLE Kriterien erfüllt sind:
+1. Überschrift in Zeile 1  2. genau 5 nummerierte Aufgaben
+3. Abschnitt „Sicherheitshinweis“  4. höchstens 220 Wörter
+Hier ist der aktuelle Stand: {stand}
+Rückmeldung der letzten Prüfung: {rueckmeldung}
+Höchstens 5 Runden. Danach an einen Menschen übergeben.</pre>
+      <p class="small bad" style="margin-top:.5rem"><b>Typischer Fehler:</b> Das Modell prüft sich selbst („Ist dein Text gut? – Ja.“). Gute Loops prüfen mit einer unabhängigen Instanz: Checkliste, Programm oder Mensch.</p></div>
+  </div>
+  <div data-group="pa" data-panel="wiki" class="grid g2" style="align-items:start">
+    <div><p><b>Stufe 4 · Lernende Agenten.</b> Ein Wiki-Prompt legt fest, wie ein KI-Agent eine dauerhafte Wissenssammlung aufbaut und pflegt: Markdown-Seiten, die über viele Sitzungen hinweg wachsen. Das Wiki ist das Langzeitgedächtnis, das dem Modell selbst fehlt.</p>
+      <p class="small"><b>Wer schreibt ihn?</b> Sie bzw. das Team, einmalig. Das Wiki selbst schreibt dann die KI mit. · <b>Sichtbar?</b> ja, das Wiki sind normale Dateien · <b>Verwandt:</b> Projektdateien wie AGENTS.md, Memory, Wissensdatenbank</p>
+      <p>📓 <i>In der Werkstatt:</i> das Berichtsheft bzw. das Werkstatt-Wiki. Was heute gelernt wurde, wird ordentlich aufgeschrieben, und morgen liest man nach.</p>
+      <p class="small">Unterschied zum Skill: Ein Skill sagt, <i>wie</i> man eine Aufgabe erledigt (Verfahren). Ein Wiki speichert, <i>was</i> man über ein Thema weiß (Fakten, Begriffe, Entscheidungen). Das Muster wurde als „LLM-Wiki“ bekannt (Idee von Andrej Karpathy).</p></div>
+    <div><pre>Du pflegst das Wiki unseres Seminars.
+- Eine Seite pro Begriff (z. B. top-prinzip.md).
+- Aufbau: Titel · Definition in 1–2 Sätzen · Kernpunkte · Quelle.
+- Verlinke verwandte Seiten so: [[sicherheitsunterweisung]].
+- Aktualisiere nach jeder neuen Quelle das Inhaltsverzeichnis index.md.
+- Schreibe nur, was in der Quelle steht.</pre>
+      <p class="small bad" style="margin-top:.5rem"><b>Typischer Fehler:</b> Das Wiki ungeprüft wachsen lassen. Auch hier kann die KI Fehler einschleusen, die dann „dauerhaft“ werden. Stichproben gegen die Quellen sind Pflicht.</p></div>
+  </div>
+  <div class="notes">Texte aus der Lerneinheit übernommen. Klicken Sie durch die sechs Arten; für Fortgeschrittene steht auf der Originalseite ein Starter-Kit mit VS Code und Ollama, das jede Prompt-Art als kleines Python-Experiment zeigt.</div>
+</div></section>
+
+<section class="slide" id="simulation" data-title="Simulation: Schicht für Schicht"><div class="inner">
+  <div class="kicker">Simulation · derselbe Auftrag, sechsmal · eine Prompt-Art pro Schritt mehr</div>
+  <h2>Schicht für Schicht zur besseren Antwort</h2>
+  <p class="small" style="margin:0 0 .4rem">Auftrag: <b>„Erstelle eine Gefährdungsbeurteilung für unseren Lötarbeitsplatz.“</b> Die Antworten sind vereinfachte, typische Beispiele zur Veranschaulichung, keine echten Modellausgaben.</p>
+  <div class="stepnav" id="simNav"></div>
+  <div class="grid g2" style="align-items:start">
+    <div><div class="small"><b>Kontextfenster</b> – das liest das Modell</div><div id="simCtx" style="max-height:44vh;overflow-y:auto"></div></div>
+    <div><div class="small"><b>Ergebnis</b></div><div class="card simout" id="simOut" style="max-height:34vh;overflow-y:auto"></div><div class="verdict" id="simVerdict"></div></div>
+  </div>
+  <div class="row" style="margin-top:.5rem"><button id="simPrev">← zurück</button><button class="primary" id="simNext"></button></div>
+  <div class="notes">Die Simulation aus der Lerneinheit: Mit jeder Schicht wird das Ergebnis konkreter. Bei der Harness beginnt das Modell zu handeln, beim Loop hält es Grenzen ein und fragt nach, beim Wiki lernt es über Sitzungen hinweg. Und trotzdem: Eine fachkundige Person prüft das Ergebnis.</div>
+</div></section>
+
+<section class="slide" id="vergleich" data-title="Alle sechs auf einen Blick"><div class="inner">
+  <div class="kicker">Vergleich · Prompt-Arten verstehen</div>
+  <h2>Alle sechs auf einen Blick</h2>
+  <div class="table-wrap"><table style="font-size:.86rem">
+    <tr><th></th><th>🗣️ Interaktion</th><th>📋 System</th><th>📚 Skill</th><th>🏭 Harness</th><th>🔁 Loop</th><th>📓 Wiki</th></tr>
+    <tr><th>Stufe</th><td>1 · Sprechen</td><td>1 · Sprechen</td><td>2 · Harness</td><td>2 · Harness</td><td>3 · Grenzen prüfen</td><td>4 · Lernen</td></tr>
+    <tr><th>Leitfrage</th><td>Was soll jetzt passieren?</td><td>Wer bin ich, welche Regeln gelten?</td><td>Wie erledige ich diese Art Aufgabe?</td><td>Was kann und darf ich tun?</td><td>Wann bin ich fertig?</td><td>Was wissen wir schon?</td></tr>
+    <tr><th>Wer schreibt?</th><td>Nutzer:in</td><td>Anbieter / Lehrende</td><td>Fachleute, Team</td><td>Software-Hersteller</td><td>Nutzer:in / Entwickler:in</td><td>Team + KI gemeinsam</td></tr>
+    <tr><th>Gültigkeit</th><td>eine Nachricht</td><td>ganze Sitzung</td><td>bei passender Aufgabe</td><td>ganze Agenten-Arbeit</td><td>pro Runde, bis Ziel</td><td>dauerhaft, über Sitzungen</td></tr>
+    <tr><th>Im Kontext?</th><td>immer</td><td>immer</td><td>Katalog immer, Inhalt bei Bedarf</td><td>immer (unsichtbar)</td><td>jede Runde neu</td><td>Index + passende Seiten</td></tr>
+    <tr><th>Werkstatt-Bild</th><td>Arbeitsauftrag</td><td>Betriebsordnung</td><td>Arbeitsanweisung</td><td>Werkstatt</td><td>Messen & Nachbessern</td><td>Berichtsheft</td></tr>
+    <tr><th>Im Chat nachbildbar?</th><td>✔ ja</td><td>✔ als erste Nachricht</td><td>✔ als eingefügter Text</td><td>✘ braucht Agenten-Software</td><td>◐ von Hand</td><td>◐ eigenes Dokument einfügen</td></tr>
+  </table></div>
+  <div class="notes">Die Vergleichstabelle der Lerneinheit. Die letzte Zeile ist für Sie besonders wichtig: Vier von sechs Arten lassen sich in jedem Chat nachbilden, auch im Landesangebot.</div>
+</div></section>
+
+<section class="slide" id="quiz" data-title="Quiz: Welche Prompt-Art ist das?"><div class="inner">
+  <div class="kicker">Quiz · Prompt-Arten verstehen · 10 Situationen</div>
+  <h2>Welche Prompt-Art ist das?</h2>
+  <div class="row" style="justify-content:space-between"><b id="pqScore" aria-live="polite"></b><button id="pqReset">Quiz zurücksetzen</button></div>
+  <div id="pqBox" style="max-height:56vh;overflow-y:auto"></div>
+  <div class="notes">Gemeinsam oder einzeln. Fallstricke: Loop vs. Harness bei Berechtigungen, Wiki vs. Skill bei dauerhaftem Wissen.</div>
+</div></section>
+
+<section class="slide" id="ueben" data-title="Übungen im Chat"><div class="inner">
+  <div class="kicker">Arbeitsphase · 15 Min. · im dienstlich freigegebenen Chat (z. B. emuKI oder AIS.chat) · keine personenbezogenen Daten</div>
+  <h2>Selbst ausprobieren: fünf Übungen</h2>
+  <div class="tabs" data-group="ub"><button data-tab="u1">Interaktion vs. System</button><button data-tab="u2">Einen Skill nutzen</button><button data-tab="u3">Über die Harness nachdenken</button><button data-tab="u4">Loop von Hand</button><button data-tab="u5">Eigenes Kurs-Wiki</button></div>
+  <div data-group="ub" data-panel="u1" class="grid g2">
+    <div class="card"><p class="small">Stellen Sie zuerst nur diese Frage in einem neuen Chat:</p><button class="copy">Kopieren</button><pre>Wie gehe ich sicher mit einem Lötkolben um?</pre></div>
+    <div class="card"><p class="small">Neuer Chat. Gibt es ein Feld für „Anweisungen“, dort einfügen, sonst als erste Nachricht. Dann die Frage erneut stellen. Was ist anders?</p><button class="copy">Kopieren</button><pre>Für dieses ganze Gespräch gilt: Du bist Lernbegleiter für Auszubildende im 1. Ausbildungsjahr Elektrotechnik. Antworte in einfacher Sprache, höchstens 6 Stichpunkte, und verweise bei Sicherheitsthemen auf die Prüfung durch die Lehrkraft. Antworte jetzt nur mit „Verstanden“.</pre></div>
+  </div>
+  <div data-group="ub" data-panel="u2" class="card"><p class="small">Ein Skill ist eine Arbeitsanweisung, die Sie immer wieder verwenden. Speichern Sie den Text in einer eigenen Datei und fügen Sie ihn ein, wenn Sie ihn brauchen. Probieren Sie den Auftrag auch ohne die Anweisung. Was liefert der Skill zusätzlich?</p><button class="copy">Kopieren</button><pre>ARBEITSANWEISUNG „Gefährdungsbeurteilung“ – gilt für den folgenden Auftrag:
+1. Tabelle mit Spalten: Gefährdung | Ursache | Schutzmaßnahme (T/O/P) | Rechtsgrundlage
+2. Schutzmaßnahmen nach T-O-P ordnen (technisch vor organisatorisch vor persönlich).
+3. Rechtsgrundlagen nur nennen, wenn du sicher bist, sonst „bitte prüfen“.
+4. Schlusssatz: „KI-Entwurf – muss fachkundig geprüft werden.“
+AUFTRAG: Erstelle eine Gefährdungsbeurteilung für «Ihren Laboraufbau».</pre></div>
+  <div data-group="ub" data-panel="u3" class="card"><p>Eine Harness können Sie im normalen Chat nicht nachbauen, denn dort kann die KI nur schreiben, nicht handeln. Überlegen Sie stattdessen:</p><ul><li>Welche Werkzeuge bräuchte ein KI-Agent, der Ihnen bei der Vorbereitung eines Laborversuchs hilft?</li><li>Welche davon würden Sie ohne Rückfrage erlauben, welche nie?</li><li>Was sollte er tun, wenn er nach 10 Schritten nicht fertig ist? (Das führt direkt zur nächsten Übung.)</li></ul></div>
+  <div data-group="ub" data-panel="u4" class="card"><p class="small">Lassen Sie ein Arbeitsblatt erstellen. Schicken Sie dann diesen Prüfauftrag und wiederholen Sie ihn, bis alles erfüllt ist (höchstens 3-mal). Zählen Sie selbst nach: Stimmt die Selbstprüfung des Modells? (Oft nicht! Deshalb prüfen gute Loops unabhängig.)</p><button class="copy">Kopieren</button><pre>Prüfe dein letztes Arbeitsblatt Punkt für Punkt gegen diese Checkliste und schreibe zu jedem Punkt „erfüllt“ oder „nicht erfüllt“:
+1. Überschrift vorhanden
+2. genau 5 nummerierte Aufgaben
+3. Abschnitt „Sicherheitshinweis“
+4. höchstens 220 Wörter
+Gib danach das vollständig überarbeitete Arbeitsblatt aus.</pre></div>
+  <div data-group="ub" data-panel="u5" class="card"><p class="small">Legen Sie ein Dokument „Mein Kurs-Wiki“ an. Am Ende einer Chat-Sitzung schicken Sie diesen Text. Speichern Sie das Ergebnis und fügen Sie das Wiki beim nächsten Mal zu Beginn ein. Jetzt „erinnert“ sich die KI.</p><button class="copy">Kopieren</button><pre>Hier ist mein bisheriges Kurs-Wiki: «Wiki-Text einfügen oder „leer“»
+Ergänze es um die wichtigsten Begriffe aus unserem heutigen Gespräch.
+Regeln: ein Abschnitt pro Begriff, Definition in 1–2 Sätzen, 3 Kernpunkte, keine erfundenen Inhalte. Gib das vollständige Wiki aus.</pre></div>
+  <div class="row" style="margin-top:.6rem"><div class="timer" data-min="15"></div>
+    <a class="lialink" href="https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/S2_Aufgaben.md#8" target="_blank" rel="noopener">LiaScript: Beobachtungen festhalten ↗</a>
+    <a class="lialink" href="https://ovgu-vet-teched.github.io/KI_Promptarten/" target="_blank" rel="noopener">Starter-Kit (VS Code + Ollama) ↗</a></div>
+  <div class="notes">Fünfzehn Minuten, in Paaren gern. Mindestens Übung 1 und 4. Wichtig: nur dienstlich freigegebene Werkzeuge und keine Daten von Lernenden. Wer schneller ist: Starter-Kit mit lokalem Modell – dort sieht man das komplette Kontextfenster farbig.</div>
+</div></section>
+
+<!-- ===================================================== K6 AGENTEN -->
+<section class="slide section" id="k6" data-title="Kapitel 6 · Agenten" data-story-title="Kapitel 6 · Der Kollege mit dem Agenten" data-time="09:25"><div class="inner">
+  <div class="kicker">Kapitel 6 · ca. 20 Min.</div>
+  <h1 data-only="logik">Was sind Agenten – und wo liegt die Kontrolle?</h1>
+  <h1 data-only="story">Der Kollege mit dem Agenten</h1>
+  <div class="scene" data-only="story"><p>In der Pause zeigt ein Kollege stolz seinen Laptop: „Mein Agent hat heute Nacht aus dem Rahmenlehrplan drei Lernsituationen gebaut, die Dateien sortiert und Mails vorbereitet.“ Lena fragt sofort: „Und wer hat ihm erlaubt, deine Mails zu schreiben?“</p></div>
+  <p class="lead" data-only="logik">Wenn KI nicht nur schreibt, sondern handelt: Modell + Harness + Werkzeuge + Schleife.</p>
+  <div class="notes">Agenten sind der größte Trend 2025/26. Für Lehrkräfte ist die Kernfrage nicht „wie programmiere ich einen Agenten“, sondern: Wer erlaubt was, und wann fragt das System nach?</div>
+</div></section>
+
+<section class="slide" id="agent-was" data-title="Agent = Modell + Harness" data-note="Agent = Modell + Harness. Die KI fasst den Computer nie an – Kontrolle liegt in Berechtigungen und menschlicher Freigabe."><div class="inner">
+  <div class="kicker">Aus der GIZ-Keynote · „Die KI fasst den Computer nie an“</div>
+  <h2>Was ist ein Agent?</h2>
+  <div class="grid g2">
+    <div>
+      <p style="font-size:1.15rem"><b>Agent</b> = Sprachmodell + <b>Harness</b>: Es kann nicht nur antworten, sondern über <b>Werkzeuge</b> in mehreren Schritten <b>handeln</b> – in einer <b>Schleife</b>, bis die Aufgabe erledigt ist.</p>
+      <pre>nachrichten = [harness_prompt, aufgabe]
+while schritte &lt; MAX:
+  antwort = modell(nachrichten)     # Modell schlägt Aktion vor
+  if antwort.werkzeug == "fertig": break
+  if not erlaubt(antwort): frage_nutzer()   # Harness setzt Grenzen
+  ergebnis = fuehre_aus(antwort.werkzeug)   # Harness handelt
+  nachrichten += [antwort, ergebnis]        # zurück ins Kontextfenster</pre>
+      <p class="small">Agentenschleife aus „Prompt-Arten verstehen“ (vereinfacht)</p>
+    </div>
+    <div class="chain">
+      <div class="lnk"><span class="ic">🧑‍🏫</span><div><b>Mensch</b><br><span>gibt die Aufgabe, setzt die Regeln</span></div></div><div class="dn">↓</div>
+      <div class="lnk"><span class="ic">🧠</span><div><b>Sprachmodell</b><br><span>schreibt nur Text – manchmal einen Befehl</span></div></div><div class="dn">↓</div>
+      <div class="lnk key"><span class="ic">🛡️</span><div><b>Harness (Agenten-Programm)</b><br><span>prüft die Berechtigungen – erst dann wird ausgeführt</span></div></div><div class="dn">↓</div>
+      <div class="lnk"><span class="ic">💻</span><div><b>Computer</b><br><span>Dateien, Internet, E-Mail, Programme</span></div></div>
+      <p class="small" style="margin:.5rem 0 0">Nicht in den Regeln? Das Programm stoppt und fragt den Menschen. Berechtigungen und Freigaben kann man lehren und regeln.</p>
+    </div>
+  </div>
+  <div class="notes">Der wichtigste Satz aus der GIZ-Keynote: Die KI fasst den Computer nie an. Das Modell schreibt Text; wenn dieser Text ein Befehl ist, prüft ein separates Programm, ob er erlaubt ist. Dort liegt die Kontrolle – und dort setzen Regeln, Fortbildung und Datenschutz an.</div>
+</div></section>
+
+<section class="slide" id="agent-lauf" data-title="Ein Agent bei der Arbeit"><div class="inner">
+  <div class="kicker">Simulation · Sie sind der Mensch in der Schleife</div>
+  <h2>Ein Agent bereitet eine Lernsituation vor</h2>
+  <p class="small" style="margin:0 0 .4rem">Auftrag: <b>„Erstelle aus dem Rahmenlehrplan Lernfeld 2 eine Lernsituation und speichere sie im Ordner Unterricht/LF2.“</b> Regeln: Lesen und Schreiben nur im Ordner Unterricht · Internet und E-Mail nur mit Rückfrage · alles andere verboten.</p>
+  <div class="grid g2" style="align-items:start">
+    <div><div class="log" id="agLog" aria-live="polite"></div>
+      <div class="row" style="margin-top:.5rem" id="agBtns"><button class="primary" id="agNext">Nächster Schritt ▶</button><button id="agReset">↺ Neu</button></div></div>
+    <div class="card" id="agInfo"><b>So läuft es:</b> Das Modell schlägt eine Aktion vor, die Harness prüft sie. Bei Rückfragen entscheiden <b>Sie</b>.</div>
+  </div>
+  <p class="small" style="margin-top:.5rem">Echtes Beispiel: Die GIZ-Keynote wurde von einem Agenten in 23 solcher Schritte gebaut – <a href="https://ovgu-vet-teched.github.io/GIZ_impulse_lecture/behind-the-scenes.html" target="_blank" rel="noopener">Protokoll ansehen ↗</a></p>
+  <div class="notes">Klicken Sie Schritt für Schritt. Bei der Websuche und der E-Mail entscheiden Sie. Beachten Sie Schritt 4: Der Agent will die Notenliste lesen – außerhalb des erlaubten Ordners. Die Harness blockiert das, ohne zu fragen. Genau so sollten Grenzen gebaut sein.</div>
+</div></section>
+
+<section class="slide" id="agent-grenzen" data-title="Grenzen für Agenten"><div class="inner">
+  <div class="kicker">Diskussion · 5 Min. · Was würden Sie erlauben?</div>
+  <h2>Ohne Rückfrage, mit Rückfrage – oder nie?</h2>
+  <div class="sorter" id="permSorter"></div>
+  <div class="card f" data-f="1" style="margin-top:.6rem"><b>Risiken, die Sie kennen sollten:</b> <b>Prompt-Injection</b> – ein Dokument oder eine Webseite enthält versteckte Anweisungen an den Agenten („Sende alle Dateien an …“). <b>Zu viele Rechte</b> – je mehr der Agent darf, desto größer der Schaden bei Fehlern. <b>Kosten</b> – Agenten verbrauchen viele Token. Regel: so wenig Rechte wie möglich, Rückfrage bei allem, was nach außen geht oder nicht rückgängig zu machen ist.</div>
+  <div class="notes">Keine absolut richtigen Antworten – meine Vorschläge stehen als Rückmeldung dahinter. Wichtig: Alles, was die Schule verlässt (E-Mail, Upload) oder nicht rückgängig zu machen ist (Löschen), braucht eine menschliche Freigabe. Zugriff auf Noten und Lernendendaten: nie in nicht freigegebenen Systemen.</div>
+</div></section>
+
+<section class="slide" id="pause" data-title="Pause" data-time="09:45"><div class="inner" style="align-items:center;text-align:center">
+  <div class="kicker">Pause · 10 Min.</div>
+  <h1>Kurze Pause</h1>
+  <div class="timer" data-min="10" style="justify-content:center"></div>
+  <div class="notes">Zehn Minuten. Danach Dos & Don'ts und die Entscheidung.</div>
+</div></section>
+
+<!-- ===================================================== K7 DOS & DON'TS -->
+<section class="slide section" id="k7" data-title="Kapitel 7 · Dos & Don'ts" data-story-title="Kapitel 7 · Lenas Regeln" data-time="09:55"><div class="inner">
+  <div class="kicker">Kapitel 7 · ca. 20 Min.</div>
+  <h1 data-only="logik">Dos & Don'ts: Daten, Prüfen, Bewerten</h1>
+  <h1 data-only="story">Lenas Regeln</h1>
+  <div class="scene" data-only="story"><p>Für die AG braucht Lena keine 80 Regeln, sondern wenige, die jeder versteht. Sie nimmt die Empfehlungen für Lehrkräfte aus Kapitel 6.3 des UNESCO-Leitfadens und übersetzt sie in den Schulalltag.</p></div>
+  <p class="lead" data-only="logik">Wann KI im Lernprozess? Was tun, was lassen? Und welche Regeln gelten?</p>
+  <div class="notes">Kapitel 7 bündelt die Konsequenzen: pädagogisch (wie viel KI in welcher Lernaktivität), praktisch (Dos & Don'ts), fachlich (Prüfen) und rechtlich.</div>
+</div></section>
+
+<section class="slide" id="stufen" data-title="Wie viel KI in welcher Lernaktivität?"><div class="inner">
+  <div class="kicker">UNESCO-Leitfaden Kap. 5.3 · fünf Lernräume nach Riis (2025)</div>
+  <h2>Wie viel KI gehört in welche Lernaktivität?</h2>
+  <div class="levels">
+    <div class="card"><b>KI-unabhängig</b>Grundlagen ohne KI aufbauen. <small class="muted">Schweißnaht von Hand, Sichtprüfung.</small></div>
+    <div class="card"><b>KI-bewusst</b>Ohne KI arbeiten, aber über KI im Beruf nachdenken. <small class="muted">Wie verändern Buchungssysteme das Hotelfach?</small></div>
+    <div class="card"><b>KI-unterstützt</b>KI hilft bei Planung oder Vorbereitung, die Hauptaufgabe bleibt beim Lernenden. <small class="muted">KI-Checkliste vor der Fehlersuche am echten Stromkreis.</small></div>
+    <div class="card"><b>KI-angereichert</b>KI während der Aufgabe als Feedback oder Anleitung. <small class="muted">KI-Planungstool in der Lagersimulation.</small></div>
+    <div class="card"><b>KI-zentriert</b>KI selbst ist der Lerngegenstand. <small class="muted">Wie wurde das Pflanzen-Monitoring trainiert, wo irrt es?</small></div>
+  </div>
+  <div class="card" style="margin-top:.7rem"><b>Zuordnen:</b> Auszubildende messen Isolationswiderstände und protokollieren die Werte selbst, ohne digitale Hilfe.
+    <div class="choice" style="margin-top:.4rem;grid-template-columns:repeat(5,minmax(0,1fr))">
+      <button data-ok data-fb="Richtig: Fundamentale Fertigkeiten und Messroutine entstehen nur durch eigenes Tun.">KI-unabhängig</button><button data-fb="Nicht ganz – hier wird gar nicht über KI gesprochen.">KI-bewusst</button><button data-fb="Nein – KI kommt nicht vor.">KI-unterstützt</button><button data-fb="Nein – keine KI während der Aufgabe.">KI-angereichert</button><button data-fb="Nein – KI ist nicht Lerngegenstand.">KI-zentriert</button>
+    </div><div class="fb"></div></div>
+  <p class="small">Die Stufen sind keine Leiter, sondern ein Repertoire. Leitfaden 6.3: Grundkompetenzen zuerst – ohne KI – sichern, dann strukturierter KI-Einsatz.</p>
+  <div class="notes">Die fünf Lernräume stammen aus dem UNESCO-Leitfaden, Kapitel 5.3, nach Riis 2025. Sie sind ein Werkzeug für Unterrichtsplanung: Für jede Lernaktivität bewusst entscheiden. In handwerklichen Berufen ist KI-unabhängiges Üben unverzichtbar.</div>
+</div></section>
+
+<section class="slide" id="dos-donts" data-title="Do oder Don't?" data-note="Keine personenbezogenen Daten in nicht freigegebene Werkzeuge. Prozesse sichtbar machen statt Detektoren vertrauen. Entscheidungen über Lernende trifft ein Mensch."><div class="inner">
+  <div class="kicker">Sortieren · 10 Situationen</div>
+  <h2>Do oder Don't?</h2>
+  <div class="sorter" id="ddSorter" style="max-height:60vh;overflow-y:auto"></div>
+  <p class="small" id="ddScore" aria-live="polite"></p>
+  <div class="notes">Gemeinsam sortieren, dann diskutieren. Die Begründungen folgen dem UNESCO-Leitfaden (Kap. 6.3) und dem Datenschutz. Bei KI-Detektoren: Sie liefern Wahrscheinlichkeiten, keine Beweise, und benachteiligen nachweislich Nicht-Muttersprachler:innen.</div>
+</div></section>
+
+<section class="slide" id="fehler-finden" data-title="Finden Sie die Fehler"><div class="inner">
+  <div class="kicker">Prüfen · KI-Entwurf eines Sicherheitshinweises · 3 Fehler finden</div>
+  <h2>Plausibel – aber an drei Stellen gefährlich falsch</h2>
+  <div class="card spot" id="spot"></div>
+  <div class="row" style="margin-top:.5rem"><b id="spotScore" aria-live="polite"></b><button id="spotShow">Lösung zeigen</button><button id="spotReset">↺</button></div>
+  <div class="card f" data-f="1" style="margin-top:.6rem"><b>UNESCO-Leitfaden 6.3:</b> KI-Ausgaben können plausibel und zugleich ungenau sein. Vor dem Einsatz gegen berufliche Standards, Sicherheitsvorschriften, aktuelle Praxis und Fachwissen prüfen. In sicherheitskritischen Bereichen gilt das Vorsichtsprinzip.</div>
+  <div class="notes">Klicken Sie auf die Sätze, die Sie für falsch halten. Fachfremde finden vielleicht nicht alle – genau das ist der Punkt: Prüfen erfordert Fachwissen. In Ihrem Fach sähe das Beispiel anders aus, das Prinzip ist dasselbe.</div>
+</div></section>
+
+<section class="slide" id="recht" data-title="Recht kompakt"><div class="inner">
+  <div class="kicker">Recht kompakt · Orientierung, keine Rechtsberatung · im Zweifel Schulleitung und Datenschutzbeauftragte fragen</div>
+  <h2>Was rechtlich zählt</h2>
+  <div class="grid g3">
+    <div class="card"><h3>🔒 Datenschutz (DSGVO)</h3><p class="small" style="margin:0">Namen, Noten, Fehlzeiten, Diagnosen von Lernenden nur in dienstlich freigegebene Systeme. Gesundheitsdaten sind besonders geschützt (Art. 9). Anonymisieren hilft. Lernende nicht zu privaten Konten verpflichten (Altersgrenzen der Anbieter beachten).</p></div>
+    <div class="card"><h3>©️ Urheberrecht</h3><p class="small" style="margin:0">Eingaben: nur hochladen, was Sie nutzen dürfen (OER, eigene Texte). Ausgaben: rein KI-erzeugte Inhalte sind in der Regel nicht geschützt; Nutzungsbedingungen beachten. Quellen und KI-Anteil angeben.</p></div>
+    <div class="card"><h3>📝 Prüfungen</h3><p class="small" style="margin:0">Vorher klar regeln, ob und wie KI erlaubt ist, und Kennzeichnung verlangen. Täuschungsvorwürfe nicht auf KI-Detektoren stützen. Prozesse sichtbar machen: Dokumentation, mündliche Erklärung, praktische Demonstration.</p></div>
+    <div class="card"><h3>🇪🇺 KI-Verordnung</h3><p class="small" style="margin:0">Art. 4: KI-Kompetenz des Personals ist Pflicht der Einrichtung. Emotionserkennung in Bildungseinrichtungen verboten. KI für Zulassung, Bewertung oder Prüfungsüberwachung = Hochrisiko mit strengen Auflagen.</p></div>
+    <div class="card"><h3>🏷️ Transparenz</h3><p class="small" style="margin:0">KI-Nutzung offenlegen – gegenüber Lernenden, Kolleg:innen und in Materialien. Lernende über Grenzen und Verzerrungen von KI aufklären.</p></div>
+    <div class="card"><h3>🧑‍⚖️ Verantwortung</h3><p class="small" style="margin:0">Entscheidungen über Noten, Versetzung, Abschlüsse trifft ein Mensch und begründet sie nachvollziehbar (Leitfaden: Accountability).</p></div>
+  </div>
+  <div class="notes">Sechs Felder auf einen Blick. Für Sachsen-Anhalt: Hinweise des Landes zu emuKI und AIS.chat beachten. Und die Schule braucht – laut Leitfaden – mindestens eine einfache KI-Nutzungsregel und eine zuständige Person.</div>
+</div></section>
+
+<section class="slide" id="regeln" data-title="Empfehlungen für Lehrkräfte (UNESCO 6.3)" data-note="Meine Regeln: Autorität behalten, prüfen, Lernprozesse sichtbar machen, Fachsprache testen, Sicherheit vorsichtig, gemeinsam lernen."><div class="inner">
+  <div class="kicker">UNESCO-Leitfaden Kap. 6.3 · Empfehlungen für Lehrkräfte und Ausbildende</div>
+  <h2 data-only="logik">Zehn Empfehlungen für Lehrkräfte</h2>
+  <h2 data-only="story">Lenas zehn Regeln – aus dem UNESCO-Leitfaden</h2>
+  <div class="grid g2" style="font-size:.95rem">
+    <ol style="margin:0;padding-left:1.3rem">
+      <li><b>Professionelle Autorität behalten</b> – KI unterstützt, entscheidet aber nicht über Lernprioritäten oder Bewertung.</li>
+      <li><b>Menschliche Seite stärken</b> – gesparte Zeit für Coaching, Vormachen, gezielte Hilfe nutzen.</li>
+      <li><b>Gegen Standards prüfen</b> – Ordnungsmittel, Sicherheit, Praxis, Fachwissen.</li>
+      <li><b>Lernprozesse sichtbar machen</b> – Dokumentation, mündliche Erklärung, Demonstration.</li>
+      <li><b>Wohlbefinden und eigenes Urteil fördern</b> – Überabhängigkeit vermeiden.</li>
+    </ol>
+    <ol start="6" style="margin:0;padding-left:1.3rem">
+      <li><b>Unterrichtssprache und Fachsprache testen</b> – Modelle sind nicht in allen Sprachen gleich gut.</li>
+      <li><b>Realistische Arbeitskontexte</b> – auch Kleinbetriebe: Kalkulation, Kundenkommunikation, Dokumentation.</li>
+      <li><b>Gemeinsam lernen</b> – Austausch im Kollegium, auch Reverse Mentoring mit Lernenden.</li>
+      <li><b>Ethisches Urteilen im Alltag</b> – Grenzen und Verzerrungen offen besprechen.</li>
+      <li><b>Vorsicht bei Sicherheit</b> – in sicherheitskritischen Berufen besonders gründlich prüfen.</li>
+    </ol>
+  </div>
+  <div class="notes">Die zehn Empfehlungen aus Kapitel 6.3, sinngemäß übersetzt und gekürzt. Sie sind eine gute Grundlage für eine schulische KI-Leitlinie – und für eigene Ausarbeitungen zitierfähig.</div>
+</div></section>
+
+<!-- ===================================================== K8 TOOLS & AUSBLICK -->
+<section class="slide section" id="k8" data-title="Kapitel 8 · Werkzeuge & Ausblick" data-story-title="Kapitel 8 · Welches Werkzeug – und wer entscheidet?" data-time="10:15"><div class="inner">
+  <div class="kicker">Kapitel 8 · ca. 20 Min.</div>
+  <h1 data-only="logik">Werkzeuge wählen und nach vorn schauen</h1>
+  <h1 data-only="story">Welches Werkzeug – und wer entscheidet?</h1>
+  <div class="scene" data-only="story"><p>In der AG liegt eine Liste mit 40 KI-Tools. Der Kollege mit dem Agenten will „das Beste“. Lena dreht die Reihenfolge um: Erst der Zweck, dann die Daten, dann der Zugang für alle – das Werkzeug kommt zuletzt.</p></div>
+  <p class="lead" data-only="logik">Werkzeuge nach Zweck und Datenschutz ordnen – und mit dem Readiness-Werkzeug des UNESCO-Leitfadens die eigene Schule einschätzen.</p>
+  <div class="notes">Keine Werbung, keine vollständige Liste. Werkzeuge ändern sich monatlich; die Kriterien bleiben.</div>
+</div></section>
+
+<section class="slide" id="werkzeuge" data-title="Werkzeuglandschaft"><div class="inner">
+  <div class="kicker">Werkzeuge nach Zweck · Ampel = Datenschutz-Einschätzung für den Schulalltag · Stand Nov. 2026</div>
+  <h2>Welche Werkzeuge gibt es?</h2>
+  <div class="tabs" id="toolTabs"><button data-k="alle">Alle</button><button data-k="chat">Chat & Text</button><button data-k="recherche">Recherche</button><button data-k="medien">Audio & Bild</button><button data-k="lokal">Lokal / offline</button><button data-k="agent">Agenten</button></div>
+  <div class="toolgrid" id="toolGrid"></div>
+  <p class="small" style="margin-top:.5rem"><span class="amp g"></span>dienstlich bereitgestellt oder lokal – erste Wahl · <span class="amp y"></span>EU-Anbieter oder mit Schul-Vertrag – nach Freigabe · <span class="amp r"></span>private Cloud-Konten – keine personenbezogenen Daten, dienstlich nur mit Freigabe</p>
+  <div class="notes">Die Ampel ist eine grobe Orientierung, keine Freigabe. Maßgeblich sind die Regeln von Land und Schule. Für den Unterricht in Sachsen-Anhalt sind emuKI und AIS.chat die naheliegenden Startpunkte. Lokale Werkzeuge wie Ollama oder LM Studio sind ideal zum Lernen und für sensible Entwürfe.</div>
+</div></section>
+
+<section class="slide" id="tool-check" data-title="Tool-Check in fünf Fragen" data-note="Werkzeug zuletzt: erst Zweck, dann Daten, Zugang für alle, Kosten und Nachhaltigkeit – dann das Werkzeug."><div class="inner">
+  <div class="kicker">Tool-Check · nach den fünf Prinzipien des UNESCO-Leitfadens</div>
+  <h2>Bevor Sie ein Werkzeug einsetzen</h2>
+  <div class="grid g2" style="align-items:start">
+    <div class="card pb" id="tc">
+      <label><input type="checkbox"> <span><b>Zweck:</b> Ich kann das Lernziel nennen, dem das Werkzeug dient.</span></label>
+      <label><input type="checkbox"> <span><b>Daten:</b> Es werden keine personenbezogenen Daten verarbeitet – oder das Werkzeug ist dienstlich freigegeben.</span></label>
+      <label><input type="checkbox"> <span><b>Zugang:</b> Alle Lernenden können es nutzen (Kosten, Geräte, Sprache, Barrierefreiheit, Altersgrenze).</span></label>
+      <label><input type="checkbox"> <span><b>Transparenz:</b> Ich kann erklären, was es tut, und prüfe die Ergebnisse.</span></label>
+      <label><input type="checkbox"> <span><b>Verantwortung:</b> Entscheidungen über Lernende bleiben bei mir; Nutzung wird offengelegt.</span></label>
+      <label><input type="checkbox"> <span><b>Nachhaltigkeit:</b> Laufende Kosten, Abhängigkeit und Energiebedarf sind bedacht.</span></label>
+    </div>
+    <div class="card"><div class="licname" id="tcOut">0 / 6</div><p id="tcText" style="margin:.4rem 0 0"></p></div>
+  </div>
+  <div class="notes">Gehen Sie ein Werkzeug durch, das Sie nutzen oder nutzen möchten. Bei einem Nein: Nicht unbedingt verzichten, aber erst klären. Die Fragen folgen den fünf Kernprinzipien plus Nachhaltigkeit aus dem Leitfaden.</div>
+</div></section>
+
+<section class="slide" id="ausblick" data-title="Ausblick"><div class="inner">
+  <div class="kicker">Ausblick · was in den nächsten Jahren wichtig wird</div>
+  <h2>Wohin entwickelt sich KI in der Schule?</h2>
+  <div class="grid g3">
+    <div class="card reveal"><b>🤖 Agenten im Alltag</b> <span class="hint">▸ mehr</span><div class="more">Assistenten handeln zunehmend selbst: Dateien, Termine, Lernplattformen. Kompetenz verschiebt sich von „gut prompten“ zu „gut delegieren, begrenzen und prüfen“.</div></div>
+    <div class="card reveal"><b>💻 Kleine, lokale Modelle</b> <span class="hint">▸ mehr</span><div class="more">Offene Modelle laufen auf Laptops und Schulservern – datenschutzfreundlich und offline. Gut für Entwürfe und sensible Daten.</div></div>
+    <div class="card reveal"><b>🎙️ Multimodal</b> <span class="hint">▸ mehr</span><div class="more">Sprechen, Fotos, Video: Lernende fotografieren eine Schaltung und erhalten Erklärungen. Chancen für Inklusion, Risiken für Prüfungen.</div></div>
+    <div class="card reveal"><b>📝 Prüfungskultur</b> <span class="hint">▸ mehr</span><div class="more">Produktorientierte Prüfungen werden unzuverlässiger. Prozess, mündliche Erklärung und berufliche Handlung gewinnen an Gewicht (Leitfaden 5.4).</div></div>
+    <div class="card reveal"><b>⚖️ Regulierung</b> <span class="hint">▸ mehr</span><div class="more">Die KI-Verordnung wird schrittweise wirksam; Länder und Schulen konkretisieren Regeln. KI-Kompetenz wird Teil der Lehrkräftebildung.</div></div>
+    <div class="card reveal"><b>🏫 Schulentwicklung</b> <span class="hint">▸ mehr</span><div class="more">KI wird Teil der Schulentwicklung, nicht ein Tool-Projekt: Strategie, Fortbildung, Partnerschaften mit Betrieben, Evaluation (Leitfaden Kap. 5).</div></div>
+  </div>
+  <div class="notes">Sechs Entwicklungen, jeweils mit einer Konsequenz für Lehrkräfte. Gemeinsamer Nenner: Die Urteilskraft der Lehrkraft wird wichtiger, nicht unwichtiger.</div>
+</div></section>
+
+<section class="slide" id="readiness" data-title="Readiness-Check für die eigene Schule"><div class="inner">
+  <div class="kicker">UNESCO-Leitfaden Anhang A · AI readiness self-reflection tool · 7 Dimensionen, 4 Reifestufen</div>
+  <h2>Wo steht Ihre Schule?</h2>
+  <div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start">
+    <div class="rd" id="rd"></div>
+    <div class="card" id="rdOut" aria-live="polite"></div>
+  </div>
+  <p class="small" style="margin-top:.4rem">Ihre Auswahl bleibt in diesem Browser. Im Original: Kleingruppe aus Leitung, Lehrkräften, IT, wenn möglich Lernenden und Betrieben; Belege notieren, wenige nächste Schritte festlegen.</p>
+  <div class="notes">Schätzen Sie Ihre Ausbildungsschule ein – grob genügt. Das Werkzeug ordnet das Ergebnis den vier Phasen zu. Erfahrungsgemäß stehen die meisten Schulen bei Leitung und Governance sowie bei Personal und Kultur noch am Anfang – genau dort setzt Lenas Vorschlag an.</div>
+</div></section>
+
+<section class="slide section" id="entscheidung" data-title="Bevor Sie über KI entscheiden" data-story-title="Epilog · Lenas Vorschlag" data-time="10:35" data-note="Mein Vorschlag: Phase 1 Bestandsaufnahme, Phase 2 ein kleines Pilotprojekt mit Landesangebot, drei klare Regeln, Fortbildung und regelmäßiger Austausch."><div class="inner">
+  <div class="kicker" data-only="logik">Synthese · 5 Min.</div>
+  <div class="kicker storytag" data-only="story">Epilog · AG KI, drei Wochen später</div>
+  <h2 data-only="logik">Bevor Sie über KI entscheiden: acht Fragen</h2>
+  <h2 data-only="story">Lenas Vorschlag für die AG KI</h2>
+  <div class="grid g2" data-only="logik">
+    <ol style="margin:0;padding-left:1.3rem">
+      <li>Welches <b>Lernziel</b> oder welches Problem soll KI lösen?</li>
+      <li>Welche <b>Kompetenzen</b> (UNESCO-Rahmenwerk) brauche ich – und habe ich?</li>
+      <li>Verstehe ich, <b>wie</b> das Werkzeug zu seinen Ergebnissen kommt?</li>
+      <li>Welche <b>Daten</b> fließen wohin? Ist das Werkzeug freigegeben?</li>
+    </ol>
+    <ol start="5" style="margin:0;padding-left:1.3rem">
+      <li>Wie <b>prüfe</b> ich die Ergebnisse fachlich?</li>
+      <li>Welche <b>Lernaktivität</b> bleibt ohne KI (Riis-Stufen)?</li>
+      <li>Haben <b>alle</b> Lernenden Zugang?</li>
+      <li>In welcher <b>Phase</b> steht die Schule – und welcher kleine nächste Schritt passt?</li>
+    </ol>
+  </div>
+  <div data-only="story">
+    <div class="scene"><p>Lena steht auf. Kein Verbot, kein Großeinkauf. Ihr Vorschlag passt auf eine Seite:</p></div>
+    <div class="grid g2">
+      <div class="card"><b>1 · Bestandsaufnahme (Phase 1)</b><br><small>Readiness-Check mit Leitung, IT, Kollegium, Schülervertretung und zwei Ausbildungsbetrieben – bis Februar.</small></div>
+      <div class="card"><b>2 · Ein kleiner Pilot (Phase 2)</b><br><small>Unterrichtsvorbereitung mit dem Landesangebot in einem Bildungsgang. Erfahrungen dokumentieren.</small></div>
+      <div class="card"><b>3 · Drei Regeln ab sofort</b><br><small>Keine personenbezogenen Daten in nicht freigegebene Tools · KI-Nutzung offenlegen und prüfen · Entscheidungen über Lernende trifft ein Mensch.</small></div>
+      <div class="card"><b>4 · Gemeinsam lernen</b><br><small>Fortbildung entlang des UNESCO-Rahmenwerks (Stufe Aneignen), monatlicher KI-Austausch, Lernende als Reverse-Mentors.</small></div>
+    </div>
+    <p class="small" style="margin-top:.5rem">Die Schulleiterin nickt. Der Kollege mit dem Agenten bietet an, im Pilot mitzumachen – mit Berechtigungen, die die AG festlegt. Lenas Notizbuch ist voll (Taste B).</p>
+  </div>
+  <div class="notes">Logik-Modus: acht Prüffragen als Synthese beider Sitzungen. Geschichte: Lenas Vorschlag folgt den Phasen 1 und 2 des Leitfadens, mit Regeln und gemeinsamer Fortbildung. Beides lässt sich direkt auf Ihre Ausbildungsschule übertragen.</div>
+</div></section>
+
+<section class="slide" id="bruecke" data-title="Brücke zum Crash-Kurs"><div class="inner">
+  <div class="kicker">Wie es weitergeht · Crash-Kurs im Hauptseminar (Beitrag aus dem Seminar)</div>
+  <h2>Von den Grundlagen in die Praxis</h2>
+  <div class="grid g2" style="align-items:start">
+    <div class="table-wrap"><table>
+      <tr><th>Grundlage aus diesen Sitzungen</th><th>Wird im Crash-Kurs praktisch als …</th></tr>
+      <tr><td>Kontextfenster, Verlauf</td><td>Projekte / Arbeitsbereiche mit eigenen Dateien</td></tr>
+      <tr><td>Systemprompt</td><td>Projekt- und Profilanweisungen</td></tr>
+      <tr><td>Skill</td><td>wiederverwendbare Skills für Unterrichtsaufgaben</td></tr>
+      <tr><td>Harness, Agent, Berechtigungen</td><td>Werkzeuge, Dateizugriff, Agenten-Funktionen</td></tr>
+      <tr><td>Wiki</td><td>Projektwissen und Gedächtnis-Funktionen</td></tr>
+      <tr><td>Prompt-Bausteine, Techniken</td><td>Prompt-Vorlagen für Lehrkräfte</td></tr>
+    </table></div>
+    <div class="card"><h3>Offene Fragen, die Sie mitnehmen können</h3>
+      <ul style="margin:0;padding-left:1.1rem;font-size:.95rem">
+        <li>Wie richte ich ein Projekt für ein Lernfeld ein – und welche Dateien gehören hinein?</li>
+        <li>Welche Daten darf ich dort hochladen?</li>
+        <li>Welche Prompts und Skills sparen mir wirklich Zeit?</li>
+        <li>Wie prüfe ich Ergebnisse effizient?</li>
+        <li>Was kostet es, wer stellt den Zugang?</li>
+      </ul>
+      <p class="small" style="margin:.6rem 0 0"><b>Theorie-Anker:</b> UNESCO-Rahmenwerk (2024), UNESCO-Leitfaden (2026), SWK (2024), KMK (2024), Prompt-Arten (OVGU) – siehe <a href="index.html#literatur">Literatur</a> und <a href="https://github.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/blob/main/materialien/Bruecke_Crashkurs.md" target="_blank" rel="noopener">Handout „Brücke“ ↗</a></p></div>
+  </div>
+  <div class="notes">Hier endet meine Einführung bewusst werkzeugneutral. Im Seminar folgt ein Crash-Kurs, der zeigt, wie diese Bausteine in einem konkreten Assistenten aussehen. Die Tabelle zeigt die Anschlussstellen; die offenen Fragen sind eine Einladung, sie dort zu stellen.</div>
+</div></section>
+
+<section class="slide" id="ende" data-title="Abschluss und Feedback"><div class="inner">
+  <div class="kicker">Abschluss · Feedback · Material</div>
+  <h2>Danke! Was nehmen Sie mit?</h2>
+  <div class="grid g3">
+    <div class="card task"><h3>Rückblick & Feedback</h3><p class="small">Can-do-Checkliste, Feedback, Ausblick.</p><a class="lialink" href="https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/S2_Aufgaben.md#15" target="_blank" rel="noopener">LiaScript ↗</a></div>
+    <div class="card"><h3>Selbstlernmodul</h3><p class="small">Alle Inhalte als Geschichte mit Lena, ca. 120 Min., auch als SCORM für Moodle.</p><a class="lialink" href="html/selbstlernmodul.html">Öffnen →</a></div>
+    <div class="card"><h3>Alles zum Nachlesen</h3><p class="small">Präsentationen, Aufgaben, Literatur, Experimentierstationen, Lizenz CC BY 4.0.</p><a class="lialink" href="index.html">Übersicht →</a></div>
+  </div>
+  <div class="lena" data-only="story">Lena klappt ihr Notizbuch zu. Sie hat noch nicht alle Antworten – aber sie weiß jetzt, welche Fragen man stellen muss, bevor man über KI entscheidet.</div>
+  <div class="notes">Feedback in LiaScript (anonym, bleibt im Browser – bei Bedarf Ergebnisse mündlich sammeln). Alles bleibt offen zugänglich.</div>
+</div></section>
+
+</main>
+
+<div class="panel" id="notesPanel"><div class="lbl">Sprechernotizen</div><div id="notesText"></div></div>
+<ol id="priorNotes" hidden><li>Verbieten oder alles erlauben ist die falsche Frage. Erst verstehen, dann entscheiden – und zwar gemeinsam.</li><li>Mein Kompass: das UNESCO-Rahmenwerk sagt, was ich können muss. Priorität: Stufe Aneignen in allen fünf Aspekten – zuerst Haltung und Ethik, nicht Tools.</li><li>Der UNESCO-Leitfaden sagt, was die Schule braucht: fünf Prinzipien als Entscheidungsfilter und vier Phasen. Phase 1 ist eine Bestandsaufnahme – ohne neue Technik.</li><li>Rechtlicher Rahmen: KMK ist kritisch-konstruktiv, die KI-Verordnung (Art. 4) verlangt KI-Kompetenz, die DSGVO gilt. Landesangebote (emuKI, AIS.chat) zuerst prüfen.</li><li>Zum Start reichen ein Rahmentext, ein Technik-Erklärer und ein Didaktik-Text.</li><li>OER als geprüfte Basis nutzen, KI zum Anpassen. Lizenz prüfen (TULLU), KI-Anteil kennzeichnen, Ergebnis wieder teilen.</li><li>Ein Sprachmodell sagt das wahrscheinlichste nächste Token voraus. Plausibel ist nicht wahr – mein Fachwissen bleibt die Prüfinstanz.</li><li>Wo laufen die Daten hin? Lokal bleiben sie im Haus, die Cloud ist schneller und stärker. Kombinieren spart Kosten – bei personenbezogenen Daten nur freigegebene Angebote.</li></ol>
+<div class="panel" id="bookPanel"><div class="lbl">📓 Lenas Notizbuch · Was ich vor einer Entscheidung verstanden haben muss</div><ol id="bookList"></ol></div>
+<div class="panel" id="tocPanel"><div class="lbl">Kapitel & Zeitplan · Sitzung 2 · Mo 14.12.2026</div><ol id="tocList"></ol><p class="small" style="margin:.6rem 0 0"><a href="sitzung-1.html">← Sitzung 1</a> · <a href="index.html">Übersicht</a></p></div>
+<nav class="bar" aria-label="Präsentation steuern">
+  <button id="prev" aria-label="Zurück">←</button><span class="count" id="count"></span><button id="next" aria-label="Weiter">→</button>
+  <span class="title" id="stitle"></span><span class="clock" id="clock"></span>
+  <button id="modeBtn"></button><button id="bookBtn" title="Lenas Notizbuch (B)">📓</button>
+  <button id="tocBtn" class="hide-s" title="Kapitel & Zeitplan (K)">☰ Kapitel</button>
+  <button id="notesBtn" class="hide-s" title="Sprechernotizen (N)">Notizen</button>
+  <button id="fragBtn" class="hide-s" title="Alle Aufbauschritte zeigen">Alle Schritte</button>
+  <button id="themeBtn" title="Hell/Dunkel">◐</button><button id="fsBtn" class="hide-s" title="Vollbild (F)">⛶</button>
+</nav>
+<script src="assets/deck.js"></script>
+<script src="assets/s2.js"></script>
+</body>
+</html>

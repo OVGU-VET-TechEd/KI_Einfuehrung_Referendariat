@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Ein beliebiges KI-Arbeitsblatt mit Fließtext und einer erfundenen Norm, daneben die Sprechblase Mach mal ein Arbeitsblatt">
+  <rect width="480" height="300" rx="18" fill="#f7f6f2"/>
+  <rect x="200" y="24" width="190" height="256" rx="6" fill="#fff" stroke="#d9d6cc"/>
+  <text x="216" y="54" font-family="sans-serif" font-size="15" font-weight="700" fill="#1d2321">Arbeitsblatt</text>
+  <g stroke="#c9c5b9" stroke-width="5" stroke-linecap="round">
+    <path d="M216 76h158M216 92h150M216 108h158M216 124h120M216 148h158M216 164h140M216 180h158M216 196h96"/>
+  </g>
+  <rect x="212" y="210" width="150" height="24" rx="4" fill="#f6e3d2"/>
+  <text x="220" y="227" font-family="sans-serif" font-size="12" fill="#b4560a">DIN 4711-Löt ?!</text>
+  <text x="216" y="262" font-family="sans-serif" font-size="12" fill="#5b6461">Lösungen: –</text>
+  <rect x="20" y="70" width="160" height="70" rx="14" fill="#0b6f6a"/>
+  <path d="M150 140l26 20-6-20z" fill="#0b6f6a"/>
+  <text x="100" y="100" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#fff">„Mach mal ein</text>
+  <text x="100" y="120" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#fff">Arbeitsblatt.“</text>
+  <text x="100" y="200" text-anchor="middle" font-family="sans-serif" font-size="40" fill="#b4560a">?</text>
+</svg>
