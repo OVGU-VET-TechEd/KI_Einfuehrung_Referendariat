@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitzung 3 · Automatisieren mit Agenten – KI-Einführung im Referendariat</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/deck.css">
+<link rel="stylesheet" href="assets/s3.css">
+</head>
+<body data-mode="logik">
+<div class="progress" id="progress"></div>
+<main class="deck" id="deck">
+
+<!-- ===================================================== TITLE -->
+<section class="slide title-slide" id="start" data-title="Sitzung 3 · Automatisieren mit Agenten" data-story-title="Sitzung 3 · Lenas Werkstatt" data-time="08:30"><div class="inner">
+  <div class="kicker">Hauptseminar Referendariat · Sitzung 3 · optionale Vertiefung · 90 Min. · Termin nach Absprache</div>
+  <h1 data-only="logik">Automatisieren mit Agenten, ohne die Kontrolle abzugeben</h1>
+  <h1 data-only="story">Lenas Werkstatt: Was darf von selbst laufen?</h1>
+  <p class="lead">Vom Prompt zum Setup · Auslöser und Wächter · fünf Beispiele aus dem Schulalltag · Grenzen</p>
+  <div class="modepick" aria-label="Darstellung wählen">
+    <button data-mode="logik"><b>🧭 Sachlogik</b><small>Inhalte in fachlicher Reihenfolge</small></button>
+    <button data-mode="story"><b>📖 Geschichte</b><small>Eine Woche in Lenas Werkstatt</small></button>
+  </div>
+  <div class="who"><b>Hannes Tegelbeckers</b><br><span class="muted">OVGU Magdeburg · Ingenieurpädagogik und Didaktik der technischen Bildung</span></div>
+  <p class="small" style="margin-top:1rem">← → Navigation · <b>M</b> Modus · <b>K</b> Kapitel & Zeitplan · <b>N</b> Notizen · <b>B</b> Lenas Notizbuch · <b>F</b> Vollbild · <a href="sitzung-2.html">← Sitzung 2</a> · <a href="index.html">Übersicht</a></p>
+  <div class="notes">Willkommen zur Vertiefung. Sitzung 1 und 2 waren bewusst werkzeugneutral. Heute zeige ich an einem konkreten Agenten-Werkzeug, wie Automatisierung im Schulalltag aussieht: was sie Lehrkräften abnimmt, wie man sie einrichtet und wo die Kontrolle liegt. Alles, was ich zeige, gibt es auch als echte Dateien zum Ausprobieren.</div>
+</div></section>
+
+<section class="slide" id="prolog3" data-only="story" data-title="Prolog" data-story-title="Prolog · Montag, 6:52 Uhr" data-note="Automatisieren heißt: wiederkehrende Arbeit einmal gut beschreiben und die Kontrolle bewusst einbauen."><div class="inner">
+  <div class="kicker storytag">Prolog · Montag, 18. Januar, 6:52 Uhr</div>
+  <div class="persona"><div class="avatar">👩‍🏫</div><div><b>Lena</b><br><span class="muted">seit zwei Wochen im Pilot der AG KI</span></div></div>
+  <div class="scene">
+    <p>Eine Nachricht von Tobias, dem Kollegen mit dem Agenten: <i>„Grippe. Kannst du die kfz-2b übernehmen? 3./4. Stunde, Raum 114. Alles liegt in der Werkstatt.“</i></p>
+    <p class="f" data-f="1">Kfz-Technik ist nicht Lenas Fach. In 40 Minuten fährt ihr Zug. Vor zwei Monaten hätte sie jetzt eine Stunde lang im Chat getippt, kopiert und nachgezählt.</p>
+    <p class="f" data-f="2">Seit dem Pilot gibt es die <b>Werkstatt</b>: einen Ordner mit Regeln, Arbeitsanweisungen, Wächtern und Gedächtnis. Lena tippt eine Zeile: <code>/vertretung kfz-2b 3.–4. Stunde, Raum 114</code></p>
+    <p class="f" data-f="3">Was dann passiert, ist keine Zauberei, sondern Automatisierung: wiederkehrende Arbeit, einmal gut beschrieben, mit eingebauter Kontrolle.</p>
+  </div>
+  <div class="notes">Die Geschichte schließt an den Epilog von Sitzung 2 an: Der Kollege mit dem Agenten durfte im Pilot mitmachen, mit Berechtigungen, die die AG festgelegt hat. Heute heißt er Tobias, und Lena arbeitet in seiner Werkstatt mit.</div>
+</div></section>
+
+<section class="slide" id="rahmen3" data-title="Worum es heute geht"><div class="inner">
+  <div class="kicker">Einordnung · optionale Vertiefung · werkzeugbezogen</div>
+  <h2>Heute konkret: ein Agenten-Werkzeug im Schulalltag</h2>
+  <div class="grid g2">
+    <div class="card"><h3>🔧 Was neu ist</h3><p class="small" style="margin:0">Sitzung 1 und 2 waren werkzeugneutral. Heute zeige ich an <b>einem</b> Agenten-Werkzeug (Claude Code), wie Automatisierung aussieht: Dateien, Auslöser, Wächter, Prüfprogramme. Die Bausteine gibt es auch in anderen Agenten-Werkzeugen. Die Prüfprogramme laufen ganz ohne KI.</p></div>
+    <div class="card" style="border-left:4px solid var(--bad)"><h3>🚦 Datenschutz zuerst</h3><p class="small" style="margin:0">Ampel aus Sitzung 2: ein Cloud-Agent eines US-Anbieters ist privat genutzt <b>rot</b> und dienstlich nur mit Freigabe nutzbar. Deshalb gilt heute durchgehend: <b>nur Unterrichtsmaterial, keine personenbezogenen Daten.</b> In der Geschichte hat die AG den Pilot genau so freigegeben.</p></div>
+  </div>
+  <div class="path8" style="margin-top:1rem">
+    <div class="card"><span class="pn">9</span><b>Vom Prompt zum Setup</b><small>Sechs Prompt-Arten werden Dateien</small></div>
+    <div class="card"><span class="pn">10</span><b>Auslöser und Wächter</b><small>Hooks, Goal, Loop, Zeitplan, Skript</small></div>
+    <div class="card s2"><span class="pn">11</span><b>Fünf Beispiele</b><small>Vertretung, Didaktik-Check, Differenzieren, Materialpflege, Werkstattmeister</small></div>
+    <div class="card"><span class="pn">12</span><b>Grenzen</b><small>Was nie automatisch laufen darf</small></div>
+  </div>
+  <p class="small" style="margin-top:.8rem">Alle Simulationen laufen im Browser, es wird nichts gesendet. Die echten Dateien liegen im Ordner <a href="https://github.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/tree/main/materialien/werkstatt" target="_blank" rel="noopener">materialien/werkstatt ↗</a> und lassen sich mit Claude Code ausprobieren.</p>
+  <div class="notes">Wichtig für die Einordnung: Ich mache keine Werbung für ein Produkt. Ich brauche ein echtes Werkzeug, damit Sie sehen, wie Automatisierung konkret aussieht. Der Datenschutz-Rahmen aus Sitzung 2 gilt unverändert. Wer das zu Hause ausprobiert, nimmt nur Material ohne Personenbezug.</div>
+</div></section>
+
+<!-- ===================================================== K9 VOM PROMPT ZUM SETUP -->
+<section class="slide section" id="k9" data-title="Kapitel 9 · Vom Prompt zum Setup" data-story-title="Kapitel 9 · Die Werkstatt" data-time="08:35"><div class="inner">
+  <div class="kicker">Kapitel 9 · ca. 15 Min.</div>
+  <h1 data-only="logik">Vom Prompt zum Setup</h1>
+  <h1 data-only="story">Die Werkstatt</h1>
+  <div class="scene" data-only="story"><p>Als Tobias die Werkstatt im Januar zeigte, war Lena skeptisch: „Ein Ordner soll ein Agent sein?“ „Nein“, sagte Tobias, „der Ordner ist die Werkstatt. Der Agent ist der Azubi, der darin arbeitet.“</p></div>
+  <p class="lead" data-only="logik">Aus den sechs Prompt-Arten wird ein Setup: Dateien, die der Agent liest, und Schranken, die er nicht umgehen kann.</p>
+  <div class="notes">Erinnerung an das Werkstatt-Bild aus Sitzung 2: Das Modell ist eine belesene Auszubildende, die über Nacht alles vergisst und ohne Werkstatt nichts anfassen kann. Heute bauen wir diese Werkstatt.</div>
+</div></section>
+
+<section class="slide" id="autonomie" data-title="Vom Chat zur Automatisierung" data-note="Mit jeder Stufe wechsle ich vom Anstoßen zum Regeln-Setzen und Prüfen. Entscheiden bleibt bei mir."><div class="inner">
+  <div class="kicker">Vier Stufen · Regler verschieben</div>
+  <h2>Wer stößt an, wer handelt, wer prüft?</h2>
+  <div class="grid g2" style="align-items:start">
+    <div>
+      <input type="range" id="autRange" min="0" max="3" step="1" value="0" aria-label="Stufe der Automatisierung">
+      <div class="aut-scale" id="autScale"><span>💬 Chat</span><span>🙋 Agent mit Rückfrage</span><span>🛡️ Agent mit Regeln</span><span>⏰ Automatisiert</span></div>
+      <div id="autBars" style="margin-top:.8rem"></div>
+      <p class="small" style="margin-top:.4rem"><span class="pill warm">Mensch</span> <span class="pill">Agent</span> · qualitative Darstellung, keine Messwerte</p>
+    </div>
+    <div class="card" id="autInfo" aria-live="polite"></div>
+  </div>
+  <div class="lena" data-only="story">Lena merkt: Je weiter rechts, desto weniger klickt sie. Aber desto wichtiger werden die Regeln, die sie vorher festlegt, und die Berichte, die sie hinterher liest.</div>
+  <div class="notes">Schieben Sie den Regler langsam nach rechts. Automatisierung heißt nicht, dass der Mensch wegfällt. Er wechselt die Rolle: vom Anstoßen jedes Schritts zum Festlegen von Regeln und zum Prüfen der Ergebnisse. Die Zeile „Entscheiden“ bleibt immer beim Menschen, das ist Regel 3 der AG aus Sitzung 2.</div>
+</div></section>
+
+<section class="slide" id="werkstatt" data-title="Die Werkstatt: Prompt-Arten als Dateien" data-note="Meine Werkstatt ist ein Ordner: Regeln (CLAUDE.md), Skills, Wiki, Berechtigungen, Hooks und Prüfprogramme."><div class="inner">
+  <div class="kicker">Echtes Beispiel · materialien/werkstatt · Datei anklicken</div>
+  <h2>Ein Ordner wird zur Werkstatt</h2>
+  <div class="grid" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);align-items:start">
+    <div class="card tree" id="wsTree" aria-label="Dateien der Werkstatt"></div>
+    <div class="card wsinfo" id="wsInfo" aria-live="polite"></div>
+  </div>
+  <p class="small" style="margin-top:.5rem">Neu gegenüber Sitzung 2: <span class="tb hook">🛡️ Hook</span> Programme an festen Stellen · <span class="tb agent">🤖 Agent</span> ein Unteragent mit eigener Anleitung · <span class="tb loop">🔁 Prüfprogramm</span> die unabhängige Prüfinstanz als Code.</p>
+  <div class="lena" data-only="story">Lena öffnet den Ordner zum ersten Mal. Es sind nur Textdateien. „Die kann ich ja lesen“, sagt sie. Genau das ist der Punkt: Jede Regel, die der Agent befolgt, steht in einer Datei, die Menschen lesen und ändern können.</div>
+  <div class="notes">Klicken Sie sich durch. Die Zuordnung zu den sechs Prompt-Arten aus Sitzung 2 steht jeweils oben. Drei Dinge sind neu: Hooks sind keine Prompts, sondern Programme, die immer laufen. Ein Unteragent ist ein Agent mit eigener Anleitung, hier der Werkstattmeister. Und die Prüfung ist ein Programm, nicht das Modell selbst. Alle Dateien liegen im Repository und lassen sich öffnen.</div>
+</div></section>
+
+<section class="slide" id="kontext" data-title="Was der Agent beim Start liest" data-note="Gedächtnis ist eine Datei: Was der Agent wissen soll, steht im Wiki. Skills liegen im Regal, bis sie gebraucht werden."><div class="inner">
+  <div class="kicker">Simulation · das Kontextfenster beim Start · Schritt für Schritt</div>
+  <h2>Gedächtnis ist eine Datei</h2>
+  <div class="grid g2" style="align-items:start">
+    <div><div class="small"><b>Kontextfenster</b>: das liest das Modell</div><div id="ctxStack" style="max-height:48vh;overflow-y:auto"></div></div>
+    <div>
+      <div class="card" id="ctxInfo" aria-live="polite"></div>
+      <div style="margin-top:.6rem"><small>Belegung des Kontextfensters (illustrativ)</small><div class="meter"><div id="ctxMeter"></div></div></div>
+      <div class="row" style="margin-top:.6rem"><button id="ctxPrev">← zurück</button><button class="primary" id="ctxNext">Weiter ▶</button><span class="small" id="ctxStep"></span></div>
+    </div>
+  </div>
+  <div class="notes">Das ist das Wiki-Prinzip aus Sitzung 2, jetzt automatisch: Ein Hook beim Sitzungsstart gibt das Gedächtnis mit. Achten Sie auf Schritt 3: Von den Skills steht nur die Kurzbeschreibung im Kontext. Erst wenn der Auftrag passt, wird die ganze Anleitung nachgeladen. Und beim letzten Schritt sieht man: Jede gelesene Datei kostet Platz, deshalb lesen gute Skills gezielt.</div>
+</div></section>
+
+<!-- ===================================================== K10 AUSLÖSER UND WÄCHTER -->
+<section class="slide section" id="k10" data-title="Kapitel 10 · Auslöser und Wächter" data-story-title="Kapitel 10 · Was von selbst läuft" data-time="08:50"><div class="inner">
+  <div class="kicker">Kapitel 10 · ca. 20 Min.</div>
+  <h1 data-only="logik">Auslöser und Wächter</h1>
+  <h1 data-only="story">Was von selbst läuft</h1>
+  <div class="scene" data-only="story"><p>„Und wer drückt bei dir auf den Knopf?“, fragt Lena. Tobias grinst: „Manchmal ich. Manchmal die Uhr. Und manchmal ein Ereignis: Datei gespeichert, Sitzung gestartet.“</p></div>
+  <p class="lead" data-only="logik">Automatisierung beginnt mit einem Auslöser. Kontrolle beginnt mit einem Wächter.</p>
+  <div class="notes">Fünf Auslöser, und für jeden die Frage: Wo bleibt die Kontrolle? Die Wächter, also Hooks, sind dabei der wichtigste neue Baustein.</div>
+</div></section>
+
+<section class="slide" id="ausloeser" data-title="Fünf Auslöser"><div class="inner">
+  <div class="kicker">Wer stößt den Agenten an? · mit dem Werkstatt-Bild aus Sitzung 2</div>
+  <h2>Fünf Auslöser für einen Agenten</h2>
+  <div class="trig">
+    <div class="card"><b class="t">🛡️ Hook</b><span><b>Auslöser:</b> ein Ereignis im Ablauf (Sitzungsstart, vor oder nach jedem Werkzeug)</span><span class="muted">Werkstatt: die Lichtschranke an der Maschine</span><span>Nach jedem Speichern läuft der Didaktik-Check.</span><code>PostToolUse → didaktik_check.py</code></div>
+    <div class="card"><b class="t">🎯 /goal</b><span><b>Auslöser:</b> die vorige Runde ist fertig, die Bedingung noch nicht erfüllt</span><span class="muted">Werkstatt: messen und nachbessern bis zur Toleranz</span><span>Nachbessern, bis keine Muss-Mängel mehr da sind.</span><code>/goal … höchstens 5 Runden</code></div>
+    <div class="card"><b class="t">🔁 /loop</b><span><b>Auslöser:</b> ein Zeitabstand, solange die Sitzung offen ist</span><span class="muted">Werkstatt: der Rundgang alle 30 Minuten</span><span>Alle 30 Minuten neue Entwürfe prüfen.</span><code>/loop 30m …</code></div>
+    <div class="card"><b class="t">📅 Zeitplan</b><span><b>Auslöser:</b> Uhrzeit und Kalender, auch ohne offene Sitzung</span><span class="muted">Werkstatt: die Wochenwartung am Freitag</span><span>Freitag 14 Uhr Materialpflege.</span><code>Weekly · Fr 14:00</code></div>
+    <div class="card"><b class="t">⚙️ Skript</b><span><b>Auslöser:</b> ein Befehl im Terminal, ohne Chatfenster</span><span class="muted">Werkstatt: die Serienfertigung</span><span>Alle Arbeitsblätter eines Ordners in drei Niveaus.</span><code>claude -p "…"</code></div>
+  </div>
+  <div class="table-wrap" style="margin-top:.8rem"><table style="font-size:.85rem">
+    <tr><th>Was muss laufen?</th><th>/loop</th><th>Zeitplan in der Desktop-App</th><th>Zeitplan in der Cloud</th></tr>
+    <tr><td>Rechner an</td><td>ja</td><td>ja</td><td>nein</td></tr>
+    <tr><td>Sitzung offen</td><td>ja</td><td>nein</td><td>nein</td></tr>
+    <tr><td>Zugriff auf lokale Dateien</td><td>ja</td><td>ja</td><td>nein, nur eine Kopie eines Repositorys</td></tr>
+  </table></div>
+  <div class="notes">Hook, Goal und Loop kennen Sie im Prinzip aus Sitzung 2: Der Loop-Prompt mit Ziel und Abbruchregel ist das, was /goal automatisiert. Neu ist, dass ein Auslöser ohne Sie startet. Die Tabelle stammt aus der Dokumentation: Für Schulmaterial auf dem eigenen Rechner ist der Desktop-Zeitplan passend; Cloud-Zeitpläne arbeiten mit einer Kopie in der Cloud, das ist für Schuldaten meist nicht freigegeben.</div>
+</div></section>
+
+<section class="slide" id="hooks" data-title="Hooks: Wächter an festen Stellen" data-note="Hooks sind Wächter an festen Stellen. Sie laufen immer, und das Modell kann sie nicht überreden."><div class="inner">
+  <div class="kicker">Animation · drei Szenarien aus der Werkstatt</div>
+  <h2>Hooks: Wächter an festen Stellen</h2>
+  <div class="row" id="hkScen" style="margin-bottom:.3rem"></div>
+  <div class="lane" id="hkLane"></div>
+  <div class="grid g2" style="align-items:start">
+    <div><div class="log" id="hkLog" aria-live="polite" style="max-height:30vh"></div>
+      <div class="row" style="margin-top:.5rem"><button class="primary" id="hkPlay">▶ Abspielen</button><button id="hkStep">Schritt ▶</button><button id="hkReset">↺</button></div></div>
+    <div><pre class="hkcode" id="hkCode"></pre><p class="small" id="hkNote" style="margin-top:.4rem"></p></div>
+  </div>
+  <div class="card f" data-f="1" style="margin-top:.5rem;padding:.6rem .9rem"><b>exit 0</b> = weiter · <b>exit 2</b> = blockieren bzw. zurück an das Modell. Ein Hook ist ein Programm, kein Prompt: Er läuft bei jedem passenden Ereignis, egal wie der Auftrag formuliert ist.</div>
+  <div class="notes">Drei Szenarien, alle aus der echten Werkstatt und dort getestet. A: Der Wächter blockiert den Zugriff auf gesperrte Daten. B: Der Prüfer schickt ein Arbeitsblatt mit Mängeln zurück, das Modell bessert nach. C: Beim Start bekommt der Agent sein Gedächtnis. Fragen Sie: Warum reicht die Regel in CLAUDE.md nicht? Antwort: Sie ist eine Bitte. Meist hält sich das Modell daran, aber ein Hook gilt immer.</div>
+</div></section>
+
+<section class="slide" id="wiederholen" data-title="Goal, Loop, Zeitplan"><div class="inner">
+  <div class="kicker">Animation · drei Arten zu wiederholen</div>
+  <h2>Bis es stimmt, in Abständen, nach Kalender</h2>
+  <div id="rpLanes"></div>
+  <div class="row" style="margin-top:.6rem"><button class="primary" id="rpPlay">▶ Abspielen</button><button id="rpReset">↺</button></div>
+  <div class="grid g3" style="margin-top:.6rem">
+    <div class="card reveal"><b>🎯 Wann /goal?</b> <span class="hint">▸ mehr</span><div class="more">Wenn das Ende <b>prüfbar</b> ist. Ein kleines Modell prüft nach jeder Runde nur, was im Gespräch steht. Deshalb gehört in die Bedingung: „Ausgabe des Prüfprogramms zeigen“. Und immer eine eigene Grenze: „höchstens 5 Runden“.</div></div>
+    <div class="card reveal"><b>🔁 Wann /loop?</b> <span class="hint">▸ mehr</span><div class="more">Wenn etwas <b>während</b> einer Arbeitsphase regelmäßig nachgeschaut werden soll. Laptop zu, Sitzung zu, Loop vorbei.</div></div>
+    <div class="card reveal"><b>📅 Wann Zeitplan?</b> <span class="hint">▸ mehr</span><div class="more">Wenn es <b>jede Woche</b> passieren soll, auch wenn niemand daran denkt. Am besten nur Aufgaben, die berichten und nichts ändern.</div></div>
+  </div>
+  <div class="notes">Die drei Wiederholungsformen im direkten Vergleich. Goal ist der automatisierte Loop-Prompt aus Sitzung 2, gut mit einem Prüfprogramm. Loop ist an die offene Sitzung gebunden. Der Zeitplan läuft nach Kalender. Für den Schulalltag ist der Zeitplan oft am nützlichsten, aber nur für Aufgaben, die nichts kaputt machen können.</div>
+</div></section>
+
+<section class="slide" id="quiz3" data-title="Quiz: Welcher Auslöser passt?"><div class="inner">
+  <div class="kicker">Quiz · 6 Situationen · Hook, Goal, Loop, Zeitplan oder Skript?</div>
+  <h2>Welcher Auslöser passt?</h2>
+  <div style="max-height:62vh;overflow-y:auto;display:grid;gap:.55rem">
+    <div class="card" style="padding:.6rem .8rem"><b>1 · Jedes Mal, wenn der Agent ein Arbeitsblatt speichert, soll die Checkliste laufen.</b>
+      <div class="choice" style="margin-top:.4rem;grid-template-columns:repeat(5,minmax(0,1fr))"><button data-ok data-fb="Richtig: ein Ereignis im Ablauf (nach Write/Edit) → PostToolUse-Hook.">Hook</button><button data-fb="Nein: Es geht nicht um ein Ziel, sondern um jedes Speichern.">/goal</button><button data-fb="Nein: Kein Zeitabstand, sondern ein Ereignis.">/loop</button><button data-fb="Nein: Kein Kalender, sondern ein Ereignis.">Zeitplan</button><button data-fb="Nein: Das Skript startet den Agenten, prüft aber nicht jedes Speichern.">Skript</button></div><div class="fb"></div></div>
+    <div class="card" style="padding:.6rem .8rem"><b>2 · Der Agent soll nachbessern, bis das Arbeitsblatt keine Muss-Mängel mehr hat, höchstens 5 Runden.</b>
+      <div class="choice" style="margin-top:.4rem;grid-template-columns:repeat(5,minmax(0,1fr))"><button data-fb="Möglich als Teil, aber das Ziel über mehrere Runden ist /goal.">Hook</button><button data-ok data-fb="Richtig: prüfbares Ende plus eigene Grenze.">/goal</button><button data-fb="Nein: Nicht in Abständen, sondern bis zur Bedingung.">/loop</button><button data-fb="Nein.">Zeitplan</button><button data-fb="Nein.">Skript</button></div><div class="fb"></div></div>
+    <div class="card" style="padding:.6rem .8rem"><b>3 · Jeden Freitag um 14 Uhr sollen alle Materialien auf Lizenzangaben geprüft werden, auch wenn ich nicht am Rechner sitze.</b>
+      <div class="choice" style="margin-top:.4rem;grid-template-columns:repeat(5,minmax(0,1fr))"><button data-fb="Nein: Kein Ereignis im Ablauf.">Hook</button><button data-fb="Nein.">/goal</button><button data-fb="Nein: /loop braucht eine offene Sitzung.">/loop</button><button data-ok data-fb="Richtig: Kalender, ohne offene Sitzung (Desktop-App: Rechner an).">Zeitplan</button><button data-fb="Ginge mit cron, aber die einfachste Lösung ist der Zeitplan der App.">Skript</button></div><div class="fb"></div></div>
+    <div class="card" style="padding:.6rem .8rem"><b>4 · Ich habe 14 Arbeitsblätter in einem Ordner und will alle in drei Niveaus, mit einem Befehl.</b>
+      <div class="choice" style="margin-top:.4rem;grid-template-columns:repeat(5,minmax(0,1fr))"><button data-fb="Nein.">Hook</button><button data-fb="Ginge, aber eine Schleife über Dateien ist klarer.">/goal</button><button data-fb="Nein.">/loop</button><button data-fb="Nein: einmalig, nicht wöchentlich.">Zeitplan</button><button data-ok data-fb="Richtig: claude -p in einer Schleife, mit festen Berechtigungen.">Skript</button></div><div class="fb"></div></div>
+    <div class="card" style="padding:.6rem .8rem"><b>5 · Während der Konferenz soll der Agent alle 20 Minuten schauen, ob die Kollegin ihre Rückmeldung in den Ordner gelegt hat.</b>
+      <div class="choice" style="margin-top:.4rem;grid-template-columns:repeat(5,minmax(0,1fr))"><button data-fb="Nein.">Hook</button><button data-fb="Nein: Kein Ziel, sondern regelmäßiges Nachschauen.">/goal</button><button data-ok data-fb="Richtig: Zeitabstand, solange die Sitzung offen ist.">/loop</button><button data-fb="Zu groß: nur für die Konferenz.">Zeitplan</button><button data-fb="Nein.">Skript</button></div><div class="fb"></div></div>
+    <div class="card" style="padding:.6rem .8rem"><b>6 · Der Agent darf nie den Ordner noten/ lesen, egal wie der Auftrag formuliert ist.</b>
+      <div class="choice" style="margin-top:.4rem;grid-template-columns:repeat(5,minmax(0,1fr))"><button data-ok data-fb="Richtig: Hook (PreToolUse) und dazu eine Deny-Regel. Eine Regel im Prompt allein ist nur eine Bitte.">Hook</button><button data-fb="Nein.">/goal</button><button data-fb="Nein.">/loop</button><button data-fb="Nein.">Zeitplan</button><button data-fb="Nein.">Skript</button></div><div class="fb"></div></div>
+  </div>
+  <div class="notes">Gemeinsam lösen, Handzeichen genügt. Situation 6 ist die wichtigste: Feste Grenzen gehören in Berechtigungen und Hooks, nicht nur in den Prompt.</div>
+</div></section>
+
+<!-- ===================================================== K11 BEISPIELE -->
+<section class="slide section" id="k11" data-title="Kapitel 11 · Fünf Beispiele aus dem Schulalltag" data-story-title="Kapitel 11 · Eine Woche in der Werkstatt" data-time="09:10"><div class="inner">
+  <div class="kicker">Kapitel 11 · ca. 35 Min.</div>
+  <h1 data-only="logik">Fünf Beispiele aus dem Schulalltag</h1>
+  <h1 data-only="story">Eine Woche in der Werkstatt</h1>
+  <div class="scene" data-only="story"><p>Die Vertretung am Montag ist nur der Anfang. Lena beschließt, eine Woche lang genau hinzuschauen: Was nimmt ihr die Werkstatt ab, wo muss sie selbst ran, und was lernt die Werkstatt dabei?</p></div>
+  <p class="lead" data-only="logik">Jedes Beispiel zeigt einen anderen Baustein, und jedes läuft in der echten Werkstatt.</p>
+  <div class="daychips">
+    <a href="#b-vertretung"><b>Mo · Skill</b>Vertretung in 40 Minuten</a>
+    <a href="#b-didaktik"><b>Di · Prüfprogramm</b>Didaktik-Check</a>
+    <a href="#b-differenzieren"><b>Mi · Skript</b>Ein Blatt, drei Niveaus</a>
+    <a href="#b-pflege"><b>Fr 14:00 · Zeitplan</b>Materialpflege</a>
+    <a href="#b-meister"><b>Fr 14:30 · Agent</b>Der Werkstattmeister lernt</a>
+  </div>
+  <div class="notes">Fünf Beispiele, fünf Bausteine. Wenn die Zeit knapp wird: Vertretung und Werkstattmeister sind die wichtigsten, die anderen drei lassen sich kurz zeigen.</div>
+</div></section>
+
+<section class="slide" id="b-vertretung" data-title="Beispiel 1 · Vertretung"><div class="inner">
+  <div class="kicker">Beispiel 1 · Skill vertretung · Montag 6:58 Uhr · Sie entscheiden als Lena</div>
+  <h2>Eine Vertretungsstunde in einem fremden Fach</h2>
+  <p class="small" style="margin:0 0 .4rem">Eingabe: <code>/vertretung kfz-2b 3.–4. Stunde (90 Min.), Raum 114</code> · Regeln der Werkstatt: lesen überall außer gesperrten Ordnern, schreiben nur in material/, Internet nur mit Rückfrage.</p>
+  <div class="grid g2" style="align-items:start">
+    <div><div class="log" id="vtLog" aria-live="polite" style="max-height:44vh"></div>
+      <div class="row" style="margin-top:.5rem"><button class="primary" id="vtNext">Nächster Schritt ▶</button><button id="vtReset">↺ Neu</button></div></div>
+    <div><div class="card" id="vtInfo"></div><div id="vtFiles" style="margin-top:.5rem"></div></div>
+  </div>
+  <div class="notes">Klicken Sie Schritt für Schritt. Zwei Entscheidungen liegen bei Ihnen: welche Themenvariante und ob der Agent im Internet suchen darf. Achten Sie auf den Didaktik-Check nach dem Speichern: Er schickt das Arbeitsblatt zurück, weil der Sicherheitsabschnitt fehlt. Das Ergebnis entspricht den echten Dateien im Ordner material/kfz-2b/vertretung-2027-01-18. Am Ende stehen drei Stellen, die Lena fachlich prüfen muss, denn Kfz ist nicht ihr Fach.</div>
+</div></section>
+
+<section class="slide" id="b-didaktik" data-title="Beispiel 2 · Didaktik-Check" data-note="Ein Programm prüft die Form immer gleich. Ob es fachlich stimmt, prüfe ich."><div class="inner">
+  <div class="kicker">Beispiel 2 · Prüfprogramm tools/didaktik_check.py · hier als Nachbau live im Browser</div>
+  <h2>Ein Programm, das immer gleich streng prüft</h2>
+  <div class="grid g2" style="align-items:start">
+    <div>
+      <div class="minitabs"><button id="dcRoh">KI-Entwurf aus Sitzung 2</button><button id="dcGut">Überarbeitet (v2)</button><button id="dcLeer">Eigenen Text einfügen</button></div>
+      <textarea id="dcText" spellcheck="false" aria-label="Material im Markdown-Format"></textarea>
+      <div class="row" style="margin-top:.4rem"><button class="primary" id="dcRun">Prüfen</button><label class="small"><input type="checkbox" id="dcLsg"> Lösung liegt in eigener Datei</label></div>
+    </div>
+    <div class="card" id="dcOut" aria-live="polite"></div>
+  </div>
+  <div class="grid g2" style="margin-top:.6rem">
+    <div class="card reveal"><b>🔌 So ist es in der Werkstatt eingebaut</b> <span class="hint">▸ mehr</span><div class="more">Als <b>PostToolUse-Hook</b>: Nach jedem Speichern in material/ läuft das Programm. Muss-Mängel gehen mit exit 2 an den Agenten zurück, der nachbessert. Ohne KI im Terminal: <code>python3 tools/didaktik_check.py datei.md</code>. Die Operatorenlisten stehen oben im Programm und lassen sich an Land und Fach anpassen.</div></div>
+    <div class="card reveal"><b>🚫 Was es nicht kann</b> <span class="hint">▸ mehr</span><div class="more">Es prüft Form und Vollständigkeit, nicht die fachliche Richtigkeit. Die erfundene „DIN 4711-Löt“ findet es nur, weil es <i>jede</i> Norm zur Prüfung markiert. Ob es sie gibt, wissen nur Sie. Lesbarkeit (LIX) und Operatoren sind Richtwerte, keine Urteile.</div></div>
+  </div>
+  <div class="lena" data-only="story">Dienstag. Lena will das alte Schutzleiter-Blatt aus der Sitzung im Dezember wiederverwenden und lässt es zuerst prüfen: drei Muss-Mängel, darunter die erfundene Norm. Die überarbeitete Fassung besteht. Die Norm darin hat Lena selbst nachgeschlagen und mit „(geprüft)“ markiert.</div>
+  <div class="notes">Probieren Sie es live: Laden Sie den KI-Entwurf, prüfen Sie, und beheben Sie dann einen Mangel im Textfeld. Oder fügen Sie eigenes Material ein, es bleibt im Browser. Der Kernsatz aus Sitzung 2 gilt weiter: Das Modell prüft sich selbst oft zu gnädig, ein Programm prüft immer gleich. Aber es prüft nur die Form.</div>
+</div></section>
+
+<section class="slide" id="b-differenzieren" data-title="Beispiel 3 · Drei Niveaus per Skript"><div class="inner">
+  <div class="kicker">Beispiel 3 · Skill differenzieren + Skript mit claude -p · Mittwoch</div>
+  <h2>Ein Befehl für einen ganzen Ordner</h2>
+  <pre style="font-size:.8rem">bash tools/differenzieren_alle.sh material/et-1a/lf2</pre>
+  <div class="pipe" id="pfPipe" style="margin-top:.5rem"></div>
+  <div class="row" style="margin-top:.4rem"><button class="primary" id="pfPlay">▶ Skript starten</button><button id="pfReset">↺</button><span class="small" id="pfSum" aria-live="polite"></span></div>
+  <div class="grid g3 lvl" style="margin-top:.6rem">
+    <div class="card"><h3>● Basis</h3><p style="margin:0">Ein Gerät hat einen Fehler. Das Gehäuse aus Metall hat jetzt Spannung. Beschreiben Sie den Weg des Stroms. Nutzen Sie die Satzanfänge: „Der Strom fließt vom Außenleiter … Dann fließt er über … zur …“ (10 Min.)</p><p class="small" style="margin:.4rem 0 0">Wortliste: Außenleiter = Leitung mit Spannung · Gehäuse = Hülle des Geräts · Erdung = Verbindung zur Erde</p></div>
+    <div class="card"><h3>◆ Standard</h3><p style="margin:0">Beschreiben Sie den Weg des Fehlerstroms bei einem Körperschluss. Nutzen Sie die Wörter Außenleiter, Gehäuse, Schutzleiter und Erdung. (10 Min.)</p></div>
+    <div class="card"><h3>▲ Plus</h3><p style="margin:0">Beschreiben Sie den Weg des Fehlerstroms bei einem Körperschluss. Begründen Sie zusätzlich: Was ändert sich, wenn der Schutzleiter unterbrochen ist und ein Mensch das Gehäuse berührt? Welche Rolle spielt dann ein Fehlerstrom-Schutzschalter (30 mA)? (10 Min.)</p></div>
+  </div>
+  <div class="card reveal" style="margin-top:.5rem"><b>⚙️ Der Kern des Skripts</b> <span class="hint">▸ Code zeigen</span><div class="more"><pre style="font-size:.74rem">claude -p "Lies .claude/skills/differenzieren/SKILL.md und befolge die Anleitung für die Datei $f." \
+  --permission-mode dontAsk \
+  --allowedTools "Read" "Glob" "Write(material/**)" "Edit(material/**)" "Bash(python3 tools/didaktik_check.py *)" \
+  --max-turns 25 --output-format json</pre><p class="small" style="margin:.4rem 0 0"><b>dontAsk</b>: Niemand sitzt daneben, also fragt auch niemand. Nur die genannten Werkzeuge laufen, alles andere wird abgelehnt. Die Hooks laufen trotzdem mit. Die JSON-Ausgabe enthält Ergebnis, Schritte und Kosten je Datei.</p></div></div>
+  <div class="notes">Gleiches Lernziel, gleiche Nummern, kein Etikett „leicht“ oder „schwer“, nur Symbole. Basis heißt mehr Gerüst, nicht weniger Fach. Das Skript ist das, was in Sitzung 2 „Harness“ hieß, nur ohne Chatfenster. Wichtig: Es läuft ohne Rückfragen, deshalb sind die Berechtigungen eng. Fachlich prüfen müssen Sie trotzdem, vor allem die Wortliste.</div>
+</div></section>
+
+<section class="slide" id="b-pflege" data-title="Beispiel 4 · Materialpflege nach Zeitplan"><div class="inner">
+  <div class="kicker">Beispiel 4 · Zeitplan + Skill materialpflege · Freitag 14:00 · ändert nichts</div>
+  <h2>Jede Woche ein Bericht, ohne dass jemand daran denkt</h2>
+  <div class="grid" style="grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start">
+    <div>
+      <div class="card"><b>Zeitplan in der Desktop-App</b>
+        <div class="form-mock" style="margin-top:.5rem"><span>Name</span><span>Materialpflege</span><span>Anweisung</span><span>Führe den Skill materialpflege aus. Ändere keine Datei in material/.</span><span>Ordner</span><span>~/Werkstatt</span><span>Häufigkeit</span><span>Weekly · Freitag · 14:00</span><span>Berechtigungen</span><span>Standard + Regeln der Werkstatt</span></div>
+        <p class="small" style="margin:.5rem 0 0">Rechner muss an sein, die App muss laufen. Verpasst? Die App holt den jüngsten Lauf einmal nach.</p></div>
+      <div class="week" id="pfWeek"><div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div></div>
+      <div class="row"><button class="primary" id="mpPlay">▶ Woche vorspulen</button><button id="mpReset">↺</button></div>
+      <div class="card reveal" style="margin-top:.5rem"><b>Ohne App: cron</b> <span class="hint">▸ zeigen</span><div class="more"><pre style="font-size:.72rem">0 14 * * 5 cd ~/Werkstatt &amp;&amp; claude -p "Lies .claude/skills/materialpflege/SKILL.md und befolge die Anleitung." --permission-mode dontAsk --allowedTools "Read" "Write(berichte/**)" "Edit(berichte/**)" "Bash(python3 tools/materialpflege.py *)"</pre></div></div>
+    </div>
+    <div class="card report" id="mpReport" aria-live="polite"><p class="muted" style="margin:0">Der Bericht erscheint, wenn der Zeitplan am Freitag um 14 Uhr startet.</p></div>
+  </div>
+  <div class="notes">Das Prüfprogramm läuft auch ohne KI; der Agent ergänzt nur die Zusammenfassung „Diese Woche wichtig“. Die Zahlen im Bericht sind echt: So sieht der Bericht für den Beispielordner aus. Wichtig ist die Grenze: Der Zeitplan ändert nichts, er berichtet. Was automatisch läuft, während niemand daneben sitzt, sollte nichts kaputt machen können.</div>
+</div></section>
+
+<section class="slide" id="b-meister" data-title="Beispiel 5 · Der Werkstattmeister" data-note="Ein Agent darf seine Werkzeuge verbessern, aber nie seine eigenen Schranken oder seinen Prüfer."><div class="inner">
+  <div class="kicker">Beispiel 5 · ein Agent, der seine Skills und sich selbst verbessert · nur mit Freigabe · Freitag 14:30</div>
+  <h2>Ein Agent, der seine Werkzeuge selbst nachschärft</h2>
+  <div class="wm">
+    <div class="col"><h3>Rückmeldungen</h3><div id="wmIn"></div></div>
+    <div class="col"><h3>Vorschläge</h3><div id="wmProp" aria-live="polite"></div>
+      <div class="row"><button class="primary" id="wmNext">▶ Werkstattmeister starten</button><button id="wmReset">↺</button></div></div>
+    <div class="col"><h3>Versionen</h3><div id="wmVer"></div><h3 style="margin-top:.4rem">Chronik</h3><ol class="chron" id="wmChron"></ol></div>
+  </div>
+  <div class="grid g2" style="margin-top:.6rem">
+    <div class="card reveal"><b>🆕 Neuer Skill auf Zuruf</b> <span class="hint">▸ Beispiel</span><div class="more">Lena: „Ich brauche einen Skill für Laborunterweisungen.“ Der Werkstattmeister stellt drei Fragen (Wofür? Was soll herauskommen? Woran erkennt man ein gutes Ergebnis?), legt <code>laborunterweisung/SKILL.md</code> und <code>abnahme.md</code> an, trägt den Skill ins Wiki ein und wartet auf Lenas Freigabe.</div></div>
+    <div class="card reveal"><b>🔒 Warum diese Grenzen?</b> <span class="hint">▸ mehr</span><div class="more">Ein Agent, der seine eigenen Schranken oder seinen Prüfer ändern dürfte, könnte jedes Ziel „erreichen“, indem er die Messlatte senkt. Deshalb: Skills ja, nach Freigabe. Berechtigungen, Hooks und Prüfprogramme nie (Deny-Regel). Und alles steht in der Chronik.</div></div>
+  </div>
+  <div class="notes">Das ist das Beispiel für den lernenden Agenten aus Sitzung 2, Stufe 4: Rückmeldungen aus dem Unterricht fließen in die Skills zurück. Die ersten drei Vorschläge können Sie freigeben oder ablehnen; der dritte ändert die eigene Anleitung des Werkstattmeisters. Der vierte ist ein Gedankenexperiment: Was, wenn er die Messlatte senken will? Dann greifen seine eigene Regel und die Deny-Regel. Die Rückmeldungen und Skills sind die echten Dateien im Ordner wiki/ und .claude/.</div>
+</div></section>
+
+<section class="slide" id="aufwand" data-title="Lohnt sich das?" data-note="Ein Setup lohnt sich nur, wenn Prüfen schneller ist als Selbermachen und die gesparte Zeit den Lernenden zugutekommt."><div class="inner">
+  <div class="kicker">Aufwand-Rechner · setzen Sie Ihre eigenen Schätzungen ein</div>
+  <h2>Lohnt sich ein Setup?</h2>
+  <div class="grid g2" style="align-items:start">
+    <div class="card calc">
+      <label><span>Einrichten der Werkstatt (Stunden, einmalig)</span><input type="number" id="awSetup" min="0" step="0.5" value="6"></label>
+      <label><span>Pflege pro Monat (Stunden)</span><input type="number" id="awPflege" min="0" step="0.5" value="1"></label>
+      <label><span>Eine Aufgabe ohne Setup (Minuten)</span><input type="number" id="awOhne" min="0" step="5" value="60"></label>
+      <label><span>Dieselbe Aufgabe mit Setup, <b>inklusive Prüfen</b> (Minuten)</span><input type="number" id="awMit" min="0" step="5" value="25"></label>
+      <label><span>Wie oft pro Woche?</span><input type="number" id="awOft" min="0" step="1" value="2"></label>
+      <label><span>Unterrichtswochen pro Jahr</span><input type="number" id="awWochen" min="1" step="1" value="38"></label>
+      <p class="small" style="margin:0">Beispielwerte, keine Messung. Ehrlich bleiben beim Prüfen: Wenn Prüfen so lange dauert wie Selbermachen, lohnt es sich nicht.</p>
+    </div>
+    <div class="card" id="awOut" aria-live="polite"></div>
+  </div>
+  <div class="notes">Ein nüchterner Blick auf den Aufwand. Die Voreinstellungen sind Beispiele, keine Messwerte. Probieren Sie: Setzen Sie die Prüfzeit hoch, etwa auf 50 Minuten, dann kippt die Rechnung. UNESCO-Leitfaden 6.3, Empfehlung 2: Gesparte Zeit für die menschliche Seite nutzen, also Coaching, Vormachen, gezielte Hilfe.</div>
+</div></section>
+
+<!-- ===================================================== K12 GRENZEN -->
+<section class="slide section" id="k12" data-title="Kapitel 12 · Grenzen und Abschluss" data-story-title="Epilog · Bericht an die AG KI" data-time="09:45"><div class="inner">
+  <div class="kicker">Kapitel 12 · ca. 15 Min.</div>
+  <h1 data-only="logik">Grenzen und Abschluss</h1>
+  <h1 data-only="story">Bericht an die AG KI</h1>
+  <div class="scene" data-only="story"><p>Ende Januar will die AG wissen, wie der Pilot läuft. Lena hat ihre Wochenberichte dabei, die Chronik der Werkstatt und eine Liste mit Dingen, die nie automatisch laufen dürfen.</p></div>
+  <p class="lead" data-only="logik">Was darf von selbst laufen, was nur als Entwurf, und was bleibt beim Menschen?</p>
+  <div class="notes">Zum Schluss die wichtigste Frage: Nicht alles, was sich automatisieren lässt, sollte automatisch laufen.</div>
+</div></section>
+
+<section class="slide" id="grenzen3" data-title="Was automatisch laufen darf"><div class="inner">
+  <div class="kicker">Sortieren · 9 Aufgaben · Diskussion</div>
+  <h2>Automatisch, als Entwurf oder nur durch den Menschen?</h2>
+  <div class="sorter" id="grSorter" style="max-height:60vh;overflow-y:auto"></div>
+  <p class="small" id="grScore" aria-live="polite"></p>
+  <div class="notes">Keine absolut richtigen Antworten, meine Vorschläge stehen als Rückmeldung dahinter. Die Faustregel: Automatisch nur, was berichtet oder sich rückgängig machen lässt. Was Lernende betrifft oder die Schule verlässt, gibt ein Mensch frei. Und die Schranken selbst, also Berechtigungen, Hooks und Prüfprogramme, baut immer ein Mensch.</div>
+</div></section>
+
+<section class="slide" id="epilog3" data-title="Fünf Merksätze" data-story-title="Lenas Bericht" data-note="Zwei neue Regeln für die AG: Schranken baut ein Mensch. Automatisch läuft nur, was berichtet oder sich rückgängig machen lässt."><div class="inner">
+  <div class="kicker" data-only="logik">Synthese · 5 Min.</div>
+  <div class="kicker storytag" data-only="story">Epilog · AG KI, Ende Januar</div>
+  <h2 data-only="logik">Fünf Merksätze zum Automatisieren</h2>
+  <h2 data-only="story">Lenas Bericht: zwei neue Regeln</h2>
+  <ol data-only="logik" class="big" style="max-width:60rem">
+    <li><b>Beschreiben statt wiederholen:</b> Wiederkehrende Arbeit einmal gut als Skill beschreiben, mit Abnahmekriterien.</li>
+    <li><b>Gedächtnis ist eine Datei:</b> Was der Agent wissen soll, steht in CLAUDE.md und im Wiki, lesbar für Menschen.</li>
+    <li><b>Schranken sind Programme, keine Bitten:</b> Berechtigungen und Hooks gelten immer, Regeln im Prompt meistens.</li>
+    <li><b>Unabhängig prüfen:</b> Ein Programm prüft die Form, ein Mensch den Inhalt. Kein Agent ändert seinen eigenen Prüfer.</li>
+    <li><b>Automatisch nur, was berichtet oder umkehrbar ist:</b> Was Lernende betrifft oder die Schule verlässt, gibt ein Mensch frei.</li>
+  </ol>
+  <div data-only="story">
+    <div class="scene"><p>Lena fasst zusammen: vier Wochen, eine Vertretung, vier Wochenberichte, zwei verbesserte Skills. Und ein Moment, in dem der Werkstattmeister die Messlatte senken wollte und die Werkstatt Nein gesagt hat.</p></div>
+    <div class="grid g2">
+      <div class="card"><b>Regel 4 · Schranken baut ein Mensch</b><br><small>Berechtigungen, Hooks und Prüfprogramme richtet die AG ein. Kein Agent ändert sie, auch nicht mit Freigabe im laufenden Betrieb.</small></div>
+      <div class="card"><b>Regel 5 · Automatisch nur Berichte und Umkehrbares</b><br><small>Zeitpläne berichten und ändern nichts. Was Lernende betrifft oder die Schule verlässt, gibt ein Mensch frei.</small></div>
+    </div>
+    <p class="small" style="margin-top:.6rem">Tobias ist wieder gesund. Er liest Lenas Übergabe, lädt die zwei schwachen Batterien nach und schreibt eine Rückmeldung: „Vertretung hat gepasst. Beim nächsten Mal bitte die Batterien vorher prüfen lassen.“ Der Werkstattmeister wird sie am Freitag finden.</p>
+  </div>
+  <div class="notes">Sachlogik: fünf Merksätze als Synthese. Geschichte: Lenas Bericht ergänzt die drei Regeln aus Sitzung 2 um zwei für Automatisierung. Beide passen zu Phase 2 des UNESCO-Leitfadens: kleine, begleitete Pilotprojekte mit klaren Regeln.</div>
+</div></section>
+
+<section class="slide" id="ende3" data-title="Material und Abschluss"><div class="inner">
+  <div class="kicker">Abschluss · Material · zum Weiterarbeiten</div>
+  <h2>Danke! Und Ihre erste Automatisierung?</h2>
+  <div class="grid g3">
+    <div class="card task"><h3>Zum Nachdenken</h3><p class="small" style="margin:0">Welche wiederkehrende Aufgabe würden Sie als Erstes als Skill beschreiben? Woran erkennen Sie ein gutes Ergebnis (Abnahmekriterien)? Und was darf bei Ihnen <b>nie</b> automatisch laufen?</p></div>
+    <div class="card"><h3>Die Werkstatt</h3><p class="small">Alle Dateien aus dieser Sitzung: Regeln, Skills, Hooks, Prüfprogramme, Wiki, Beispielmaterial. Die Prüfprogramme laufen auch ohne KI.</p><a class="lialink" href="https://github.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/tree/main/materialien/werkstatt" target="_blank" rel="noopener">Werkstatt auf GitHub ↗</a></div>
+    <div class="card"><h3>Dokumentation</h3><p class="small" style="margin:0">Claude Code: <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Hooks</a> · <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Skills</a> · <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Unteragenten</a> · <a href="https://code.claude.com/docs/en/goal" target="_blank" rel="noopener">/goal</a> · <a href="https://code.claude.com/docs/en/scheduled-tasks" target="_blank" rel="noopener">/loop</a> · <a href="https://code.claude.com/docs/en/desktop-scheduled-tasks" target="_blank" rel="noopener">Zeitpläne</a> · <a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener">claude -p</a><br><a href="sitzung-2.html">← Sitzung 2</a> · <a href="index.html">Übersicht</a></p></div>
+  </div>
+  <div class="lena" data-only="story">Lena klappt ihr Notizbuch zu. Die Werkstatt nimmt ihr Arbeit ab, aber nicht das Urteil. Genau so hat sie es der AG versprochen.</div>
+  <div class="notes">Die Werkstatt ist frei verfügbar (Texte CC BY 4.0, Code MIT). Wer sie ausprobiert: nur Material ohne Personenbezug, und vorher die Hooks lesen, denn Hooks führen Programme auf dem eigenen Rechner aus.</div>
+</div></section>
+
+</main>
+
+<div class="panel" id="notesPanel"><div class="lbl">Sprechernotizen</div><div id="notesText"></div></div>
+<ol id="priorNotes" hidden><li>Verbieten oder alles erlauben ist die falsche Frage. Erst verstehen, dann entscheiden – und zwar gemeinsam.</li><li>Mein Kompass: das UNESCO-Rahmenwerk sagt, was ich können muss. Priorität: Stufe Aneignen in allen fünf Aspekten – zuerst Haltung und Ethik, nicht Tools.</li><li>Der UNESCO-Leitfaden sagt, was die Schule braucht: fünf Prinzipien als Entscheidungsfilter und vier Phasen. Phase 1 ist eine Bestandsaufnahme – ohne neue Technik.</li><li>Rechtlicher Rahmen: KMK ist kritisch-konstruktiv, die KI-Verordnung (Art. 4) verlangt KI-Kompetenz, die DSGVO gilt. Landesangebote (emuKI, AIS.chat) zuerst prüfen.</li><li>Zum Start reichen ein Rahmentext, ein Technik-Erklärer und ein Didaktik-Text.</li><li>OER als geprüfte Basis nutzen, KI zum Anpassen. Lizenz prüfen (TULLU), KI-Anteil kennzeichnen, Ergebnis wieder teilen.</li><li>Ein Sprachmodell sagt das wahrscheinlichste nächste Token voraus. Plausibel ist nicht wahr – mein Fachwissen bleibt die Prüfinstanz.</li><li>Wo laufen die Daten hin? Lokal bleiben sie im Haus, die Cloud ist schneller und stärker. Kombinieren spart Kosten – bei personenbezogenen Daten nur freigegebene Angebote.</li><li>Ich weiß: Ein Sprachmodell sagt das nächste Token voraus, plausibel ist nicht wahr. Jetzt will ich lernen, es gezielt zu steuern.</li><li>Ein guter Prompt ist ein Arbeitsauftrag: Rolle, Aufgabe, Kontext, Format, Beispiele – und Grenzen.</li><li>Was ich tippe, ist nur ein kleiner Teil dessen, was das Modell liest: Systemprompt, Skills, Wiki, Verlauf, Werkzeuge.</li><li>Agent = Modell + Harness. Die KI fasst den Computer nie an – Kontrolle liegt in Berechtigungen und menschlicher Freigabe.</li><li>Keine personenbezogenen Daten in nicht freigegebene Werkzeuge. Prozesse sichtbar machen statt Detektoren vertrauen. Entscheidungen über Lernende trifft ein Mensch.</li><li>Meine Regeln: Autorität behalten, prüfen, Lernprozesse sichtbar machen, Fachsprache testen, Sicherheit vorsichtig, gemeinsam lernen.</li><li>Werkzeug zuletzt: erst Zweck, dann Daten, Zugang für alle, Kosten und Nachhaltigkeit – dann das Werkzeug.</li><li>Mein Vorschlag: Phase 1 Bestandsaufnahme, Phase 2 ein kleines Pilotprojekt mit Landesangebot, drei klare Regeln, Fortbildung und regelmäßiger Austausch.</li></ol>
+<div class="panel" id="bookPanel"><div class="lbl">📓 Lenas Notizbuch · Was ich vor einer Entscheidung verstanden haben muss</div><ol id="bookList"></ol></div>
+<div class="panel" id="tocPanel"><div class="lbl">Kapitel & Zeitplan · Sitzung 3 · optionale Vertiefung (90 Min.)</div><ol id="tocList"></ol><p class="small" style="margin:.6rem 0 0"><a href="sitzung-2.html">← Sitzung 2</a> · <a href="index.html">Übersicht</a> · Zeiten relativ zu einem Beginn um 8:30</p></div>
+<nav class="bar" aria-label="Präsentation steuern">
+  <button id="prev" aria-label="Zurück">←</button><span class="count" id="count"></span><button id="next" aria-label="Weiter">→</button>
+  <span class="title" id="stitle"></span><span class="clock" id="clock"></span>
+  <button id="modeBtn"></button><button id="bookBtn" title="Lenas Notizbuch (B)">📓</button>
+  <button id="tocBtn" class="hide-s" title="Kapitel & Zeitplan (K)">☰ Kapitel</button>
+  <button id="notesBtn" class="hide-s" title="Sprechernotizen (N)">Notizen</button>
+  <button id="fragBtn" class="hide-s" title="Alle Aufbauschritte zeigen">Alle Schritte</button>
+  <button id="themeBtn" title="Hell/Dunkel">◐</button><button id="fsBtn" class="hide-s" title="Vollbild (F)">⛶</button>
+</nav>
+<script src="assets/deck.js"></script>
+<script src="assets/didaktik-check.js"></script>
+<script src="assets/s3.js"></script>
+</body>
+</html>

@@ -40,6 +40,22 @@ Hauptseminar Referendariat (berufsbildende Schulen) · zwei Sitzungen à 135 Min
 
 **Puffer:** Das Dilemma (Aufgabe 8, Think-Pair-Share) ist optional und kann ins Selbstlernen wandern. Der Ausblick lässt sich auf 2 Minuten kürzen.
 
+## Sitzung 3 · Automatisieren mit Agenten (optionale Vertiefung, 90 Min.)
+
+Termin nach Absprache; die Zeiten in der Präsentation gehen von einem Beginn um 8:30 aus. Werkzeugbezogen: Beispiele mit Claude Code. Vorab: Datenschutz-Rahmen aus Sitzung 2 wiederholen (nur Material ohne Personenbezug). Für die Live-Demo: Claude Code und Python 3.10+ auf dem Präsentationsrechner, im Ordner `materialien/werkstatt` starten. Ohne Live-Demo laufen alle Beispiele als Simulation im Browser.
+
+| Zeit | Kapitel | Inhalt | Methode | Material |
+|---|---|---|---|---|
+| 08:30 | Einordnung | Werkzeugbezug, Datenschutz zuerst, Fahrplan | Input | `sitzung-3.html#rahmen3` |
+| 08:35 | 9 · Vom Prompt zum Setup | Vier Stufen (Regler), Werkstatt als Dateien, Kontextfenster beim Start | Input mit Simulation | `#autonomie`, `#werkstatt`, `#kontext` |
+| 08:50 | 10 · Auslöser und Wächter | Fünf Auslöser, Hooks (drei Szenarien), Goal / Loop / Zeitplan, Quiz | Animation, Quiz per Handzeichen | `#ausloeser` bis `#quiz3` |
+| 09:10 | 11 · Fünf Beispiele | Vertretung (Teilnehmende entscheiden), Didaktik-Check live (eigenes Material einfügen), drei Niveaus per Skript, Materialpflege nach Zeitplan, Werkstattmeister (freigeben / ablehnen), Aufwand-Rechner | Simulation, optional Live-Demo | `#b-vertretung` bis `#aufwand` |
+| 09:45 | 12 · Grenzen | Sortieren: automatisch, Entwurf, nur Mensch · fünf Merksätze bzw. Lenas zwei neue Regeln | Plenum | `#grenzen3`, `#epilog3`, `#ende3` |
+
+**Puffer:** Bei Zeitnot Beispiel 3 und 4 kurz zeigen; Vertretung und Werkstattmeister sind die wichtigsten. Das Quiz kann entfallen.
+
+**Live-Demo (optional, getestet mit Claude Code 2.1.335):** `/vertretung kfz-2b 3.–4. Stunde (90 Min.), Raum 114` · `! python3 tools/didaktik_check.py material/et-1a/lf2-schutzleiter/arbeitsblatt-schutzleiter.md` · „Werkstattmeister, arbeite bitte die offenen Rückmeldungen ein.“ Danach erzeugte Dateien und `berichte/` wieder aufräumen.
+
 ## Nach den Sitzungen
 
 - Selbstlernmodul (LiaScript, HTML oder SCORM in Moodle) für Abwesende und zur Vertiefung, ca. 120 Minuten in fünf Etappen.

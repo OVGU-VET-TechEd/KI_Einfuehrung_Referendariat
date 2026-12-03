@@ -1,6 +1,6 @@
 # KI verstehen und anwenden – KI-Einführung im Referendariat
 
-Zwei Sitzungen KI-Einführung für Lehrkräfte im Vorbereitungsdienst an berufsbildenden Schulen (Hauptseminar, Mo 07.12. und Mo 14.12.2026, jeweils 8:30–10:45). Erst verstehen, dann entscheiden: Prioritäten nach dem **UNESCO AI Competency Framework for Teachers** (2024), Weg nach dem UNESCO-UNEVOC-Leitfaden **Integrating AI in TVET** (Yang, Wu & Tegelbeckers 2026).
+Zwei Sitzungen KI-Einführung für Lehrkräfte im Vorbereitungsdienst an berufsbildenden Schulen (Hauptseminar, Mo 07.12. und Mo 14.12.2026, jeweils 8:30–10:45), dazu eine optionale Vertiefung (90 Min.): **Automatisieren mit Agenten**. Erst verstehen, dann entscheiden: Prioritäten nach dem **UNESCO AI Competency Framework for Teachers** (2024), Weg nach dem UNESCO-UNEVOC-Leitfaden **Integrating AI in TVET** (Yang, Wu & Tegelbeckers 2026).
 
 🌐 **Website:** https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/
 
@@ -8,6 +8,7 @@ Zwei Sitzungen KI-Einführung für Lehrkräfte im Vorbereitungsdienst an berufsb
 |---|---|---|---|---|
 | Sitzung 1 · KI verstehen | [Präsentation](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/sitzung-1.html) | [Aufgaben](https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/S1_Aufgaben.md) | [html/s1-aufgaben.html](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/html/s1-aufgaben.html) | – |
 | Sitzung 2 · KI anwenden | [Präsentation](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/sitzung-2.html) | [Aufgaben](https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/S2_Aufgaben.md) | [html/s2-aufgaben.html](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/html/s2-aufgaben.html) | – |
+| Sitzung 3 · Automatisieren (optional, 90 Min.) | [Präsentation](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/sitzung-3.html) | – | – | – |
 | Selbstlernmodul (ca. 120 Min.) | – | [Selbstlernmodul](https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/Selbstlernmodul.md) | [html/selbstlernmodul.html](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/html/selbstlernmodul.html) | [scorm/Selbstlernmodul_SCORM12.zip](scorm/Selbstlernmodul_SCORM12.zip) |
 
 ## Inhalte
@@ -16,8 +17,9 @@ Zwei Sitzungen KI-Einführung für Lehrkräfte im Vorbereitungsdienst an berufsb
 |---|---|
 | 1 · Verstehen | 1 Rahmenwerke (UNESCO-Rahmenwerk, UNESCO-Leitfaden, KI-Verordnung, KMK, Land) · 2 Orientierungsliteratur · 3 Open Educational Resources · 4 Wie ein Sprachmodell arbeitet (nächstes Token, Token, Training und Gewichte, Kontextfenster, Modelle, offline/online, Experimentierstationen) |
 | 2 · Anwenden | 5 Prompting (Bausteine, Techniken, sechs Prompt-Arten mit Simulation und Quiz, Übungen) · 6 Agenten (Modell + Harness, Berechtigungen) · 7 Dos & Don'ts (Lernräume, Datenschutz, Prüfen, Recht, UNESCO-Empfehlungen) · 8 Werkzeuge & Ausblick (Tool-Check, Readiness-Check) · Brücke zum Crash-Kurs |
+| 3 · Automatisieren (optional) | 9 Vom Prompt zum Setup (Stufen der Automatisierung, Prompt-Arten als Dateien, Kontextfenster beim Start) · 10 Auslöser und Wächter (Hooks, /goal, /loop, Zeitplan, Skript) · 11 Fünf Beispiele (Vertretungsstunde, Didaktik-Check, drei Niveaus per Skript, Materialpflege nach Zeitplan, Werkstattmeister) · 12 Grenzen |
 
-**Zwei Modi:** Jede Präsentation lässt sich zwischen *Sachlogik* und *Geschichte* umschalten (Taste `M`). Die Geschichte folgt Lena, einer fiktiven Lehrkraft im Vorbereitungsdienst, die in der AG KI ihrer Schule mitentscheiden soll und zuerst verstehen will. Ihr Weg folgt dem UNESCO-Leitfaden: Bestandsaufnahme, kleine Schritte, klare Regeln.
+**Zwei Modi:** Jede Präsentation lässt sich zwischen *Sachlogik* und *Geschichte* umschalten (Taste `M`). Die Geschichte folgt Lena, einer fiktiven Lehrkraft im Vorbereitungsdienst, die in der AG KI ihrer Schule mitentscheiden soll und zuerst verstehen will. Ihr Weg folgt dem UNESCO-Leitfaden: Bestandsaufnahme, kleine Schritte, klare Regeln. In Sitzung 3 arbeitet sie eine Woche lang in der Agenten-Werkstatt des Pilotprojekts.
 
 Tasten: `←` `→` Navigation · `M` Modus · `K` Kapitel & Zeitplan · `N` Sprechernotizen · `B` Lenas Notizbuch · `F` Vollbild. Deep Links per Folien-ID, z. B. `sitzung-1.html?modus=story#next-token`.
 
@@ -28,6 +30,8 @@ Alle interaktiven Elemente laufen im Browser; es werden keine Daten gesendet und
 | Pfad | Inhalt |
 |---|---|
 | `index.html` | Startseite: Ablauf, Material in allen Formaten, Literatur, Experimentierstationen |
+| `sitzung-3.html`, `assets/s3.*`, `assets/didaktik-check.js` | Sitzung 3 (optional): Präsentation, Simulationen, Didaktik-Check als Browser-Nachbau |
+| `materialien/werkstatt/` | [Beispiel-Werkstatt](materialien/werkstatt/README.md) zu Sitzung 3: `CLAUDE.md`, Berechtigungen und Hooks, Skills, Agent „werkstattmeister“, Prüfprogramme (`tools/didaktik_check.py`, `tools/materialpflege.py`), Wiki, Beispielmaterial |
 | `sitzung-1.html`, `sitzung-2.html`, `assets/` | Interaktive Präsentationen (Engine aus der [GIZ-Keynote](https://github.com/OVGU-VET-TechEd/GIZ_impulse_lecture), erweitert um Modus, Notizbuch, Zeitplan) |
 | `liascript/content/*.content.txt` | Inhalte der LiaScript-Dokumente (die einzigen von Hand geschriebenen Quellen) |
 | `liascript/*.md`, `liascript/img/` | Gebaute LiaScript-Dokumente und Grafiken |
@@ -54,6 +58,6 @@ Die LiaScript-Dokumente entstehen aus den render-getesteten [LiaScript-Slide-Tem
 
 ## Lizenz
 
-Texte, Grafiken und LiaScript-Material: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) · Code (`assets/*.js`, `assets/*.css`, `tools/`): MIT – sofern nicht anders angegeben. Zitierte Dokumente Dritter unterliegen ihren eigenen Lizenzen. Lena ist eine fiktive Person.
+Texte, Grafiken und LiaScript-Material: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) · Code (`assets/*.js`, `assets/*.css`, `tools/`): MIT – sofern nicht anders angegeben. Zitierte Dokumente Dritter unterliegen ihren eigenen Lizenzen. Lena und Tobias sind fiktive Personen.
 
 Hannes Tegelbeckers · Otto-von-Guericke-Universität Magdeburg · Ingenieurpädagogik und Didaktik der technischen Bildung

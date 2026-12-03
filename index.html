@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KI verstehen und anwenden – KI-Einführung im Referendariat</title>
-<meta name="description" content="Zwei Sitzungen KI-Einführung für Lehrkräfte im Vorbereitungsdienst an berufsbildenden Schulen: Rahmenwerke, OER, Sprachmodelle, Prompting, Agenten, Dos & Don'ts, Werkzeuge.">
+<meta name="description" content="Zwei Sitzungen KI-Einführung für Lehrkräfte im Vorbereitungsdienst an berufsbildenden Schulen: Rahmenwerke, OER, Sprachmodelle, Prompting, Agenten, Dos & Don'ts, Werkzeuge. Dazu eine optionale Vertiefung: Automatisieren mit Agenten.">
 <link rel="stylesheet" href="assets/style.css">
 <style>
   body { overflow-y: auto; }
@@ -26,12 +26,13 @@
 <body>
 <div class="wrap">
 <header>
-  <div class="kicker">Hauptseminar Referendariat · berufsbildende Schulen · Mo 07.12. und Mo 14.12.2026, jeweils 8:30–10:45</div>
+  <div class="kicker">Hauptseminar Referendariat · berufsbildende Schulen · Mo 07.12. und Mo 14.12.2026, jeweils 8:30–10:45 · optionale Vertiefung (90 Min.) nach Absprache</div>
   <h1>KI verstehen und anwenden</h1>
   <p class="lead">Eine Einführung in Künstliche Intelligenz für Lehrkräfte im Vorbereitungsdienst – erst verstehen, dann entscheiden. Mit den Prioritäten des <b>UNESCO AI Competency Framework for Teachers</b> und dem Weg des UNESCO-Leitfadens <b>„Integrating AI in TVET“</b>.</p>
   <div class="row" style="margin-top:1rem">
     <a class="btn" href="sitzung-1.html" style="background:var(--accent);color:#fff;border-color:var(--accent);text-decoration:none">▶ Sitzung 1 · KI verstehen</a>
     <a class="btn" href="sitzung-2.html" style="text-decoration:none">▶ Sitzung 2 · KI anwenden</a>
+    <a class="btn" href="sitzung-3.html" style="text-decoration:none">▶ Sitzung 3 · Automatisieren (optional)</a>
     <a class="btn" href="html/selbstlernmodul.html" style="text-decoration:none">📘 Selbstlernmodul</a>
   </div>
 </header>
@@ -39,10 +40,10 @@
 <section>
   <h2>Zwei Wege durch dieselben Inhalte</h2>
   <div class="grid g2">
-    <div class="card"><h3>🧭 Sachlogik</h3><p style="margin:0">Die Inhalte in fachlicher Reihenfolge: Rahmenwerke → Literatur → OER → Sprachmodelle → Prompting → Agenten → Dos & Don'ts → Werkzeuge.</p>
-      <div class="fmt"><a href="sitzung-1.html?modus=logik">Sitzung 1</a><a href="sitzung-2.html?modus=logik">Sitzung 2</a></div></div>
-    <div class="card"><h3>📖 Geschichte mit Lena</h3><p style="margin:0">Lena, Lehrkraft im Vorbereitungsdienst, soll in der AG KI ihrer Schule mitentscheiden. Sie will erst verstehen – ihr Weg folgt dem UNESCO-Leitfaden: Bestandsaufnahme, kleine Schritte, klare Regeln. Ihr Notizbuch wächst mit jedem Kapitel.</p>
-      <div class="fmt"><a href="sitzung-1.html?modus=story">Sitzung 1</a><a href="sitzung-2.html?modus=story">Sitzung 2</a></div></div>
+    <div class="card"><h3>🧭 Sachlogik</h3><p style="margin:0">Die Inhalte in fachlicher Reihenfolge: Rahmenwerke → Literatur → OER → Sprachmodelle → Prompting → Agenten → Dos & Don'ts → Werkzeuge, in der Vertiefung weiter mit Setup → Auslöser und Wächter → Beispiele → Grenzen.</p>
+      <div class="fmt"><a href="sitzung-1.html?modus=logik">Sitzung 1</a><a href="sitzung-2.html?modus=logik">Sitzung 2</a><a href="sitzung-3.html?modus=logik">Sitzung 3</a></div></div>
+    <div class="card"><h3>📖 Geschichte mit Lena</h3><p style="margin:0">Lena, Lehrkraft im Vorbereitungsdienst, soll in der AG KI ihrer Schule mitentscheiden. Sie will erst verstehen – ihr Weg folgt dem UNESCO-Leitfaden: Bestandsaufnahme, kleine Schritte, klare Regeln. Ihr Notizbuch wächst mit jedem Kapitel. In der Vertiefung arbeitet sie eine Woche lang in der Agenten-Werkstatt des Pilotprojekts.</p>
+      <div class="fmt"><a href="sitzung-1.html?modus=story">Sitzung 1</a><a href="sitzung-2.html?modus=story">Sitzung 2</a><a href="sitzung-3.html?modus=story">Sitzung 3</a></div></div>
   </div>
   <p class="small">In der Präsentation jederzeit umschalten: Taste <b>M</b> oder Knopf unten rechts. Weitere Tasten: <b>K</b> Kapitel & Zeitplan, <b>N</b> Sprechernotizen, <b>B</b> Lenas Notizbuch, <b>F</b> Vollbild. Alle interaktiven Elemente laufen im Browser; es werden keine Daten gesendet und keine KI-Dienste aufgerufen.</p>
 </section>
@@ -69,6 +70,13 @@
       <tr><td>10:35</td><td>Entscheidung, Brücke zum Crash-Kurs, Feedback</td></tr>
     </table></div></div>
   </div>
+  <div class="card" style="margin-top:1rem"><h3>Sitzung 3 · optionale Vertiefung · 90 Min. · Automatisieren mit Agenten</h3><div class="table-wrap"><table class="tl">
+      <tr><td>+0:00</td><td>Einordnung: ein konkretes Agenten-Werkzeug (Claude Code), Datenschutz zuerst</td></tr>
+      <tr><td>+0:05</td><td><b>9 · Vom Prompt zum Setup</b>: vier Stufen der Automatisierung, die sechs Prompt-Arten als Dateien, Kontextfenster beim Start</td></tr>
+      <tr><td>+0:20</td><td><b>10 · Auslöser und Wächter</b>: Hooks, /goal, /loop, Zeitplan, Skript · Quiz</td></tr>
+      <tr><td>+0:40</td><td><b>11 · Fünf Beispiele</b>: Vertretungsstunde, Didaktik-Check, drei Niveaus per Skript, Materialpflege nach Zeitplan, ein Agent, der seine Skills verbessert · Aufwand-Rechner</td></tr>
+      <tr><td>+1:15</td><td><b>12 · Grenzen</b>: automatisch, Entwurf oder nur Mensch · fünf Merksätze</td></tr>
+    </table></div><p class="small" style="margin:.5rem 0 0">Alle Beispiele laufen als Simulation im Browser und als echte Dateien in der <a href="https://github.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/tree/main/materialien/werkstatt">Beispiel-Werkstatt</a>.</p></div>
   <p class="small">Ausführlicher Moderationsleitfaden: <a href="https://github.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/blob/main/materialien/Ablaufplan.md">materialien/Ablaufplan.md</a></p>
 </section>
 
@@ -81,6 +89,8 @@
       <div class="fmt"><a href="https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/S2_Aufgaben.md">LiaScript ↗</a><a href="html/s2-aufgaben.html">HTML-Kopie</a><a href="liascript/S2_Aufgaben.md">Markdown</a></div></div>
     <div class="card"><b>Selbstlernmodul (ca. 120 Min.)</b><p class="small" style="margin:.3rem 0">Alle acht Kapitel als Geschichte mit Lena in fünf Etappen, mit Sprachausgabe – zum Nacharbeiten oder für Abwesende</p>
       <div class="fmt"><a href="https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/Selbstlernmodul.md">LiaScript ↗</a><a href="html/selbstlernmodul.html">HTML-Kopie</a><a href="scorm/Selbstlernmodul_SCORM12.zip">SCORM 1.2 (Moodle)</a></div></div>
+    <div class="card"><b>Werkstatt zu Sitzung 3</b><p class="small" style="margin:.3rem 0">Beispiel-Setup für einen KI-Agenten: Regeln, Skills, Hooks, Prüfprogramme (Didaktik-Check, Materialpflege), Wiki und Beispielmaterial. Die Prüfprogramme laufen auch ohne KI.</p>
+      <div class="fmt"><a href="https://github.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/tree/main/materialien/werkstatt">GitHub ↗</a><a href="https://github.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/blob/main/materialien/werkstatt/README.md">Anleitung</a></div></div>
   </div>
   <p class="small"><b>LiaScript</b> öffnet die Markdown-Dateien direkt aus GitHub im offiziellen Viewer. Die <b>HTML-Kopie</b> ist derselbe Inhalt als eigenständige Webseite auf diesem Server (funktioniert auch, wenn liascript.github.io gesperrt ist; Antworten werden im Browser gespeichert). Das <b>SCORM-Paket</b> lässt sich in Moodle oder ILIAS als Lernaktivität hochladen.</p>
 </section>
@@ -150,7 +160,7 @@
     <div class="card"><h3>Prioritäten: UNESCO-Rahmenwerk</h3><p class="small" style="margin:0">Ziel beider Sitzungen ist die Stufe <b>Aneignen (Acquire)</b> in allen fünf Aspekten: menschenzentrierte Haltung, Ethik, Grundlagen und Anwendungen, Pädagogik, berufliche Entwicklung. Werkzeugwissen ist nur ein Teil.</p></div>
     <div class="card"><h3>Weg: UNESCO-Leitfaden</h3><p class="small" style="margin:0">Fünf Kernprinzipien (Autorität der Lehrkraft, Gerechtigkeit, pädagogische Zweckbindung, Transparenz, Verantwortlichkeit und Datenschutz), vier Phasen, Readiness-Werkzeug (Anhang A) und Empfehlungen für Lehrkräfte (6.3).</p></div>
     <div class="card"><h3>Wiederverwendet</h3><p class="small" style="margin:0">Präsentationsmaschine, Klick → Code → Prompt, offline/online-Vergleich und Kontrollkette aus der <a href="https://ovgu-vet-teched.github.io/GIZ_impulse_lecture/">GIZ-Keynote</a>; Inhalte der Lerneinheit <a href="https://ovgu-vet-teched.github.io/KI_Promptarten/">Prompt-Arten verstehen</a>; LiaScript-Aufgaben aus den <a href="https://github.com/OVGU-VET-TechEd/liascript-slide-templates">LiaScript-Slide-Templates</a>.</p></div>
-    <div class="card"><h3>Wie es weitergeht</h3><p class="small" style="margin:0">Im Hauptseminar folgt ein praktischer Crash-Kurs zu einem konkreten KI-Assistenten (Projekte, Prompts, Skills). Anschlussstellen und offene Fragen: <a href="https://github.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/blob/main/materialien/Bruecke_Crashkurs.md">Handout „Brücke“</a>.</p></div>
+    <div class="card"><h3>Wie es weitergeht</h3><p class="small" style="margin:0">Im Hauptseminar folgt ein praktischer Crash-Kurs zu einem konkreten KI-Assistenten (Projekte, Prompts, Skills). Anschlussstellen und offene Fragen: <a href="https://github.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/blob/main/materialien/Bruecke_Crashkurs.md">Handout „Brücke“</a>. Wer tiefer einsteigen will: <a href="sitzung-3.html">Sitzung 3 · Automatisieren mit Agenten</a> (optional).</p></div>
   </div>
 </section>
 

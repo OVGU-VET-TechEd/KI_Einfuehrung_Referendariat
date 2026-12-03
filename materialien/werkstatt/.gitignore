@@ -1,0 +1,3 @@
+# Ergebnisse von Demo-Läufen nicht einchecken
+berichte/*.log
+berichte/materialpflege-*.md
