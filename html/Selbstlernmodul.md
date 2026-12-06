@@ -1,11 +1,11 @@
 <!--
-author:   Hannes Tegelbeckers
-email:    OVGU Magdeburg · Ingenieurpädagogik und Didaktik der technischen Bildung
+author:   Dr. Hannes Tegelbeckers
+email:    Professur für Ingenieurpädagogik und Didaktik der technischen Bildung · OVGU Magdeburg
 version:  1.0.0
 language: de
 narrator: Deutsch Female
 mode:     Presentation
-comment:  Selbstlernmodul zur KI-Einführung im Referendariat an berufsbildenden Schulen, erzählt als Geschichte einer Lehrkraft, die KI verstehen will, bevor sie entscheidet.
+comment:  Selbstlernmodul zur KI-Einführung im Referendariat an berufsbildenden und allgemeinbildenden Schulen, erzählt als Geschichte einer Lehrkraft, die KI verstehen will, bevor sie entscheidet.
 
 import:   https://raw.githubusercontent.com/LiaTemplates/mermaid_template/0.1.4/README.md
 -->
@@ -46,7 +46,7 @@ Wo stehen Sie gerade?
       {{2}}
 ****************************************
 
-**Selbsteinschätzung:** Wie vertraut sind Sie mit dem Thema Künstliche Intelligenz in der Berufsschule?
+**Selbsteinschätzung:** Wie vertraut sind Sie mit dem Thema Künstliche Intelligenz in der Schule?
 
 [(1)] Neu für mich
 [(2)] Davon gehört
@@ -1233,4 +1233,4 @@ Genau: Phase 1 und 2 des Leitfadens, mit Regeln und gemeinsamer Weiterbildung.
 Wie geht es weiter?
 
       {{6}}
-**➡️ Ausblick:** Im Hauptseminar folgt ein praktischer Crash-Kurs, der diese Grundlagen in einem konkreten KI-Assistenten zeigt: Projekte, Prompts und Skills. Ihre Notizen zu Kontextfenster, Systemprompt, Skills und Agenten sind die beste Vorbereitung.
+**➡️ Ausblick:** Praktisch geht es mit einer Selbstlerneinheit weiter, die Sie ohne festen Termin im eigenen Tempo bearbeiten. Sie zeigt diese Grundlagen in einem konkreten KI-Assistenten: Projekte, Prompts und Skills. Ihre Notizen zu Kontextfenster, Systemprompt, Skills und Agenten sind die beste Vorbereitung.

@@ -1,6 +1,6 @@
 # KI verstehen und anwenden – KI-Einführung im Referendariat
 
-Zwei Sitzungen KI-Einführung für Lehrkräfte im Vorbereitungsdienst an berufsbildenden Schulen (Hauptseminar, Mo 07.12. und Mo 14.12.2026, jeweils 8:30–10:45), dazu eine optionale Vertiefung (90 Min.): **Automatisieren mit Agenten**. Erst verstehen, dann entscheiden: Prioritäten nach dem **UNESCO AI Competency Framework for Teachers** (2024), Weg nach dem UNESCO-UNEVOC-Leitfaden **Integrating AI in TVET** (Yang, Wu & Tegelbeckers 2026).
+Zwei Sitzungen KI-Einführung für Lehrkräfte im Vorbereitungsdienst an berufsbildenden und allgemeinbildenden Schulen (Hauptseminar, Mo 07.12. und Mo 14.12.2026, jeweils 8:30–10:45; Sitzung 2 gemeinsam mit Vivien Flohrentina, im Anschluss 11:00–12:00 Praktische Übung in Claude), dazu eine optionale Vertiefung (90 Min.): **Automatisieren mit Agenten**. Erst verstehen, dann entscheiden: Prioritäten nach dem **UNESCO AI Competency Framework for Teachers** (2024), Weg nach dem UNESCO-UNEVOC-Leitfaden **Integrating AI in TVET** (Yang, Wu & Tegelbeckers 2026).
 
 🌐 **Website:** https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/
 
@@ -16,7 +16,7 @@ Zwei Sitzungen KI-Einführung für Lehrkräfte im Vorbereitungsdienst an berufsb
 | Sitzung | Kapitel |
 |---|---|
 | 1 · Verstehen | 1 Rahmenwerke (UNESCO-Rahmenwerk, UNESCO-Leitfaden, KI-Verordnung, KMK, Land) · 2 Orientierungsliteratur · 3 Open Educational Resources · 4 Wie ein Sprachmodell arbeitet (nächstes Token, Token, Training und Gewichte, Kontextfenster, Modelle, offline/online, Experimentierstationen) |
-| 2 · Anwenden | 5 Prompting (Bausteine, Techniken, sechs Prompt-Arten mit Simulation und Quiz, Übungen) · 6 Agenten (Modell + Harness, Berechtigungen) · 7 Dos & Don'ts (Lernräume, Datenschutz, Prüfen, Recht, UNESCO-Empfehlungen) · 8 Werkzeuge & Ausblick (Tool-Check, Readiness-Check) · Brücke zum Crash-Kurs |
+| 2 · Anwenden | 5 Prompting (Bausteine, Techniken, sechs Prompt-Arten mit Simulation und Quiz, Übungen) · 6 Agenten (Modell + Harness, Berechtigungen) · 7 Dos & Don'ts (Lernräume, Datenschutz, Prüfen, Recht, UNESCO-Empfehlungen) · 8 Werkzeuge & Ausblick (Tool-Check, Ausblick, Readiness-Check) · Epilog (Entscheidung, Werkzeuglandschaft) · Ankündigung Praktische Übung in Claude (11–12 Uhr, Vivien Flohrentina) · Brücke zur Selbstlerneinheit |
 | 3 · Automatisieren (optional) | 9 Vom Prompt zum Setup (Stufen der Automatisierung, Prompt-Arten als Dateien, Kontextfenster beim Start) · 10 Auslöser und Wächter (Hooks, /goal, /loop, Zeitplan, Skript) · 11 Fünf Beispiele (Vertretungsstunde, Didaktik-Check, drei Niveaus per Skript, Materialpflege nach Zeitplan, Werkstattmeister) · 12 Grenzen |
 
 **Zwei Modi:** Jede Präsentation lässt sich zwischen *Sachlogik* und *Geschichte* umschalten (Taste `M`). Die Geschichte folgt Lena, einer fiktiven Lehrkraft im Vorbereitungsdienst, die in der AG KI ihrer Schule mitentscheiden soll und zuerst verstehen will. Ihr Weg folgt dem UNESCO-Leitfaden: Bestandsaufnahme, kleine Schritte, klare Regeln. In Sitzung 3 arbeitet sie eine Woche lang in der Agenten-Werkstatt des Pilotprojekts.
@@ -37,7 +37,7 @@ Alle interaktiven Elemente laufen im Browser; es werden keine Daten gesendet und
 | `liascript/*.md`, `liascript/img/` | Gebaute LiaScript-Dokumente und Grafiken |
 | `html/` | HTML-Kopie (LiaScript-Exporter `web`, eine gemeinsame Laufzeit, eine Einstiegsseite je Dokument) |
 | `scorm/` | SCORM-1.2-Paket des Selbstlernmoduls (Moodle, ILIAS) |
-| `materialien/` | [Ablaufplan und Moderationsleitfaden](materialien/Ablaufplan.md), [Brücke zum Crash-Kurs](materialien/Bruecke_Crashkurs.md) |
+| `materialien/` | [Ablaufplan und Moderationsleitfaden](materialien/Ablaufplan.md), [Brücke zur Selbstlerneinheit](materialien/Bruecke_Crashkurs.md) |
 | `tools/build.py`, `tools/liascript-templates/` | Build: Templates füllen, Beschriftungen eindeutschen, HTML-Kopie und SCORM erzeugen |
 
 ## Bauen
@@ -60,4 +60,4 @@ Die LiaScript-Dokumente entstehen aus den render-getesteten [LiaScript-Slide-Tem
 
 Texte, Grafiken und LiaScript-Material: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) · Code (`assets/*.js`, `assets/*.css`, `tools/`): MIT – sofern nicht anders angegeben. Zitierte Dokumente Dritter unterliegen ihren eigenen Lizenzen. Lena und Tobias sind fiktive Personen.
 
-Hannes Tegelbeckers · Otto-von-Guericke-Universität Magdeburg · Ingenieurpädagogik und Didaktik der technischen Bildung
+Dr. Hannes Tegelbeckers · Professur für Ingenieurpädagogik und Didaktik der technischen Bildung · Otto-von-Guericke-Universität Magdeburg

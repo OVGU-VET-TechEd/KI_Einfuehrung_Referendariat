@@ -3,8 +3,8 @@
 # Website: https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/sitzung-1.html
 
 [course]
-AUTHOR = Hannes Tegelbeckers
-EMAIL = OVGU Magdeburg · Ingenieurpädagogik und Didaktik der technischen Bildung
+AUTHOR = Dr. Hannes Tegelbeckers
+EMAIL = Professur für Ingenieurpädagogik und Didaktik der technischen Bildung · OVGU Magdeburg
 COURSE-TITLE = KI verstehen – Aufgaben zu Sitzung 1
 COURSE-SUBTITLE = Hauptseminar Referendariat · Montag, 07.12.2026, 8:30–10:45 · Begleitend zur [Präsentation (Website)](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/sitzung-1.html)
 COURSE-DESCRIPTION = Aufgaben zur ersten Sitzung der KI-Einführung im Referendariat (Rahmenwerke, Literatur, OER, Funktionsweise von Sprachmodellen).
@@ -18,7 +18,7 @@ SLIDE-TITLE = KI verstehen, bevor wir entscheiden
 NARRATION-0 = Willkommen zur ersten Sitzung der KI-Einführung im Hauptseminar.
 SUBTITLE = Sitzung 1 von 2 · Montag, 07.12.2026 · 8:30–10:45 Uhr
 NARRATION-1 = Für wen ist diese Sitzung?
-WHO = Lehrkräfte im Vorbereitungsdienst an berufsbildenden Schulen, mit und ohne KI-Erfahrung
+WHO = Lehrkräfte im Vorbereitungsdienst an berufsbildenden und allgemeinbildenden Schulen, mit und ohne KI-Erfahrung
 NARRATION-2 = Worum geht es?
 WHAT = Rahmenwerke, Orientierungsliteratur, Open Educational Resources und wie ein Sprachmodell funktioniert
 NARRATION-3 = Warum ist das wichtig?

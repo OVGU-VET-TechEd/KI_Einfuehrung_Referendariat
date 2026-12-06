@@ -169,7 +169,7 @@
     ['Ich lasse die KI Projektnoten vergeben und übernehme sie.', 1, 'Entscheidungen über Lernende trifft ein Mensch (Verantwortlichkeit; Hochrisiko nach KI-VO).'],
     ['Ich lasse Lernende ihren Lösungsweg mündlich erklären, wenn KI erlaubt war.', 0, 'Lernprozesse sichtbar machen statt nur Produkte bewerten.'],
     ['Ich verlange, dass alle Lernenden ein privates Konto bei einem US-Anbieter anlegen.', 1, 'Zugang, Altersgrenzen und Datenschutz – nicht verpflichtend machen.'],
-    ['Ich teste ein Werkzeug vorab mit der Fachsprache meines Lernfelds.', 0, 'Leitfaden 6.3: in Unterrichtssprache und Fachterminologie testen.'],
+    ['Ich teste ein Werkzeug vorab mit der Fachsprache meines Fachs oder Lernfelds.', 0, 'Leitfaden 6.3: in Unterrichtssprache und Fachterminologie testen.'],
     ['Eine KI-erstellte Sicherheitsunterweisung verteile ich direkt an die Klasse.', 1, 'Sicherheitskritisch: Vorsichtsprinzip, fachkundige Prüfung vor Einsatz.']
   ], ['Do ✔', "Don't ✘"], $('#ddScore'));
 
@@ -214,7 +214,7 @@
     ['Perplexity', 'Websuche mit KI-Antwort und Quellenangaben – Quellen trotzdem öffnen.', 'r', ['recherche']],
     ['Elicit · Consensus', 'Literaturrecherche in wissenschaftlichen Artikeln.', 'r', ['recherche']],
     ['Bildgeneratoren (z. B. in Canva, Adobe Firefly)', 'Text → Bild für Illustrationen; Rechte und Darstellung von Personen prüfen.', 'r', ['medien']],
-    ['Agenten-Werkzeuge (Claude Code, GitHub Copilot, Codex)', 'KI, die Dateien liest, schreibt und Programme startet – mit Berechtigungen. Mehr im Crash-Kurs.', 'r', ['agent']]
+    ['Agenten-Werkzeuge (Claude Code, GitHub Copilot, Codex)', 'Liest und schreibt Dateien, startet Programme – mit Berechtigungen. Mehr in der Selbstlerneinheit.', 'r', ['agent']]
   ];
   const showTools = k => {
     $$('#toolTabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
@@ -231,7 +231,7 @@
   $$('#tc input').forEach(i => i.onchange = tc); tc();
 
   /* ---------- Readiness (UNESCO-Leitfaden, Anhang A) ---------- */
-  const dims = ['Leitung, Governance und Ethik', 'Digitale Infrastruktur und Technik', 'Datenbereitschaft und -management', 'Personal und Schulkultur', 'Curriculum und Unterrichtspraxis', 'Betriebe und Partnerschaften', 'Finanzierung und Nachhaltigkeit'];
+  const dims = ['Leitung, Governance und Ethik', 'Digitale Infrastruktur und Technik', 'Datenbereitschaft und -management', 'Personal und Schulkultur', 'Curriculum und Unterrichtspraxis', 'Partnerschaften (Betriebe, außerschulische Partner)', 'Finanzierung und Nachhaltigkeit'];
   const lv = ['noch nicht', 'beginnend', 'in Entwicklung', 'etabliert'];
   const rdv = JSON.parse(store.get('ref-readiness') || '[]');
   $('#rd').innerHTML = '<div></div>' + lv.map(l => `<div class="h">${l}</div>`).join('') + dims.map((d, i) => `<div>${d}</div>` + lv.map((_, j) => `<button data-i="${i}" data-j="${j}" aria-pressed="${rdv[i] === j}" aria-label="${d}: ${lv[j]}">${j + 1}</button>`).join('')).join('');

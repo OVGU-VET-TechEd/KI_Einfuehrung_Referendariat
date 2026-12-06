@@ -4,11 +4,11 @@
 # Build:  python3 tools/build.py   ·   SCORM 1.2: scorm/Selbstlernmodul_SCORM12.zip
 
 [course]
-AUTHOR = Hannes Tegelbeckers
-EMAIL = OVGU Magdeburg · Ingenieurpädagogik und Didaktik der technischen Bildung
+AUTHOR = Dr. Hannes Tegelbeckers
+EMAIL = Professur für Ingenieurpädagogik und Didaktik der technischen Bildung · OVGU Magdeburg
 COURSE-TITLE = KI verstehen und anwenden – Selbstlernmodul
 COURSE-SUBTITLE = Mit Lena durch die KI-Einführung · Hauptseminar Referendariat 2026 · ca. 120 Minuten in fünf Etappen · [Website mit Präsentationen](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/)
-COURSE-DESCRIPTION = Selbstlernmodul zur KI-Einführung im Referendariat an berufsbildenden Schulen, erzählt als Geschichte einer Lehrkraft, die KI verstehen will, bevor sie entscheidet.
+COURSE-DESCRIPTION = Selbstlernmodul zur KI-Einführung im Referendariat an berufsbildenden und allgemeinbildenden Schulen, erzählt als Geschichte einer Lehrkraft, die KI verstehen will, bevor sie entscheidet.
 VERSION = 1.0.0
 LANGUAGE = de
 NARRATOR = Deutsch Female
@@ -27,7 +27,7 @@ AGENDA-1 = Orientierung finden: Rahmenwerke, Literatur und offene Bildungsmateri
 AGENDA-2 = verstehen, wie Sprachmodelle arbeiten, warum sie irren und wo Daten hinfließen
 AGENDA-3 = Prompts und Agenten sicher nutzen und eine begründete Entscheidung vorbereiten
 NARRATION-2 = Wo stehen Sie gerade?
-TOPIC = Künstliche Intelligenz in der Berufsschule
+TOPIC = Künstliche Intelligenz in der Schule
 
 
 [Overview_Course_Template_2.md]
@@ -538,4 +538,4 @@ RECAP-CORRECT = Bestandsaufnahme, ein kleines Pilotprojekt, klare Regeln und For
 RECAP-HINT = Denken Sie an die vier Phasen des Leitfadens.
 RECAP-FEEDBACK = Genau: Phase 1 und 2 des Leitfadens, mit Regeln und gemeinsamer Weiterbildung.
 NARRATION-6 = Wie geht es weiter?
-OUTLOOK = Im Hauptseminar folgt ein praktischer Crash-Kurs, der diese Grundlagen in einem konkreten KI-Assistenten zeigt: Projekte, Prompts und Skills. Ihre Notizen zu Kontextfenster, Systemprompt, Skills und Agenten sind die beste Vorbereitung.
+OUTLOOK = Praktisch geht es mit einer Selbstlerneinheit weiter, die Sie ohne festen Termin im eigenen Tempo bearbeiten. Sie zeigt diese Grundlagen in einem konkreten KI-Assistenten: Projekte, Prompts und Skills. Ihre Notizen zu Kontextfenster, Systemprompt, Skills und Agenten sind die beste Vorbereitung.

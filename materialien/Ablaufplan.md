@@ -1,6 +1,6 @@
 # Ablaufplan und Moderationsleitfaden
 
-Hauptseminar Referendariat (berufsbildende Schulen) · zwei Sitzungen à 135 Minuten · Mo 07.12. und Mo 14.12.2026, 8:30–10:45
+Hauptseminar Referendariat (berufsbildende und allgemeinbildende Schulen) · zwei Sitzungen à 135 Minuten · Mo 07.12. und Mo 14.12.2026, 8:30–10:45
 
 **Leitidee:** Erst verstehen, dann entscheiden. Prioritäten nach dem UNESCO AI Competency Framework for Teachers (Stufe *Aneignen* in allen fünf Aspekten), Weg nach dem UNESCO-Leitfaden *Integrating AI in TVET* (Bestandsaufnahme → kleine Schritte → Regeln).
 
@@ -35,8 +35,10 @@ Hauptseminar Referendariat (berufsbildende Schulen) · zwei Sitzungen à 135 Min
 | 09:25 | 6 · Agenten | Agent = Modell + Harness, Kontrollkette, Agent bei der Arbeit (Sie entscheiden bei Rückfragen), Berechtigungen sortieren | Simulation, Diskussion | `#agent-was` bis `#agent-grenzen`, Aufgabe 6 |
 | 09:45 | Pause | 10 Min. | | |
 | 09:55 | 7 · Dos & Don'ts | Fünf Lernräume (Riis/UNESCO 5.3), Do or Don't, drei Fehler im Sicherheitshinweis, Recht kompakt, zehn Empfehlungen (UNESCO 6.3) | Sortieren, Plenum | `#stufen` bis `#regeln`, Aufgaben 7–8 |
-| 10:15 | 8 · Werkzeuge & Ausblick | Werkzeuglandschaft mit Datenschutz-Ampel, Tool-Check, Ausblick, Readiness-Check (Anhang A) | Einzelarbeit, Austausch | `#werkzeuge` bis `#readiness` |
-| 10:35 | Entscheidung | Acht Prüffragen bzw. Lenas Vorschlag; Brücke zum Crash-Kurs; Feedback | Plenum | `#entscheidung`, `#bruecke`, S2_Aufgaben #15 |
+| 10:15 | 8 · Werkzeuge & Ausblick | Tool-Check, Ausblick, Readiness-Check (Anhang A) | Einzelarbeit, Austausch | `#tool-check` bis `#readiness` |
+| 10:30 | Entscheidung | Acht Prüffragen bzw. Lenas Vorschlag; danach bewusst zuletzt die Werkzeuglandschaft mit Datenschutz-Ampel; Ankündigung der Praktischen Übung in Claude | Plenum | `#entscheidung`, `#werkzeuge`, `#uebung-claude` |
+| 10:40 | Abschluss | Brücke zur Selbstlerneinheit; Feedback | Plenum | `#bruecke`, `#ende`, S2_Aufgaben #15 |
+| 11:00–12:00 | Praktische Übung in Claude | Zusätzlich zu den beiden Sitzungen, geleitet von Vivien Flohrentina | Praxis | – |
 
 **Puffer:** Das Dilemma (Aufgabe 8, Think-Pair-Share) ist optional und kann ins Selbstlernen wandern. Der Ausblick lässt sich auf 2 Minuten kürzen.
 
@@ -59,4 +61,4 @@ Termin nach Absprache; die Zeiten in der Präsentation gehen von einem Beginn um
 ## Nach den Sitzungen
 
 - Selbstlernmodul (LiaScript, HTML oder SCORM in Moodle) für Abwesende und zur Vertiefung, ca. 120 Minuten in fünf Etappen.
-- Handout [Brücke zum Crash-Kurs](Bruecke_Crashkurs.md) für die Fortsetzung im Seminar.
+- Handout [Brücke zur Selbstlerneinheit](Bruecke_Crashkurs.md) für die Weiterarbeit im eigenen Tempo, ohne festen Termin.

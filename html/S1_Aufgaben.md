@@ -1,6 +1,6 @@
 <!--
-author:   Hannes Tegelbeckers
-email:    OVGU Magdeburg · Ingenieurpädagogik und Didaktik der technischen Bildung
+author:   Dr. Hannes Tegelbeckers
+email:    Professur für Ingenieurpädagogik und Didaktik der technischen Bildung · OVGU Magdeburg
 version:  1.0.0
 language: de
 narrator: Deutsch Female
@@ -23,7 +23,7 @@ Willkommen zur ersten Sitzung der KI-Einführung im Hauptseminar.
 Für wen ist diese Sitzung?
 
       {{1}}
-- **Wer:** Lehrkräfte im Vorbereitungsdienst an berufsbildenden Schulen, mit und ohne KI-Erfahrung
+- **Wer:** Lehrkräfte im Vorbereitungsdienst an berufsbildenden und allgemeinbildenden Schulen, mit und ohne KI-Erfahrung
 
     --{{2}}--
 Worum geht es?

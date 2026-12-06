@@ -1,6 +1,6 @@
 <!--
-author:   Hannes Tegelbeckers
-email:    OVGU Magdeburg · Ingenieurpädagogik und Didaktik der technischen Bildung
+author:   Dr. Hannes Tegelbeckers
+email:    Professur für Ingenieurpädagogik und Didaktik der technischen Bildung · OVGU Magdeburg
 version:  1.0.0
 language: de
 narrator: Deutsch Female
@@ -527,7 +527,7 @@ Und zum Schluss: Wie hilfreich waren die beiden Sitzungen für Sie?
 ## Wie es weitergeht
 
     --{{0}}--
-Im Seminar geht es praktisch weiter: Ein Crash-Kurs zeigt, wie Sie diese Grundlagen in einem konkreten Werkzeug nutzen.
+Praktisch geht es direkt weiter: Von 11 bis 12 Uhr folgt die Praktische Übung in Claude mit Vivien Flohrentina. Zum Weiterarbeiten im eigenen Tempo gibt es eine Selbstlerneinheit, die zeigt, wie Sie diese Grundlagen in einem konkreten Werkzeug nutzen.
 
 <!-- style="max-width:100%;width:60%;display:block;margin:0 auto;" -->
 ![Eine Brücke von „KI verstehen“ zu „KI praktisch nutzen“](img/bruecke.svg "Grafik: OVGU, CC BY 4.0")
@@ -535,4 +535,4 @@ Im Seminar geht es praktisch weiter: Ein Crash-Kurs zeigt, wie Sie diese Grundla
 > [!IMPORTANT] Zum Weiterdenken
 > Kontextfenster, Systemprompt, Skills und Agenten: Wie sehen diese Bausteine in einem konkreten KI-Assistenten aus – und wie nutze ich sie als Lehrkraft effizient?
 
-*Crash-Kurs im Hauptseminar (Beitrag aus dem Seminar, Termin folgt)*
+*Praktische Übung in Claude: Mo 14.12.2026, 11:00–12:00, mit Vivien Flohrentina · Selbstlerneinheit im eigenen Tempo, ohne festen Termin · [Handout „Brücke“](https://github.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/blob/main/materialien/Bruecke_Crashkurs.md)*

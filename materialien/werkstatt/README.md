@@ -70,4 +70,4 @@ Die Bausteine gibt es auch in anderen Agenten-Werkzeugen (Regeldatei wie `AGENTS
 
 ## Lizenz
 
-Texte und Beispielmaterial: CC BY 4.0 · Code (`tools/`, `.claude/hooks/`): MIT · Hannes Tegelbeckers, OVGU Magdeburg
+Texte und Beispielmaterial: CC BY 4.0 · Code (`tools/`, `.claude/hooks/`): MIT · Dr. Hannes Tegelbeckers, Professur für Ingenieurpädagogik und Didaktik der technischen Bildung, OVGU Magdeburg

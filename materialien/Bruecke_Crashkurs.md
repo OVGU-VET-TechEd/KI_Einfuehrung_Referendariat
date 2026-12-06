@@ -1,10 +1,10 @@
-# Brücke: von der KI-Einführung zum Crash-Kurs
+# Brücke: von der KI-Einführung zur Selbstlerneinheit
 
-Handout zum Ende von Sitzung 2. Die KI-Einführung bleibt bewusst werkzeugneutral. Im Hauptseminar folgt ein praktischer Crash-Kurs, der zeigt, wie man einen konkreten KI-Assistenten als Lehrkraft effizient nutzt (Projekte, Prompts, Skills). Dieses Handout zeigt, wo der Crash-Kurs an die Grundlagen anknüpfen kann, und sammelt Theorie-Anker für schriftliche Ausarbeitungen.
+Handout zum Ende von Sitzung 2. Die KI-Einführung bleibt bewusst werkzeugneutral. Werkzeugbezogen geht es direkt im Anschluss weiter, in der Praktischen Übung in Claude mit Vivien Flohrentina (Mo 14.12.2026, 11:00–12:00). Zum Weiterarbeiten gibt es eine praktische Selbstlerneinheit, die Sie ohne festen Termin im eigenen Tempo bearbeiten: Sie zeigt, wie man einen konkreten KI-Assistenten als Lehrkraft effizient nutzt (Projekte, Prompts, Skills). Dieses Handout zeigt, wo die Selbstlerneinheit an die Grundlagen anknüpft, und sammelt Theorie-Anker für schriftliche Ausarbeitungen.
 
 ## Anschlussstellen
 
-| Grundlage aus der Einführung | Wo sie im Crash-Kurs praktisch wird | Folie |
+| Grundlage aus der Einführung | Wo sie in der Selbstlerneinheit praktisch wird | Folie |
 |---|---|---|
 | Ein Sprachmodell sagt das nächste Token voraus; plausibel ist nicht wahr | Ergebnisse prüfen, Quellen mitgeben, Unsicherheit erlauben | S1 `#next-token`, `#plausibel` |
 | Kontextfenster, zustandsloses Modell, Verlauf | Projekte bzw. Arbeitsbereiche mit eigenen Dateien; neue Chats für neue Themen | S1 `#kontext` |
@@ -19,7 +19,7 @@ Handout zum Ende von Sitzung 2. Die KI-Einführung bleibt bewusst werkzeugneutra
 
 ## Offene Fragen aus der Einführung
 
-1. Wie richte ich ein Projekt für ein Lernfeld oder einen Bildungsgang ein, und welche Dateien gehören hinein?
+1. Wie richte ich ein Projekt für ein Fach, ein Lernfeld oder einen Bildungsgang ein, und welche Dateien gehören hinein?
 2. Welche Daten darf ich dort hochladen (Dienstvereinbarungen, Landesregeln, Anbieterbedingungen)?
 3. Welche Prompts und Skills sparen im Unterrichtsalltag wirklich Zeit (Vorbereitung, Differenzierung, Feedback)?
 4. Wie prüfe ich Ergebnisse effizient, gerade bei Fachinhalten und Sicherheitsthemen?

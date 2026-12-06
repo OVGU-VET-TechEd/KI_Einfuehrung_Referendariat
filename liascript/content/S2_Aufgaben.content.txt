@@ -4,8 +4,8 @@
 # Prompt-Arten: Inhalte aus https://ovgu-vet-teched.github.io/KI_Promptarten/ (CC BY 4.0)
 
 [course]
-AUTHOR = Hannes Tegelbeckers
-EMAIL = OVGU Magdeburg · Ingenieurpädagogik und Didaktik der technischen Bildung
+AUTHOR = Dr. Hannes Tegelbeckers
+EMAIL = Professur für Ingenieurpädagogik und Didaktik der technischen Bildung · OVGU Magdeburg
 COURSE-TITLE = KI anwenden – Aufgaben zu Sitzung 2
 COURSE-SUBTITLE = Hauptseminar Referendariat · Montag, 14.12.2026, 8:30–10:45 · Begleitend zur [Präsentation (Website)](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/sitzung-2.html)
 COURSE-DESCRIPTION = Aufgaben zur zweiten Sitzung der KI-Einführung im Referendariat (Prompting, Prompt-Arten, Agenten, Dos and Donts, Werkzeuge).
@@ -219,9 +219,9 @@ CAN-DO-2 = Ich kann erklären, was ein Agent ist und wo die Kontrolle liegt.
 CAN-DO-3 = Ich kann begründen, wann ich KI im Unterricht einsetze und wann nicht.
 NARRATION-2 = Und zum Schluss: Wie hilfreich waren die beiden Sitzungen für Sie?
 TEASER-TITLE = Wie es weitergeht
-NARRATION-TEASER-0 = Im Seminar geht es praktisch weiter: Ein Crash-Kurs zeigt, wie Sie diese Grundlagen in einem konkreten Werkzeug nutzen.
+NARRATION-TEASER-0 = Praktisch geht es direkt weiter: Von 11 bis 12 Uhr folgt die Praktische Übung in Claude mit Vivien Flohrentina. Zum Weiterarbeiten im eigenen Tempo gibt es eine Selbstlerneinheit, die zeigt, wie Sie diese Grundlagen in einem konkreten Werkzeug nutzen.
 IMAGE-ALT = Eine Brücke von „KI verstehen“ zu „KI praktisch nutzen“
 IMAGE-PATH = img/bruecke.svg
 IMAGE-CAPTION = Grafik: OVGU, CC BY 4.0
 TEASER-QUESTION = Kontextfenster, Systemprompt, Skills und Agenten: Wie sehen diese Bausteine in einem konkreten KI-Assistenten aus – und wie nutze ich sie als Lehrkraft effizient?
-NEXT-DATE = Crash-Kurs im Hauptseminar (Beitrag aus dem Seminar, Termin folgt)
+NEXT-DATE = Praktische Übung in Claude: Mo 14.12.2026, 11:00–12:00, mit Vivien Flohrentina · Selbstlerneinheit im eigenen Tempo, ohne festen Termin · [Handout „Brücke“](https://github.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/blob/main/materialien/Bruecke_Crashkurs.md)
