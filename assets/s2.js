@@ -28,22 +28,23 @@
   $$('#pb input').forEach(i => i.onchange = pb); pb();
 
   /* ---------- Prompt-Arten: Daten (aus KI_Promptarten) ---------- */
+  /* Reihenfolge = Platz im Kontextfenster eines Agenten, von oben (dauerhaft, höchste Verbindlichkeit) nach unten (ändert sich in jedem Schritt). */
   const T = {
-    int: { name: 'Interaktionsprompt', stage: '1 · Mit dem Modell sprechen', color: '#1565c0', icon: '🗣️', short: 'Ihre Nachricht im Chat: der konkrete Auftrag für jetzt.', who: 'Sie', when: 'diese Antwort', werk: 'der mündliche Arbeitsauftrag' },
-    sys: { name: 'Systemprompt', stage: '1 · Mit dem Modell sprechen', color: '#7a003f', icon: '📋', short: 'Unsichtbare Grundregeln vor dem Gespräch: Rolle, Ton und Grenzen.', who: 'Anbieter / Lehrende', when: 'ganze Sitzung', werk: 'die Betriebsordnung' },
-    skill: { name: 'Skillprompt', stage: '2 · Harness: Einfluss ausbauen', color: '#00796b', icon: '📚', short: 'Abgelegte Arbeitsanweisung, die die Harness nur bei passender Aufgabe nachlädt.', who: 'Fachleute, Team', when: 'bei Bedarf', werk: 'der Ordner mit Arbeitsanweisungen' },
-    harn: { name: 'Harness-Prompt', stage: '2 · Harness: Einfluss ausbauen', color: '#686a6c', icon: '🏭', short: 'Die Software um das Modell: Sie baut den Kontext zusammen, gibt Werkzeuge und Berechtigungen und führt Aktionen aus.', who: 'Software-Hersteller', when: 'die ganze Agenten-Arbeit', werk: 'die Werkstatt mit Werkzeugen und Not-Aus' },
-    loop: { name: 'Loop-Prompt', stage: '3 · Loops: Grenzen prüfen', color: '#d35400', icon: '🔁', short: 'Wiederholter Auftrag mit Grenzen: ausführen, prüfen, verbessern, bis das Ziel erreicht ist oder ein Mensch übernimmt.', who: 'Sie / Entwickler:innen', when: 'jede Runde', werk: 'Messen und Nachbessern bis zur Toleranz' },
-    wiki: { name: 'Wiki-Prompt', stage: '4 · Lernende Agenten', color: '#6a3d9a', icon: '📓', short: 'Regeln für ein dauerhaftes Wissens-Wiki, das die KI liest und selbst weiterschreibt. So lernt der Agent über Sitzungen hinweg.', who: 'Team + KI', when: 'über viele Sitzungen', werk: 'das Berichtsheft' }
+    sys: { nr: 1, name: 'Systemprompt', wechsel: 'ändert sich selten (je App oder Version)', color: '#7a003f', icon: '📋', short: 'Unsichtbare Grundregeln vor dem Gespräch: Rolle, Ton und Grenzen.', who: 'Anbieter, Entwickler:innen, Lehrende', when: 'ganze Sitzung', werk: 'die Betriebsordnung' },
+    harn: { nr: 2, name: 'Harness-Prompt', wechsel: 'ändert sich je Umgebung oder Sitzungsstart', color: '#686a6c', icon: '🏭', short: 'Die Software um das Modell: Sie baut den Kontext zusammen, gibt Werkzeuge und Berechtigungen und führt Aktionen aus.', who: 'Software-Hersteller; Berechtigungen: Sie / Administration', when: 'die ganze Agenten-Arbeit', werk: 'die Werkstatt mit Werkzeugen und Not-Aus' },
+    wiki: { nr: 3, name: 'Wiki-Prompt', wechsel: 'ändert sich, wenn das Projektwissen wächst', color: '#6a3d9a', icon: '📓', short: 'Regeln für ein dauerhaftes Wissens-Wiki, das die KI liest und selbst weiterschreibt. So lernt der Agent über Sitzungen hinweg.', who: 'Regeln: Sie / Team · Seiten: die KI', when: 'über viele Sitzungen', werk: 'das Berichtsheft' },
+    skill: { nr: 4, name: 'Skillprompt', wechsel: 'wird je Aufgabe geladen', color: '#00796b', icon: '📚', short: 'Abgelegte Arbeitsanweisung. Das Modell kennt nur Name und Beschreibung; die Harness lädt den Rest erst nach, wenn die Aufgabe passt.', who: 'Fachleute, Team', when: 'bei Bedarf', werk: 'der Ordner mit Arbeitsanweisungen' },
+    int: { nr: 5, name: 'Interaktionsprompt', wechsel: 'ändert sich mit jeder Nachricht', color: '#1565c0', icon: '🗣️', short: 'Ihre Nachricht im Chat: der konkrete Auftrag für jetzt.', who: 'Sie', when: 'diese Antwort', werk: 'der mündliche Arbeitsauftrag' },
+    loop: { nr: 6, name: 'Loop-Prompt', wechsel: 'ändert sich in jedem Schritt eines Laufs', color: '#d35400', icon: '🔁', short: 'Wiederholter Auftrag mit Grenzen: ausführen, prüfen, verbessern, bis das Ziel erreicht ist oder ein Mensch übernimmt.', who: 'Sie / Entwickler:innen', when: 'jede Runde', werk: 'Messen und Nachbessern bis zur Toleranz' }
   };
-  const layerOrder = ['harn', 'loop', 'sys', 'skill', 'wiki', 'int'];
-  $('#paLayers').innerHTML = layerOrder.map(k => `<button data-k="${k}" style="border-left:5px solid ${T[k].color}"><span class="ic">${T[k].icon}</span><span><b>${T[k].name}</b><br><small class="muted">Stufe ${T[k].stage}</small></span></button>`).join('');
+  const typeOrder = ['sys', 'harn', 'wiki', 'skill', 'int', 'loop'];   // Schichten 1–6, zugleich Lesereihenfolge im Kontextfenster
+  $('#paLayers').innerHTML = typeOrder.map(k => `<button data-k="${k}" style="border-left:5px solid ${T[k].color}"><span class="ic">${T[k].icon}</span><span><b>${T[k].nr} · ${T[k].name}</b><br><small class="muted">${T[k].wechsel}</small></span></button>`).join('');
   const paInfo = k => {
     const t = T[k]; $$('#paLayers button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
-    $('#paInfo').innerHTML = `<h3>${t.icon} ${t.name}</h3><p>${t.short}</p><p class="small" style="margin:0"><b>Stufe:</b> ${t.stage}<br><b>Wer schreibt?</b> ${t.who}<br><b>Gilt für:</b> ${t.when}<br><b>Werkstatt-Bild:</b> ${t.werk}</p>`;
+    $('#paInfo').innerHTML = `<h3>${t.icon} ${t.nr} · ${t.name}</h3><p>${t.short}</p><p class="small" style="margin:0"><b>Schicht:</b> ${t.nr} von 6, ${t.wechsel}<br><b>Wer schreibt?</b> ${t.who}<br><b>Gilt für:</b> ${t.when}<br><b>Werkstatt-Bild:</b> ${t.werk}</p>`;
   };
   $$('#paLayers button').forEach(b => b.onclick = () => paInfo(b.dataset.k));
-  $('#paInfo').innerHTML = '<h3>Wählen Sie einen Bereich</h3><p style="margin:0"><b>Stufe 1:</b> Im Kontextfenster stehen Ihre Nachricht und der Systemprompt. <b>Stufe 2:</b> Die <b>Harness</b> außen herum lädt Skills nach und stellt Werkzeuge bereit. <b>Stufe 3:</b> Der <b>Loop</b> lässt den Agenten in Runden arbeiten und prüft dabei seine Grenzen. <b>Stufe 4:</b> Das <b>Wiki</b> bringt gelerntes Wissen aus früheren Sitzungen zurück ins Kontextfenster.</p>';
+  $('#paInfo').innerHTML = '<h3>Wählen Sie eine Schicht</h3><p style="margin:0">Von oben nach unten, so wie der Agent es liest: <b>1 System</b> legt Rolle und Regeln fest. <b>2 Harness</b> bestimmt, was der Agent anfassen darf. <b>3 Wiki</b> bringt dauerhaftes Wissen mit. <b>4 Skill</b> wird erst geladen, wenn die Aufgabe passt. <b>5 Interaktion</b> ist Ihre Nachricht. <b>6 Loop</b> ist die laufende Arbeit: Werkzeugaufrufe, Ergebnisse und Prüfrunden.</p>';
 
   /* ---------- Simulation: Schicht für Schicht (aus KI_Promptarten) ---------- */
   const AUFTRAG = 'Erstelle eine Gefährdungsbeurteilung für unseren Lötarbeitsplatz.';
@@ -68,10 +69,10 @@
       verdict: '✔ Der Agent <b>lernt</b>: Konkret für <b>unseren</b> Raum, mit Wissen, das in keinem Prompt stand. Was einmal geklärt wurde, muss beim nächsten Auftrag nicht neu erfragt werden. <b>Trotzdem gilt:</b> Eine fachkundige Person prüft das Ergebnis, bevor es im Labor eingesetzt wird, und hin und wieder auch das Wiki.' }
   ];
   let sc = 0;
-  $('#simNav').innerHTML = steps.map((s, i) => `<button data-i="${i}">${i + 1} · ${s.label}</button>`).join('');
+  $('#simNav').innerHTML = steps.map((s, i) => `<button data-i="${i}">${s.label}</button>`).join('');   // ohne Nummer: Die Schritte folgen dem Aufbau, nicht den Schichten 1–6
   function sim(i) {
     sc = i; const active = steps.slice(0, i + 1);
-    $('#simCtx').innerHTML = layerOrder.map(k => active.filter(s => s.key === k).map(s => `<div class="slot ${k}"><b>${T[k].icon} ${s.add.title}</b><pre>${esc(s.add.text)}</pre></div>`).join('')).join('');
+    $('#simCtx').innerHTML = typeOrder.map(k => active.filter(s => s.key === k).map(s => `<div class="slot ${k}"><b>${T[k].icon} ${T[k].nr} · ${s.add.title}</b><pre>${esc(s.add.text)}</pre></div>`).join('')).join('');
     $('#simOut').innerHTML = steps[i].out; $('#simVerdict').innerHTML = steps[i].verdict;
     $$('#simNav button').forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('done', j < i); });
     $('#simPrev').disabled = i === 0; $('#simNext').disabled = i === steps.length - 1;
@@ -94,18 +95,18 @@
     ['Eine Datei im Projekt sammelt Fachbegriffe und getroffene Entscheidungen. Der Agent liest sie bei jedem Start und ergänzt sie nach jeder Sitzung.', 'wiki', 'Dauerhaftes Gedächtnis über Sitzungen hinweg, von der KI mitgeschrieben.'],
     ['Eine Lehrerin richtet einen KI-Assistenten für ihre Klasse ein: „Du bist geduldiger Mathe-Tutor. Verrate nie direkt die Lösung, gib nur Hinweise.“', 'sys', 'Rolle und feste Regeln für alle Gespräche: ein Systemprompt.']
   ];
-  const qOrder = ['int', 'sys', 'skill', 'harn', 'loop', 'wiki'], short = { int: 'Interaktion', sys: 'System', skill: 'Skill', harn: 'Harness', loop: 'Loop', wiki: 'Wiki' };
+  const qOrder = typeOrder, short = { int: 'Interaktion', sys: 'System', skill: 'Skill', harn: 'Harness', loop: 'Loop', wiki: 'Wiki' };
   let right = 0, done = 0;
   const score = () => $('#pqScore').textContent = `${right} von ${done} richtig` + (done === Q.length ? (right === Q.length ? ' 🎉 Perfekt!' : ' · Schauen Sie sich die falschen noch einmal an.') : ` (${Q.length - done} offen)`);
   function quiz() {
     right = 0; done = 0;
-    $('#pqBox').innerHTML = Q.map((q, i) => `<div class="pq" data-i="${i}"><p><b>${i + 1}.</b> ${esc(q[0])}</p><div class="opts">${qOrder.map(k => `<button data-k="${k}">${T[k].icon} ${short[k]}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+    $('#pqBox').innerHTML = Q.map((q, i) => `<div class="pq" data-i="${i}"><p><b>${i + 1}.</b> ${esc(q[0])}</p><div class="opts">${qOrder.map(k => `<button data-k="${k}">${T[k].icon} ${T[k].nr} · ${short[k]}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
     $$('#pqBox .pq').forEach(d => $$('button', d).forEach(b => b.onclick = () => {
       if (d.classList.contains('answered')) return; d.classList.add('answered'); done++;
       const q = Q[+d.dataset.i], ok = b.dataset.k === q[1]; if (ok) right++;
       b.classList.add(ok ? 'right' : 'wrong'); if (!ok) $(`button[data-k="${q[1]}"]`, d).classList.add('right');
       $$('button', d).forEach(x => x.disabled = true);
-      $('.fb', d).innerHTML = (ok ? '✔ Richtig. ' : `✘ Es ist <b>${T[q[1]].name}</b>. `) + q[2]; score();
+      $('.fb', d).innerHTML = (ok ? '✔ Richtig. ' : `✘ Richtig ist <b>${T[q[1]].nr} · ${short[q[1]]}</b>. `) + q[2]; score();
     }));
     score();
   }

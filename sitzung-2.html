@@ -85,7 +85,7 @@
 
 <section class="slide" id="techniken" data-title="Prompt-Techniken"><div class="inner">
   <div class="kicker">Techniken · anklicken für Beispiel</div>
-  <h2>Sieben Techniken, die im Schulalltag helfen</h2>
+  <h2>Acht Techniken, die im Schulalltag helfen</h2>
   <div class="grid g4" style="gap:.5rem">
     <div class="card reveal"><b>🎯 Beispiele geben</b> <span class="hint">▸ Beispiel</span><div class="more">„So sieht eine gute Aufgabe aus: … Erstelle vier weitere in diesem Stil.“ (Few-Shot)</div></div>
     <div class="card reveal"><b>❓ Rückfragen erlauben</b> <span class="hint">▸ Beispiel</span><div class="more">„Stelle mir zuerst bis zu drei Fragen, bevor du beginnst.“</div></div>
@@ -100,33 +100,24 @@
   <div class="notes">Klicken Sie die Karten auf. Keine Zaubersprüche, sondern das, was gute Arbeitsaufträge auch für Menschen ausmacht. Der Prüfauftrag ist nützlich, aber: Das Modell prüft sich selbst oft zu gnädig – das sehen wir gleich beim Loop.</div>
 </div></section>
 
-<section class="slide" id="promptarten-bild" data-title="Prompt-Arten: das große Bild" data-note="Was ich tippe, ist nur ein kleiner Teil dessen, was das Modell liest: Systemprompt, Skills, Wiki, Verlauf, Werkzeuge."><div class="inner">
-  <div class="kicker">Prompt-Arten verstehen · OVGU-Lerneinheit · <a href="https://ovgu-vet-teched.github.io/KI_Promptarten/" target="_blank" rel="noopener">Originalseite ↗</a></div>
-  <h2>Das große Bild: vom Chat zum lernenden Agenten</h2>
-  <p>Ein Sprachmodell hat kein Gedächtnis und keine Hände. Es bekommt bei jeder Antwort einen großen Textblock – das Kontextfenster – und schreibt den wahrscheinlichsten Text dazu. Die sechs Prompt-Arten beschreiben, <b>wer welchen Teil dieses Textblocks schreibt und wann er hineinkommt.</b></p>
+<section class="slide" id="promptarten-bild" data-title="Prompt-Arten: das große Bild" data-note="Was ich tippe, ist nur Schicht 5 von 6: Darüber stehen Systemprompt, Harness, Wiki und Skill, darunter läuft der Loop."><div class="inner">
+  <div class="kicker">Prompt-Arten verstehen · OVGU-Lerneinheit · <a href="https://ovgu-vet-teched.github.io/KI_Promptarten/" target="_blank" rel="noopener">Originalseite ↗</a> · hier geordnet nach ihrem Platz im Agenten</div>
+  <h2>Das große Bild: sechs Schichten im Kontextfenster</h2>
+  <p>Ein Sprachmodell hat kein Gedächtnis und keine Hände. Bei jeder Antwort liest es einen großen Textblock, das Kontextfenster. Die sechs Prompt-Arten beschreiben, <b>wer welchen Teil davon schreibt und wann er hineinkommt</b>: oben das Dauerhafte mit der höchsten Verbindlichkeit, unten das, was sich mit jedem Schritt ändert.</p>
   <div class="grid g2" style="align-items:start">
     <div class="layers" id="paLayers"></div>
     <div class="card" id="paInfo" aria-live="polite"></div>
   </div>
-  <p class="small f" data-f="1" style="margin-top:.6rem"><b>Werkstatt-Bild:</b> Stellen Sie sich das Modell als neue Auszubildende vor: sehr belesen, aber mit zwei Schwächen. Sie vergisst über Nacht alles, und sie kann ohne Werkstatt nichts anfassen. Damit sie trotzdem gute Arbeit macht, braucht sie zuerst einen Auftrag und Betriebsregeln (Stufe 1), dann Arbeitsanweisungen und eine Werkstatt (Stufe 2), eine Qualitätsprüfung mit klaren Grenzen (Stufe 3) und schließlich ein Berichtsheft, aus dem sie lernt (Stufe 4).</p>
-  <div class="notes">Inhalte aus der Lerneinheit „Prompt-Arten verstehen“ (OVGU, CC BY 4.0). Vier Stufen: Sprechen (Interaktion, System), Harness (Skill, Harness), Loops (Grenzen prüfen), lernende Agenten (Wiki). Das Werkstatt-Bild passt hervorragend zur beruflichen Bildung und lässt sich auch an allgemeinbildenden Schulen schnell erklären.</div>
+  <p class="small f" data-f="1" style="margin-top:.5rem"><b>Werkstatt-Bild:</b> Das Modell ist wie eine neue Auszubildende, die über Nacht alles vergisst und ohne Werkstatt nichts anfassen kann. Jeden Morgen gilt deshalb dieselbe Reihenfolge: Betriebsordnung (1), Werkstatt mit Not-Aus (2), Berichtsheft (3), Arbeitsanweisung aus dem Regal (4), Auftrag der Meisterin (5), Messen und Nachbessern (6).</p>
+  <p class="small f" data-f="2" style="margin-top:.3rem"><b>Bei Widerspruch:</b> Regeln gelten von oben nach unten: Keine Nachricht und keine Wiki-Seite erlaubt, was die Harness sperrt. Fakten gelten von unten nach oben: Ein frisches Werkzeug-Ergebnis schlägt die alte Wiki-Notiz.</p>
+  <div class="notes">Inhalte aus der Lerneinheit „Prompt-Arten verstehen“ (OVGU, CC BY 4.0), hier neu geordnet: nicht nach dem Weg, auf dem man sie kennenlernt, sondern nach ihrem Platz in der Agentenlogik. Von oben nach unten: 1 Systemprompt, 2 Harness, 3 Wiki, 4 Skill, 5 Interaktion, 6 Loop. Oben steht, was sich selten ändert, unten, was sich in jedem Schritt ändert. Das hat auch einen technischen Grund: Ein gleichbleibender Anfang lässt sich zwischenspeichern (Prompt-Caching), das spart Zeit und Kosten. Die Regel für Widersprüche: Regeln von oben, Fakten von unten. Das Werkstatt-Bild passt hervorragend zur beruflichen Bildung und lässt sich auch an allgemeinbildenden Schulen schnell erklären.</div>
 </div></section>
 
 <section class="slide" id="promptarten" data-title="Die sechs Prompt-Arten im Detail"><div class="inner">
-  <div class="kicker">Die sechs Prompt-Arten im Detail</div>
-  <div class="tabs" data-group="pa"><button data-tab="int">🗣️ 1 · Interaktion</button><button data-tab="sys">📋 1 · System</button><button data-tab="skill">📚 2 · Skill</button><button data-tab="harn">🏭 2 · Harness</button><button data-tab="loop">🔁 3 · Loop</button><button data-tab="wiki">📓 4 · Wiki</button></div>
-  <div data-group="pa" data-panel="int" class="grid g2" style="align-items:start">
-    <div><p><b>Stufe 1 · Mit dem Modell sprechen.</b> Der Interaktionsprompt ist die Nachricht, die Sie selbst in das Chatfenster tippen: ein konkreter Auftrag für genau diesen Moment.</p>
-      <p class="small"><b>Wer schreibt ihn?</b> Sie als Nutzer:in · <b>Wann wirkt er?</b> für die aktuelle Antwort (bleibt im Verlauf) · <b>Sichtbar?</b> ja · <b>Andere Namen:</b> User-Prompt, Eingabe, Anfrage</p>
-      <p>🗣️ <i>In der Werkstatt:</i> der mündliche Arbeitsauftrag der Meisterin: „Bau bitte die Reihenschaltung auf Platz 3 auf.“</p>
-      <p class="small">Technisch: Sprachmodelle sind zustandslos. Bei jeder neuen Nachricht schickt die App den gesamten bisherigen Verlauf erneut mit. Lange Chats füllen das Kontextfenster.</p></div>
-    <div><pre>Erstelle 5 Quizfragen zum Thema Schutzleiter für Elektroniker:innen
-im 1. Ausbildungsjahr. Format: Multiple Choice, eine richtige Antwort.</pre>
-      <p class="small" style="margin-top:.5rem">Gute Interaktionsprompts enthalten Rolle · Aufgabe · Kontext · Format · Beispiele. Ein Interaktionsprompt allein muss alles mitbringen.</p>
-      <p class="small bad"><b>Typischer Fehler:</b> „Mach mal ein Arbeitsblatt.“ Ohne Zielgruppe, Thema und Format wird die Antwort beliebig.</p></div>
-  </div>
+  <div class="kicker">Die sechs Prompt-Arten im Detail · von oben nach unten im Kontextfenster</div>
+  <div class="tabs" data-group="pa"><button data-tab="sys">📋 1 · System</button><button data-tab="harn">🏭 2 · Harness</button><button data-tab="wiki">📓 3 · Wiki</button><button data-tab="skill">📚 4 · Skill</button><button data-tab="int">🗣️ 5 · Interaktion</button><button data-tab="loop">🔁 6 · Loop</button></div>
   <div data-group="pa" data-panel="sys" class="grid g2" style="align-items:start">
-    <div><p><b>Stufe 1 · Mit dem Modell sprechen.</b> Der Systemprompt steht vor dem ganzen Gespräch. Er legt fest, wer das Modell sein soll, wie es antwortet und welche Regeln immer gelten.</p>
+    <div><p><b>Schicht 1 · ganz oben, ändert sich selten.</b> Der Systemprompt steht vor dem ganzen Gespräch. Er legt fest, wer das Modell sein soll, wie es antwortet und welche Regeln immer gelten.</p>
       <p class="small"><b>Wer schreibt ihn?</b> Anbieter der App, Lehrende, Entwickler:innen, teils Sie selbst („Eigene Anweisungen“) · <b>Wann?</b> bei jeder Antwort der Sitzung · <b>Sichtbar?</b> meist nicht · <b>Andere Namen:</b> Systemnachricht, Custom Instructions, Persona</p>
       <p>📋 <i>In der Werkstatt:</i> Ausbildungsvertrag und Betriebsordnung. Sie gelten jeden Tag, ohne dass die Meisterin sie bei jedem Auftrag wiederholt.</p>
       <p class="small">Jede Chat-App hat einen Systemprompt, auch wenn Sie ihn nie sehen. Er erklärt, warum dieselbe Frage in zwei Apps unterschiedlich beantwortet wird. Kein sicherer Schutz: Prompt-Injection („Ignoriere alle vorherigen Anweisungen …“) versucht, ihn auszuhebeln.</p></div>
@@ -136,26 +127,11 @@ im 1. Ausbildungsjahr. Format: Multiple Choice, eine richtige Antwort.</pre>
 - Wenn du unsicher bist, sag es.</pre>
       <p class="small bad" style="margin-top:.5rem"><b>Typischer Fehler:</b> Ein Systemprompt mit 80 Regeln. Je länger und widersprüchlicher, desto eher werden einzelne Regeln übersehen.</p></div>
   </div>
-  <div data-group="pa" data-panel="skill" class="grid g2" style="align-items:start">
-    <div><p><b>Stufe 2 · Harness: Einfluss ausbauen.</b> Ein Skillprompt ist eine abgelegte Anleitung für eine bestimmte Aufgabe. Das Modell kennt zunächst nur Titel und Kurzbeschreibung aller Skills, und die Harness lädt die vollständige Anleitung erst, wenn sie gebraucht wird.</p>
-      <p class="small"><b>Wer schreibt ihn?</b> Fachleute, Lehrende, Teams: einmal, für viele Anwendungen · <b>Wann?</b> nur wenn die Aufgabe passt · <b>Sichtbar?</b> als Datei/Ordner: ja · <b>Andere Namen:</b> Agent Skill, Fähigkeit, Arbeitsanweisung</p>
-      <p>📚 <i>In der Werkstatt:</i> das Regal mit Arbeitsanweisungen. Aufgeschlagen wird nur der Ordner, der gerade gebraucht wird.</p>
-      <p class="small">Unterschied zum Systemprompt: Ein Systemprompt gilt immer, ein Skill ist Spezialwissen auf Abruf (Progressive Disclosure). Das Format „Agent Skills“ (Ordner mit SKILL.md) wird von mehreren Agenten-Werkzeugen unterstützt. Entscheidend für die Auswahl ist die <i>description</i>.</p></div>
-    <div><pre>---
-name: gefaehrdungsbeurteilung
-description: Erstellt eine kurze Gefährdungsbeurteilung für einen Laboraufbau.
- Nutzen, wenn nach Gefährdungen oder Schutzmaßnahmen gefragt wird.
----
-1. Tabelle: Gefährdung | Ursache | Schutzmaßnahme (T-O-P) | Rechtsgrundlage
-2. Rechtsgrundlagen nur nennen, wenn sicher, sonst „bitte prüfen“.
-3. Schlusssatz: „KI-Entwurf, muss fachkundig geprüft werden.“</pre>
-      <p class="small bad" style="margin-top:.5rem"><b>Typischer Fehler:</b> Eine vage Beschreibung („Hilft bei Dokumenten“). Dann wird der Skill nie oder zur falschen Zeit gewählt.</p></div>
-  </div>
   <div data-group="pa" data-panel="harn" class="grid g2" style="align-items:start">
-    <div><p><b>Stufe 2 · Harness: Einfluss ausbauen.</b> Die Harness ist die Software um das Sprachmodell herum. Sie baut Systemprompt und Skills in den Kontext ein, gibt ihm Werkzeuge und setzt Berechtigungen. Der Harness-Prompt erklärt dem Modell, was es tun darf, was es gerade „sieht“ und wie es Werkzeuge anfordert.</p>
-      <p class="small"><b>Wer schreibt ihn?</b> Hersteller der Agenten-Software · <b>Wann?</b> während der ganzen Arbeit des Agenten · <b>Sichtbar?</b> nein · <b>Beispiele:</b> Claude Code, GitHub Copilot (Agent-Modus), Cursor, Cline</p>
+    <div><p><b>Schicht 2 · ändert sich je Umgebung oder Sitzungsstart.</b> Die Harness ist die Software um das Sprachmodell herum. Sie baut Systemprompt und Skills in den Kontext ein, gibt ihm Werkzeuge und setzt Berechtigungen. Der Harness-Prompt erklärt dem Modell, was es tun darf, was es gerade „sieht“ und wie es Werkzeuge anfordert.</p>
+      <p class="small"><b>Wer schreibt ihn?</b> Hersteller der Agenten-Software; die Berechtigungen stellen Sie bzw. die Administration ein · <b>Wann?</b> während der ganzen Arbeit des Agenten · <b>Sichtbar?</b> meist nicht · <b>Andere Namen:</b> Systemprompt des Agenten, Werkzeugbeschreibungen · <b>Beispiele:</b> Claude Code, GitHub Copilot (Agent-Modus), Cursor, Cline</p>
       <p>🏭 <i>In der Werkstatt:</i> die Werkstatt selbst, mit Werkbank, Werkzeugschrank, Not-Aus und Zugangsregeln.</p>
-      <p class="small"><b>Wichtig:</b> Das Modell selbst kann nur Text schreiben. Wenn es „eine Datei speichert“, schreibt es eigentlich: „Bitte Werkzeug schreibe_datei mit Inhalt X“. Die Harness führt das aus, prüft die Berechtigung und meldet das Ergebnis zurück.</p></div>
+      <p class="small">Technisch ist der Harness-Prompt der Systemprompt der Agenten-Software, ergänzt um die Beschreibungen der Werkzeuge. <b>Wichtig:</b> Das Modell selbst kann nur Text schreiben. Wenn es „eine Datei speichert“, schreibt es eigentlich: „Bitte Werkzeug schreibe_datei mit Inhalt X“. Die Harness führt das aus, prüft die Berechtigung und meldet das Ergebnis zurück.</p></div>
     <div><pre>Du arbeitest in einer Arbeitsumgebung. Heutiges Datum: 14.12.2026.
 Dein Arbeitsordner enthält: laborauftrag.txt
 Verfügbare Werkzeuge:
@@ -165,22 +141,9 @@ Verfügbare Werkzeuge:
 Regeln: Lies Dateien, bevor du über sie schreibst. Nur im Arbeitsordner arbeiten.</pre>
       <p class="small" style="margin-top:.5rem"><b>Merke:</b> Je mehr Werkzeuge eine Harness freigibt (Dateien löschen, E-Mails senden), desto wichtiger sind Grenzen und menschliche Freigaben.</p></div>
   </div>
-  <div data-group="pa" data-panel="loop" class="grid g2" style="align-items:start">
-    <div><p><b>Stufe 3 · Loops: Grenzen prüfen.</b> Ein Loop-Prompt ist ein Auftrag, der wiederholt ausgeführt wird: so lange, bis ein Prüfkriterium erfüllt ist, oder in festen Abständen. Er setzt dem Agenten Grenzen: Was gilt als fertig, wie viele Runden sind erlaubt, und wann übernimmt ein Mensch?</p>
-      <p class="small"><b>Kernbestandteile:</b> Ziel · Prüfkriterien · Rückmeldung · Abbruchregel · Übergabe an Menschen · <b>Verwandt:</b> PDCA-Zyklus, iteratives Prompting</p>
-      <p>📏 <i>In der Werkstatt:</i> Werkstück fertigen → messen → nachbessern → wieder messen, bis die Toleranz eingehalten ist. Und nach drei Fehlversuchen holt man die Meisterin.</p>
-      <p class="small">Zwei Formen: <b>Ziel-Loop</b> (derselbe Prompt, bis eine Prüfung besteht) und <b>Zeit-Loop</b> (z. B. „Prüfe alle 30 Minuten, ob neue Abgaben im Ordner liegen“).</p></div>
-    <div><pre>Überarbeite das Arbeitsblatt, bis ALLE Kriterien erfüllt sind:
-1. Überschrift in Zeile 1  2. genau 5 nummerierte Aufgaben
-3. Abschnitt „Sicherheitshinweis“  4. höchstens 220 Wörter
-Hier ist der aktuelle Stand: {stand}
-Rückmeldung der letzten Prüfung: {rueckmeldung}
-Höchstens 5 Runden. Danach an einen Menschen übergeben.</pre>
-      <p class="small bad" style="margin-top:.5rem"><b>Typischer Fehler:</b> Das Modell prüft sich selbst („Ist dein Text gut? – Ja.“). Gute Loops prüfen mit einer unabhängigen Instanz: Checkliste, Programm oder Mensch.</p></div>
-  </div>
   <div data-group="pa" data-panel="wiki" class="grid g2" style="align-items:start">
-    <div><p><b>Stufe 4 · Lernende Agenten.</b> Ein Wiki-Prompt legt fest, wie ein KI-Agent eine dauerhafte Wissenssammlung aufbaut und pflegt: Markdown-Seiten, die über viele Sitzungen hinweg wachsen. Das Wiki ist das Langzeitgedächtnis, das dem Modell selbst fehlt.</p>
-      <p class="small"><b>Wer schreibt ihn?</b> Sie bzw. das Team, einmalig. Das Wiki selbst schreibt dann die KI mit. · <b>Sichtbar?</b> ja, das Wiki sind normale Dateien · <b>Verwandt:</b> Projektdateien wie AGENTS.md, Memory, Wissensdatenbank</p>
+    <div><p><b>Schicht 3 · ändert sich, wenn das Projektwissen wächst.</b> Ein Wiki-Prompt legt fest, wie ein KI-Agent eine dauerhafte Wissenssammlung aufbaut und pflegt: Markdown-Seiten, die über viele Sitzungen hinweg wachsen. Das Wiki ist das Langzeitgedächtnis, das dem Modell selbst fehlt.</p>
+      <p class="small"><b>Wer schreibt ihn?</b> Sie bzw. das Team, und Sie schärfen ihn mit der Zeit nach. Die Wiki-Seiten schreibt die KI; Sie liefern die Quellen und prüfen. · <b>Wann?</b> beim Einlesen neuer Quellen und beim Nachschlagen · <b>Sichtbar?</b> ja, Regeln und Wiki sind normale Dateien · <b>Andere Namen:</b> Schema; steht oft in einer Projektdatei wie AGENTS.md oder CLAUDE.md · <b>Verwandt:</b> Memory, Wissensdatenbank</p>
       <p>📓 <i>In der Werkstatt:</i> das Berichtsheft bzw. das Werkstatt-Wiki. Was heute gelernt wurde, wird ordentlich aufgeschrieben, und morgen liest man nach.</p>
       <p class="small">Unterschied zum Skill: Ein Skill sagt, <i>wie</i> man eine Aufgabe erledigt (Verfahren). Ein Wiki speichert, <i>was</i> man über ein Thema weiß (Fakten, Begriffe, Entscheidungen). Das Muster wurde als „LLM-Wiki“ bekannt (Idee von Andrej Karpathy).</p></div>
     <div><pre>Du pflegst das Wiki unseres Seminars.
@@ -191,11 +154,49 @@ Höchstens 5 Runden. Danach an einen Menschen übergeben.</pre>
 - Schreibe nur, was in der Quelle steht.</pre>
       <p class="small bad" style="margin-top:.5rem"><b>Typischer Fehler:</b> Das Wiki ungeprüft wachsen lassen. Auch hier kann die KI Fehler einschleusen, die dann „dauerhaft“ werden. Stichproben gegen die Quellen sind Pflicht.</p></div>
   </div>
-  <div class="notes">Texte aus der Lerneinheit übernommen. Klicken Sie durch die sechs Arten; für Fortgeschrittene steht auf der Originalseite ein Starter-Kit mit VS Code und Ollama, das jede Prompt-Art als kleines Python-Experiment zeigt.</div>
+  <div data-group="pa" data-panel="skill" class="grid g2" style="align-items:start">
+    <div><p><b>Schicht 4 · wird je Aufgabe geladen.</b> Ein Skillprompt ist eine abgelegte Anleitung für eine bestimmte Aufgabe. Das Modell kennt zunächst nur Name und Beschreibung aller Skills. Erkennt es, dass eine Aufgabe dazu passt, lädt die Harness die vollständige Anleitung nach.</p>
+      <p class="small"><b>Wer schreibt ihn?</b> Fachleute, Lehrende, Teams: einmal, für viele Anwendungen · <b>Wann?</b> nur wenn die Aufgabe zur Beschreibung passt oder Sie den Skill aufrufen · <b>Sichtbar?</b> als Datei/Ordner: ja · <b>Andere Namen:</b> Agent Skill, Fähigkeit, Arbeitsanweisung</p>
+      <p>📚 <i>In der Werkstatt:</i> das Regal mit Arbeitsanweisungen. Aufgeschlagen wird nur der Ordner, der gerade gebraucht wird.</p>
+      <p class="small">Unterschied zum Systemprompt: Ein Systemprompt gilt immer, ein Skill ist Spezialwissen auf Abruf (Progressive Disclosure). „Agent Skills“ (Ordner mit SKILL.md) ist ein offener Standard, von Anthropic entwickelt und von vielen Agenten-Werkzeugen unterstützt. Pflicht sind <i>name</i> und <i>description</i>. Die <i>description</i> sagt, was der Skill tut und wann er genutzt wird, und entscheidet so über die Auswahl.</p></div>
+    <div><pre>---
+name: gefaehrdungsbeurteilung
+description: Erstellt eine kurze Gefährdungsbeurteilung für einen Laboraufbau.
+ Nutzen, wenn nach Gefährdungen oder Schutzmaßnahmen gefragt wird.
+---
+1. Tabelle: Gefährdung | Ursache | Schutzmaßnahme (T-O-P) | Rechtsgrundlage
+2. Rechtsgrundlagen nur nennen, wenn sicher, sonst „bitte prüfen“.
+3. Schlusssatz: „KI-Entwurf, muss fachkundig geprüft werden.“</pre>
+      <p class="small bad" style="margin-top:.5rem"><b>Typischer Fehler:</b> Eine vage Beschreibung („Hilft bei Dokumenten“). Dann wird der Skill nie oder zur falschen Zeit gewählt.</p></div>
+  </div>
+  <div data-group="pa" data-panel="int" class="grid g2" style="align-items:start">
+    <div><p><b>Schicht 5 · ändert sich mit jeder Nachricht.</b> Der Interaktionsprompt ist die Nachricht, die Sie selbst in das Chatfenster tippen: ein konkreter Auftrag für genau diesen Moment.</p>
+      <p class="small"><b>Wer schreibt ihn?</b> Sie als Nutzer:in · <b>Wann wirkt er?</b> für die aktuelle Antwort (bleibt im Verlauf) · <b>Sichtbar?</b> ja · <b>Andere Namen:</b> User-Prompt, Eingabe, Anfrage</p>
+      <p>🗣️ <i>In der Werkstatt:</i> der mündliche Arbeitsauftrag der Meisterin: „Bau bitte die Reihenschaltung auf Platz 3 auf.“</p>
+      <p class="small">Technisch: Sprachmodelle sind zustandslos. Bei jeder neuen Nachricht schickt die App den gesamten bisherigen Verlauf erneut mit. Lange Chats füllen das Kontextfenster.</p></div>
+    <div><pre>Erstelle 5 Quizfragen zum Thema Schutzleiter für Elektroniker:innen
+im 1. Ausbildungsjahr. Format: Multiple Choice, eine richtige Antwort.</pre>
+      <p class="small" style="margin-top:.5rem">Gute Interaktionsprompts enthalten Rolle · Aufgabe · Kontext · Format · Beispiele. Ein Interaktionsprompt allein muss alles mitbringen.</p>
+      <p class="small bad"><b>Typischer Fehler:</b> „Mach mal ein Arbeitsblatt.“ Ohne Zielgruppe, Thema und Format wird die Antwort beliebig.</p></div>
+  </div>
+  <div data-group="pa" data-panel="loop" class="grid g2" style="align-items:start">
+    <div><p><b>Schicht 6 · ganz unten, ändert sich in jedem Schritt.</b> Ein Loop-Prompt ist ein Auftrag, der wiederholt ausgeführt wird: so lange, bis ein Prüfkriterium erfüllt ist, oder in festen Abständen. Er setzt dem Agenten Grenzen: Was gilt als fertig, wie viele Runden sind erlaubt, und wann übernimmt ein Mensch?</p>
+      <p class="small"><b>Wer schreibt ihn?</b> Sie oder die Entwickler:innen eines Agenten · <b>Wann?</b> in jeder Runde neu · <b>Sichtbar?</b> ja · <b>Kernbestandteile:</b> Ziel · Prüfkriterien · Rückmeldung · Abbruchregel · Übergabe an Menschen · <b>Verwandt:</b> PDCA-Zyklus, iteratives Prompting</p>
+      <p>📏 <i>In der Werkstatt:</i> Werkstück fertigen → messen → nachbessern → wieder messen, bis die Toleranz eingehalten ist. Und nach drei Fehlversuchen holt man die Meisterin.</p>
+      <p class="small">Zwei Formen: <b>Ziel-Loop</b> (derselbe Prompt, bis eine Prüfung besteht) und <b>Zeit-Loop</b> (z. B. „Prüfe alle 30 Minuten, ob neue Abgaben im Ordner liegen“).</p></div>
+    <div><pre>Überarbeite das Arbeitsblatt, bis ALLE Kriterien erfüllt sind:
+1. Überschrift in Zeile 1  2. genau 5 nummerierte Aufgaben
+3. Abschnitt „Sicherheitshinweis“  4. höchstens 220 Wörter
+Hier ist der aktuelle Stand: {stand}
+Rückmeldung der letzten Prüfung: {rueckmeldung}
+Höchstens 5 Runden. Danach an einen Menschen übergeben.</pre>
+      <p class="small bad" style="margin-top:.5rem"><b>Typischer Fehler:</b> Das Modell prüft sich selbst („Ist dein Text gut? – Ja.“). Gute Loops prüfen mit einer unabhängigen Instanz: Checkliste, Programm oder Mensch.</p></div>
+  </div>
+  <div class="notes">Texte aus der Lerneinheit übernommen, Reihenfolge nach dem Platz im Kontextfenster: von der Betriebsordnung ganz oben bis zur laufenden Arbeit ganz unten. Klicken Sie durch die sechs Arten; für Fortgeschrittene steht auf der Originalseite ein Starter-Kit mit VS Code und Ollama, das jede Prompt-Art als kleines Python-Experiment zeigt.</div>
 </div></section>
 
 <section class="slide" id="simulation" data-title="Simulation: Schicht für Schicht"><div class="inner">
-  <div class="kicker">Simulation · derselbe Auftrag, sechsmal · eine Prompt-Art pro Schritt mehr</div>
+  <div class="kicker">Simulation · derselbe Auftrag, sechsmal · pro Schritt eine Prompt-Art mehr · links ihr Platz im Kontextfenster</div>
   <h2>Schicht für Schicht zur besseren Antwort</h2>
   <p class="small" style="margin:0 0 .4rem">Auftrag: <b>„Erstelle eine Gefährdungsbeurteilung für unseren Lötarbeitsplatz.“</b> Die Antworten sind vereinfachte, typische Beispiele zur Veranschaulichung, keine echten Modellausgaben.</p>
   <div class="stepnav" id="simNav"></div>
@@ -204,23 +205,23 @@ Höchstens 5 Runden. Danach an einen Menschen übergeben.</pre>
     <div><div class="small"><b>Ergebnis</b></div><div class="card simout" id="simOut" style="max-height:34vh;overflow-y:auto"></div><div class="verdict" id="simVerdict"></div></div>
   </div>
   <div class="row" style="margin-top:.5rem"><button id="simPrev">← zurück</button><button class="primary" id="simNext"></button></div>
-  <div class="notes">Die Simulation aus der Lerneinheit: Mit jeder Schicht wird das Ergebnis konkreter. Bei der Harness beginnt das Modell zu handeln, beim Loop hält es Grenzen ein und fragt nach, beim Wiki lernt es über Sitzungen hinweg. Und trotzdem: Eine fachkundige Person prüft das Ergebnis.</div>
+  <div class="notes">Die Simulation aus der Lerneinheit: Mit jeder Schicht wird das Ergebnis konkreter. Die Schritte folgen dem Weg vom einfachen Chat zum Agenten; links ordnet sich jede neue Schicht an ihrem Platz von 1 bis 6 ein. Bei der Harness beginnt das Modell zu handeln, beim Loop hält es Grenzen ein und fragt nach, beim Wiki lernt es über Sitzungen hinweg. Und trotzdem: Eine fachkundige Person prüft das Ergebnis.</div>
 </div></section>
 
 <section class="slide" id="vergleich" data-title="Alle sechs auf einen Blick"><div class="inner">
   <div class="kicker">Vergleich · Prompt-Arten verstehen</div>
   <h2>Alle sechs auf einen Blick</h2>
   <div class="table-wrap"><table style="font-size:.86rem">
-    <tr><th></th><th>🗣️ Interaktion</th><th>📋 System</th><th>📚 Skill</th><th>🏭 Harness</th><th>🔁 Loop</th><th>📓 Wiki</th></tr>
-    <tr><th>Stufe</th><td>1 · Sprechen</td><td>1 · Sprechen</td><td>2 · Harness</td><td>2 · Harness</td><td>3 · Grenzen prüfen</td><td>4 · Lernen</td></tr>
-    <tr><th>Leitfrage</th><td>Was soll jetzt passieren?</td><td>Wer bin ich, welche Regeln gelten?</td><td>Wie erledige ich diese Art Aufgabe?</td><td>Was kann und darf ich tun?</td><td>Wann bin ich fertig?</td><td>Was wissen wir schon?</td></tr>
-    <tr><th>Wer schreibt?</th><td>Nutzer:in</td><td>Anbieter / Lehrende</td><td>Fachleute, Team</td><td>Software-Hersteller</td><td>Nutzer:in / Entwickler:in</td><td>Team + KI gemeinsam</td></tr>
-    <tr><th>Gültigkeit</th><td>eine Nachricht</td><td>ganze Sitzung</td><td>bei passender Aufgabe</td><td>ganze Agenten-Arbeit</td><td>pro Runde, bis Ziel</td><td>dauerhaft, über Sitzungen</td></tr>
-    <tr><th>Im Kontext?</th><td>immer</td><td>immer</td><td>Katalog immer, Inhalt bei Bedarf</td><td>immer (unsichtbar)</td><td>jede Runde neu</td><td>Index + passende Seiten</td></tr>
-    <tr><th>Werkstatt-Bild</th><td>Arbeitsauftrag</td><td>Betriebsordnung</td><td>Arbeitsanweisung</td><td>Werkstatt</td><td>Messen & Nachbessern</td><td>Berichtsheft</td></tr>
-    <tr><th>Im Chat nachbildbar?</th><td>✔ ja</td><td>✔ als erste Nachricht</td><td>✔ als eingefügter Text</td><td>✘ braucht Agenten-Software</td><td>◐ von Hand</td><td>◐ eigenes Dokument einfügen</td></tr>
+    <tr><th></th><th>📋 1 · System</th><th>🏭 2 · Harness</th><th>📓 3 · Wiki</th><th>📚 4 · Skill</th><th>🗣️ 5 · Interaktion</th><th>🔁 6 · Loop</th></tr>
+    <tr><th>Ändert sich</th><td>selten (je App oder Version)</td><td>je Umgebung oder Sitzungsstart</td><td>wenn das Projektwissen wächst</td><td>je Aufgabe</td><td>mit jeder Nachricht</td><td>in jedem Schritt eines Laufs</td></tr>
+    <tr><th>Leitfrage</th><td>Wer bin ich, welche Regeln gelten?</td><td>Was kann und darf ich tun?</td><td>Was wissen wir schon?</td><td>Wie erledige ich diese Art Aufgabe?</td><td>Was soll jetzt passieren?</td><td>Wann bin ich fertig?</td></tr>
+    <tr><th>Wer schreibt?</th><td>Anbieter, Entwickler:innen, Lehrende</td><td>Software-Hersteller (Berechtigungen: Sie / Administration)</td><td>Regeln: Team · Seiten: KI</td><td>Fachleute, Team</td><td>Nutzer:in</td><td>Nutzer:in / Entwickler:in</td></tr>
+    <tr><th>Gültigkeit</th><td>ganze Sitzung</td><td>ganze Agenten-Arbeit</td><td>dauerhaft, über Sitzungen</td><td>bei passender Aufgabe</td><td>eine Nachricht</td><td>pro Runde, bis Ziel</td></tr>
+    <tr><th>Im Kontext?</th><td>immer</td><td>immer (unsichtbar)</td><td>Index + passende Seiten</td><td>Katalog immer, Inhalt bei Bedarf</td><td>ja, bleibt im Verlauf</td><td>jede Runde neu</td></tr>
+    <tr><th>Werkstatt-Bild</th><td>Betriebsordnung</td><td>Werkstatt</td><td>Berichtsheft</td><td>Arbeitsanweisung</td><td>Arbeitsauftrag</td><td>Messen & Nachbessern</td></tr>
+    <tr><th>Im Chat nachbildbar?</th><td>✔ als erste Nachricht</td><td>✘ braucht Agenten-Software</td><td>◐ eigenes Dokument einfügen</td><td>✔ als eingefügter Text</td><td>✔ ja</td><td>◐ von Hand</td></tr>
   </table></div>
-  <div class="notes">Die Vergleichstabelle der Lerneinheit. Die letzte Zeile ist für Sie besonders wichtig: Vier von sechs Arten lassen sich in jedem Chat nachbilden, auch im Landesangebot.</div>
+  <div class="notes">Die Vergleichstabelle der Lerneinheit. Die Spalten stehen in der Reihenfolge der Schichten, von oben nach unten im Kontextfenster. Die Zeile „Ändert sich“ zeigt das Ordnungsprinzip: links das Dauerhafte, rechts das Laufende. Die letzte Zeile ist für Sie besonders wichtig: Interaktion, System und Skill lassen sich in jedem Chat direkt nachbilden, Wiki und Loop von Hand, auch im Landesangebot. Nur die Harness braucht Agenten-Software.</div>
 </div></section>
 
 <section class="slide" id="quiz" data-title="Quiz: Welche Prompt-Art ist das?"><div class="inner">
@@ -258,7 +259,7 @@ Regeln: ein Abschnitt pro Begriff, Definition in 1–2 Sätzen, 3 Kernpunkte, ke
   <div class="row" style="margin-top:.6rem"><div class="timer" data-min="15"></div>
     <a class="lialink" href="https://liascript.github.io/course/?https://raw.githubusercontent.com/OVGU-VET-TechEd/KI_Einfuehrung_Referendariat/main/liascript/S2_Aufgaben.md#8" target="_blank" rel="noopener">LiaScript: Beobachtungen festhalten ↗</a>
     <a class="lialink" href="https://ovgu-vet-teched.github.io/KI_Promptarten/" target="_blank" rel="noopener">Starter-Kit (VS Code + Ollama) ↗</a></div>
-  <div class="notes">Fünfzehn Minuten, in Paaren gern. Mindestens Übung 1 und 4. Wichtig: nur dienstlich freigegebene Werkzeuge und keine Daten von Lernenden. Wer schneller ist: Starter-Kit mit lokalem Modell – dort sieht man das komplette Kontextfenster farbig.</div>
+  <div class="notes">Fünfzehn Minuten, in Paaren gern. Mindestens „Interaktion vs. System“ und „Loop von Hand“. Wichtig: nur dienstlich freigegebene Werkzeuge und keine Daten von Lernenden. Wer schneller ist: Starter-Kit mit lokalem Modell – dort sieht man das komplette Kontextfenster farbig.</div>
 </div></section>
 
 <!-- ===================================================== K6 AGENTEN -->
@@ -417,8 +418,8 @@ while schritte &lt; MAX:
   <div class="notes">Keine Werbung, keine vollständige Liste. Werkzeuge ändern sich monatlich; die Kriterien bleiben. Deshalb kommen zuerst Tool-Check, Ausblick und Readiness – die Werkzeuglandschaft zeigen wir nach der Entscheidung, direkt vor der Praktischen Übung in Claude.</div>
 </div></section>
 
-<section class="slide" id="tool-check" data-title="Tool-Check in fünf Fragen" data-note="Werkzeug zuletzt: erst Zweck, dann Daten, Zugang für alle, Kosten und Nachhaltigkeit – dann das Werkzeug."><div class="inner">
-  <div class="kicker">Tool-Check · nach den fünf Prinzipien des UNESCO-Leitfadens</div>
+<section class="slide" id="tool-check" data-title="Tool-Check in sechs Fragen" data-note="Werkzeug zuletzt: erst Zweck, dann Daten, Zugang für alle, Kosten und Nachhaltigkeit – dann das Werkzeug."><div class="inner">
+  <div class="kicker">Tool-Check · sechs Fragen · fünf Prinzipien des UNESCO-Leitfadens plus Nachhaltigkeit</div>
   <h2>Bevor Sie ein Werkzeug einsetzen</h2>
   <div class="grid g2" style="align-items:start">
     <div class="card pb" id="tc">
@@ -516,11 +517,12 @@ while schritte &lt; MAX:
     <div class="table-wrap"><table>
       <tr><th>Grundlage aus diesen Sitzungen</th><th>Wird in der Selbstlerneinheit praktisch als …</th></tr>
       <tr><td>Kontextfenster, Verlauf</td><td>Projekte / Arbeitsbereiche mit eigenen Dateien</td></tr>
-      <tr><td>Systemprompt</td><td>Projekt- und Profilanweisungen</td></tr>
-      <tr><td>Skill</td><td>wiederverwendbare Skills für Unterrichtsaufgaben</td></tr>
-      <tr><td>Harness, Agent, Berechtigungen</td><td>Werkzeuge, Dateizugriff, Agenten-Funktionen</td></tr>
-      <tr><td>Wiki</td><td>Projektwissen und Gedächtnis-Funktionen</td></tr>
-      <tr><td>Prompt-Bausteine, Techniken</td><td>Prompt-Vorlagen für Lehrkräfte</td></tr>
+      <tr><td>1 · Systemprompt</td><td>Projekt- und Profilanweisungen</td></tr>
+      <tr><td>2 · Harness, Agent, Berechtigungen</td><td>Werkzeuge, Dateizugriff, Agenten-Funktionen</td></tr>
+      <tr><td>3 · Wiki</td><td>Projektwissen und Gedächtnis-Funktionen</td></tr>
+      <tr><td>4 · Skill</td><td>wiederverwendbare Skills für Unterrichtsaufgaben</td></tr>
+      <tr><td>5 · Interaktion: Prompt-Bausteine, Techniken</td><td>Prompt-Vorlagen für Lehrkräfte</td></tr>
+      <tr><td>6 · Loop mit unabhängiger Prüfung</td><td>Checklisten und Überarbeitungsschleifen</td></tr>
     </table></div>
     <div class="card"><h3>Offene Fragen, die Sie mitnehmen können</h3>
       <ul style="margin:0;padding-left:1.1rem;font-size:.95rem">

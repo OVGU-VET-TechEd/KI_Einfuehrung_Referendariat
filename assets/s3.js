@@ -18,7 +18,7 @@
   $('#autBars').innerHTML = ROWS.map(([k, l]) => `<div class="aut-row"><span>${l}</span><div class="aut-bar"><div class="m" data-k="${k}"></div><div class="a" data-k="${k}"></div></div></div>`).join('');
   function aut(i) {
     const a = AUT[i];
-    $('#autInfo').innerHTML = `<h3>${a.ic} Stufe ${i} · ${a.name}</h3><p>${a.text}</p><p class="small" style="margin:0"><b>Beispiel:</b> ${a.bsp}<br><b>Kontrolle:</b> ${a.kontrolle}<br><b>Risiko:</b> ${a.risiko}</p>`;
+    $('#autInfo').innerHTML = `<h3>${a.ic} Stufe ${i + 1} · ${a.name}</h3><p>${a.text}</p><p class="small" style="margin:0"><b>Beispiel:</b> ${a.bsp}<br><b>Kontrolle:</b> ${a.kontrolle}<br><b>Risiko:</b> ${a.risiko}</p>`;
     for (const [k] of ROWS) {
       const m = a.w[k], mm = $(`.aut-bar .m[data-k="${k}"]`), aa = $(`.aut-bar .a[data-k="${k}"]`);
       mm.style.width = m + '%'; aa.style.width = (100 - m) + '%';
@@ -36,7 +36,7 @@
     out: ['📄 Material', 'out', '#1565c0'], lock: ['🔒 gesperrt', 'lock', '#3c3c3c']
   };
   const FILES = [
-    { d: 0, n: 'CLAUDE.md', p: 'CLAUDE.md', t: 'sys', wann: 'in jeder Sitzung, immer vollständig im Kontext', wer: 'Lena und Tobias, abgestimmt mit der AG', text: 'Der Systemprompt der Werkstatt: drei Regeln der AG, wie Material aussieht, wo was liegt, Wiki-Regeln. Kurz halten: Alles hier kostet in jeder Sitzung Platz.',
+    { d: 0, n: 'CLAUDE.md', p: 'CLAUDE.md', t: 'sys', wann: 'in jeder Sitzung, immer vollständig im Kontext', wer: 'Lena und Tobias, abgestimmt mit der AG', text: 'Die Regeldatei der Werkstatt, sie wirkt wie ein Systemprompt: drei Regeln der AG, wie Material aussieht, wo was liegt, Wiki-Regeln. Kurz halten: Alles hier kostet in jeder Sitzung Platz.',
       ex: '## Drei Regeln der AG KI (gelten immer)\n1. Keine personenbezogenen Daten. … noten/ und schueler/ sind gesperrt.\n2. KI-Nutzung offenlegen und prüfen. Jedes Material trägt im Kopf ki: …\n3. Entscheidungen über Lernende trifft ein Mensch. Du entwirfst. …\n\n## So sieht Material aus\ntyp · zielgruppe · dauer · sprachniveau · lernziel · lizenz · ki\n- Aufgaben nummeriert, mit Operator und Zeit „(10 Min.)“\n- Bei Strom, Spannung, Säure …: Abschnitt „## Sicherheit“' },
     { d: 0, dir: '.claude/' },
     { d: 1, n: 'settings.json', p: '.claude/settings.json', t: 'harn', wann: 'bei jedem Werkzeugaufruf', wer: 'ein Mensch (die AG); der Agent darf sie nie ändern', text: 'Die Hausordnung der Harness: Was läuft ohne Frage (allow), was fragt nach (ask), was ist verboten (deny). Dazu die Hooks: welches Programm an welcher Stelle läuft.',
@@ -96,14 +96,14 @@
 
   /* ---------- Kontextfenster beim Start ---------- */
   const CTX = [
-    { cls: 'harn', t: '🏭 Harness-Prompt (unsichtbar)', x: 'Werkzeuge: Read, Write, Edit, Grep, Glob, Bash …\nBerechtigungen und Hooks aus .claude/settings.json', p: 4,
-      info: 'Bevor irgendetwas anderes passiert, baut die Harness ihren eigenen Prompt: welche Werkzeuge es gibt und wie man sie anfordert. Den sehen Sie nie.' },
-    { cls: 'sys', t: '📋 CLAUDE.md (Systemprompt der Werkstatt)', x: 'Drei Regeln der AG KI · So sieht Material aus · Wo was liegt · Wiki-Regeln', p: 7,
+    { cls: 'harn', t: '📋 Systemprompt und 🏭 Harness-Prompt des Herstellers (unsichtbar)', x: 'Rolle und Grundregeln des Agenten\nWerkzeuge: Read, Write, Edit, Grep, Glob, Bash …\nBerechtigungen und Hooks aus .claude/settings.json', p: 4,
+      info: 'Bevor irgendetwas anderes passiert, baut die Harness den Anfang des Kontextfensters: die Grundregeln des Herstellers, welche Werkzeuge es gibt und wie man sie anfordert. Den sehen Sie nie.' },
+    { cls: 'sys', t: '📋 CLAUDE.md (Regeldatei, wirkt wie ein Systemprompt)', x: 'Drei Regeln der AG KI · So sieht Material aus · Wo was liegt · Wiki-Regeln', p: 7,
       info: 'Die Regeldatei der Werkstatt wird in jeder Sitzung vollständig geladen. Deshalb kurz halten: Je länger sie ist, desto eher wird eine Regel übersehen.' },
-    { cls: 'skill', t: '📚 Skill-Katalog (nur Name und Beschreibung)', x: 'vertretung – Plant kurzfristig eine Vertretungsstunde …\ndifferenzieren – Erstellt aus einem Arbeitsblatt drei Niveaus …\nmaterialpflege – Wöchentliche Materialpflege …\nrueckmeldung – Hält eine kurze Rückmeldung fest …\nAgent werkstattmeister – Pflegt die Werkstatt selbst …', p: 9,
-      info: 'Von jedem Skill stehen nur Name und Beschreibung im Kontext, ein paar Zeilen. Die Anleitungen bleiben im Regal (Progressive Disclosure). Deshalb entscheidet die Beschreibung, ob ein Skill gefunden wird.' },
-    { cls: 'wiki', t: '📓 Hook „Sitzungsstart“ → Wiki', x: 'Werkstatt-Start: Heute ist Montag, 18.01.2027.\nInhaltsverzeichnis des Wikis: klassen/kfz-2b · klassen/et-1a · raeume/raum-114 …\nOffene Rückmeldungen: 1 (differenzieren: Wortliste vor Aufgabe 1)', p: 12,
+    { cls: 'wiki', t: '📓 Hook „Sitzungsstart“ → Wiki', x: 'Werkstatt-Start: Heute ist Montag, 18.01.2027.\nInhaltsverzeichnis des Wikis: klassen/kfz-2b · klassen/et-1a · raeume/raum-114 …\nOffene Rückmeldungen: 1 (differenzieren: Wortliste vor Aufgabe 1)', p: 10,
       info: 'Ein Hook beim Sitzungsstart gibt das Gedächtnis mit: Datum, Inhaltsverzeichnis des Wikis, offene Rückmeldungen. Der Agent „erinnert“ sich, weil eine Datei gelesen wird, nicht weil das Modell etwas behalten hätte.' },
+    { cls: 'skill', t: '📚 Skill-Katalog (nur Name und Beschreibung)', x: 'vertretung – Plant kurzfristig eine Vertretungsstunde …\ndifferenzieren – Erstellt aus einem Arbeitsblatt drei Niveaus …\nmaterialpflege – Wöchentliche Materialpflege …\nrueckmeldung – Hält eine kurze Rückmeldung fest …\nAgent werkstattmeister – Pflegt die Werkstatt selbst …', p: 12,
+      info: 'Von jedem Skill stehen nur Name und Beschreibung im Kontext, ein paar Zeilen. Die Anleitungen bleiben im Regal (Progressive Disclosure). Deshalb entscheidet die Beschreibung, ob ein Skill gefunden wird.' },
     { cls: 'int', t: '🗣️ Ihr Auftrag', x: '/vertretung kfz-2b 3.–4. Stunde (90 Min.), Raum 114', p: 13,
       info: 'Erst jetzt kommt Ihre eine Zeile. Sie kann kurz sein, weil alles andere schon im Kontext steht oder gleich nachgeladen wird.' },
     { cls: 'skill', t: '📚 Skill „vertretung“ nachgeladen (vollständig)', x: '1 Klären · 2 Lesen · 3 Thema wählen (zwei Varianten, Lena wählt)\n4 Stunde bauen · 5 Dateien anlegen · 6 Prüfen und übergeben', p: 17,

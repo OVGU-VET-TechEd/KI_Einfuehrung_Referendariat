@@ -77,22 +77,22 @@ SOLUTION = Zwei. Besser: „Erstelle zusätzlich eine sprachlich vereinfachte Fa
 
 
 [Concept_Explanation_Template_3.md]
-SLIDE-TITLE = Aufgabe 3 · Vom Chat zum lernenden Agenten
-NARRATION-0 = Die sechs Prompt-Arten bauen in vier Stufen aufeinander auf.
-STEP-1 = Sprechen
+SLIDE-TITLE = Aufgabe 3 · Schichten im Kontextfenster
+NARRATION-0 = Die sechs Prompt-Arten liegen wie Schichten im Kontextfenster. Oben steht, was dauerhaft gilt, unten, was sich in jedem Schritt ändert. Hier sind die vier oberen Schichten.
+STEP-1 = Systemprompt
 STEP-2 = Harness
-STEP-3 = Loops
-STEP-4 = Lernen
-NARRATION-1 = Stufe eins.
-STEP-TEXT-1 = Mit dem Modell sprechen: Interaktionsprompt (Ihre Nachricht) und Systemprompt (Rolle und Regeln, die immer gelten).
-NARRATION-2 = Stufe zwei.
-STEP-TEXT-2 = Harness, Einfluss ausbauen: Die Software um das Modell lädt Skills (Arbeitsanweisungen) nach und gibt ihm Werkzeuge und Berechtigungen.
-NARRATION-3 = Stufe drei.
-STEP-TEXT-3 = Loops, Grenzen prüfen: Der Agent arbeitet in Runden, mit Prüfkriterien, Abbruchregel und Übergabe an einen Menschen.
-NARRATION-4 = Stufe vier.
-STEP-TEXT-4 = Lernende Agenten: Was einmal geklärt wurde, schreibt der Agent in ein Wiki und nutzt es beim nächsten Mal.
-ORDER-TITLE = Bringen Sie die Stufen in Reihenfolge
-NARRATION-ORDER-0 = Ziehen Sie die vier Stufen in die richtige Reihenfolge.
+STEP-3 = Wiki
+STEP-4 = Skill
+NARRATION-1 = Schicht eins.
+STEP-TEXT-1 = Rolle, Ton und Regeln, die immer gelten. Ändert sich selten.
+NARRATION-2 = Schicht zwei.
+STEP-TEXT-2 = Die Software um das Modell: Werkzeuge, Berechtigungen und Grenzen. Ändert sich je Umgebung oder Sitzungsstart.
+NARRATION-3 = Schicht drei.
+STEP-TEXT-3 = Dauerhaftes Projektwissen, das der Agent pflegt. Im Kontext stehen das Inhaltsverzeichnis und die passenden Seiten.
+NARRATION-4 = Schicht vier.
+STEP-TEXT-4 = Arbeitsanweisung für eine bestimmte Aufgabe, erst geladen, wenn die Aufgabe passt. Darunter folgen Ihre Nachricht (5) und der Loop (6): die laufende Arbeit.
+ORDER-TITLE = Bringen Sie die Schichten in Reihenfolge
+NARRATION-ORDER-0 = Ziehen Sie die vier oberen Schichten in die Reihenfolge von oben nach unten.
 
 
 [Interactive_Exercise_Template_2.md]
@@ -121,7 +121,7 @@ TF-FEEDBACK = Das Modell schreibt nur Text; Handeln macht erst die Harness mögl
 [Application_Transfer_Template_1.md]
 SLIDE-TITLE = Aufgabe 5 · Ausprobieren im Chat
 NARRATION-0 = Jetzt probieren Sie es selbst, in einem Chat-Werkzeug, das Ihre Schule freigibt, zum Beispiel emuKI oder AIS.chat in Sachsen-Anhalt.
-IMAGE-ALT = Schichten des Kontextfensters: Systemprompt, Skill, Wiki, Verlauf, Ihre Nachricht
+IMAGE-ALT = Schichten des Kontextfensters: Systemprompt, Wiki, Skill, Verlauf, Ihre Nachricht
 IMAGE-PATH = img/kontextfenster.svg
 IMAGE-CAPTION = Was das Modell liest · Grafik: OVGU, CC BY 4.0
 CASE-TEXT = **Übung Interaktion vs. System:** Stellen Sie in einem neuen Chat nur die Frage „Wie gehe ich sicher mit einem Lötkolben um?“. Öffnen Sie dann einen neuen Chat und schicken Sie als erste Nachricht: „Für dieses ganze Gespräch gilt: Du bist Lernbegleiter für Auszubildende im 1. Ausbildungsjahr Elektrotechnik. Antworte in einfacher Sprache, höchstens 6 Stichpunkte, und verweise bei Sicherheitsthemen auf die Prüfung durch die Lehrkraft. Antworte jetzt nur mit Verstanden.“ Stellen Sie die Frage erneut. Alle fünf Übungen mit Kopierknopf finden Sie auf der [Website](https://ovgu-vet-teched.github.io/KI_Einfuehrung_Referendariat/sitzung-2.html#ueben).

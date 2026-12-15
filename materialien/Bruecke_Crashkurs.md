@@ -8,12 +8,12 @@ Handout zum Ende von Sitzung 2. Die KI-Einführung bleibt bewusst werkzeugneutra
 |---|---|---|
 | Ein Sprachmodell sagt das nächste Token voraus; plausibel ist nicht wahr | Ergebnisse prüfen, Quellen mitgeben, Unsicherheit erlauben | S1 `#next-token`, `#plausibel` |
 | Kontextfenster, zustandsloses Modell, Verlauf | Projekte bzw. Arbeitsbereiche mit eigenen Dateien; neue Chats für neue Themen | S1 `#kontext` |
-| Interaktionsprompt: Rolle, Aufgabe, Kontext, Format, Beispiele, Grenzen | Prompt-Vorlagen für typische Lehrkräfte-Aufgaben | S2 `#prompt-bausteine`, `#techniken` |
-| Systemprompt | Projekt- und Profilanweisungen | S2 `#promptarten` |
-| Skillprompt (Progressive Disclosure, *description* entscheidet) | wiederverwendbare Skills für Unterrichtsaufgaben | S2 `#promptarten`, `#simulation` |
-| Harness, Werkzeuge, Berechtigungen | Datei- und Werkzeugzugriff, Agenten-Funktionen, Freigaben | S2 `#agent-was`, `#agent-lauf` |
-| Loop mit unabhängiger Prüfung | Checklisten und Überarbeitungsschleifen | S2 `#promptarten` (Loop) |
-| Wiki als Langzeitgedächtnis | Projektwissen, Gedächtnis-Funktionen | S2 `#promptarten` (Wiki) |
+| 1 · Systemprompt | Projekt- und Profilanweisungen | S2 `#promptarten` |
+| 2 · Harness, Werkzeuge, Berechtigungen | Datei- und Werkzeugzugriff, Agenten-Funktionen, Freigaben | S2 `#agent-was`, `#agent-lauf` |
+| 3 · Wiki als Langzeitgedächtnis | Projektwissen, Gedächtnis-Funktionen | S2 `#promptarten` (Wiki) |
+| 4 · Skillprompt (Progressive Disclosure, *description* entscheidet) | wiederverwendbare Skills für Unterrichtsaufgaben | S2 `#promptarten`, `#simulation` |
+| 5 · Interaktionsprompt: Rolle, Aufgabe, Kontext, Format, Beispiele, Grenzen | Prompt-Vorlagen für typische Lehrkräfte-Aufgaben | S2 `#prompt-bausteine`, `#techniken` |
+| 6 · Loop mit unabhängiger Prüfung | Checklisten und Überarbeitungsschleifen | S2 `#promptarten` (Loop) |
 | Dos & Don'ts, Datenschutz | Was darf in das Werkzeug hochgeladen werden? | S2 `#dos-donts`, `#recht` |
 | Tool-Check (Zweck, Daten, Zugang, Transparenz, Verantwortung, Nachhaltigkeit) | Begründete Werkzeugwahl | S2 `#tool-check` |
 

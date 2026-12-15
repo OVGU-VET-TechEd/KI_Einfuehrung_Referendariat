@@ -174,51 +174,51 @@ Zwei. Besser: „Erstelle zusätzlich eine sprachlich vereinfachte Fassung mit k
 
 ****************************************
 
-## Aufgabe 3 · Vom Chat zum lernenden Agenten
+## Aufgabe 3 · Schichten im Kontextfenster
 
     --{{0}}--
-Die sechs Prompt-Arten bauen in vier Stufen aufeinander auf.
+Die sechs Prompt-Arten liegen wie Schichten im Kontextfenster. Oben steht, was dauerhaft gilt, unten, was sich in jedem Schritt ändert. Hier sind die vier oberen Schichten.
 
 ```mermaid @mermaid
 flowchart LR
-  S1["1 · Sprechen"] --> S2["2 · Harness"]
-  S2 --> S3["3 · Loops"]
-  S3 --> S4["4 · Lernen"]
+  S1["1 · Systemprompt"] --> S2["2 · Harness"]
+  S2 --> S3["3 · Wiki"]
+  S3 --> S4["4 · Skill"]
 ```
 
     --{{1}}--
-Stufe eins.
+Schicht eins.
 
       {{1}}
-1. **Sprechen:** Mit dem Modell sprechen: Interaktionsprompt (Ihre Nachricht) und Systemprompt (Rolle und Regeln, die immer gelten).
+1. **Systemprompt:** Rolle, Ton und Regeln, die immer gelten. Ändert sich selten.
 
     --{{2}}--
-Stufe zwei.
+Schicht zwei.
 
       {{2}}
-2. **Harness:** Harness, Einfluss ausbauen: Die Software um das Modell lädt Skills (Arbeitsanweisungen) nach und gibt ihm Werkzeuge und Berechtigungen.
+2. **Harness:** Die Software um das Modell: Werkzeuge, Berechtigungen und Grenzen. Ändert sich je Umgebung oder Sitzungsstart.
 
     --{{3}}--
-Stufe drei.
+Schicht drei.
 
       {{3}}
-3. **Loops:** Loops, Grenzen prüfen: Der Agent arbeitet in Runden, mit Prüfkriterien, Abbruchregel und Übergabe an einen Menschen.
+3. **Wiki:** Dauerhaftes Projektwissen, das der Agent pflegt. Im Kontext stehen das Inhaltsverzeichnis und die passenden Seiten.
 
     --{{4}}--
-Stufe vier.
+Schicht vier.
 
       {{4}}
-4. **Lernen:** Lernende Agenten: Was einmal geklärt wurde, schreibt der Agent in ein Wiki und nutzt es beim nächsten Mal.
+4. **Skill:** Arbeitsanweisung für eine bestimmte Aufgabe, erst geladen, wenn die Aufgabe passt. Darunter folgen Ihre Nachricht (5) und der Loop (6): die laufende Arbeit.
 
-## Bringen Sie die Stufen in Reihenfolge
+## Bringen Sie die Schichten in Reihenfolge
 
     --{{0}}--
-Ziehen Sie die vier Stufen in die richtige Reihenfolge.
+Ziehen Sie die vier oberen Schichten in die Reihenfolge von oben nach unten.
 
 **Ordnen:** Ziehen Sie jede Karte in die passende Lücke.
 
 <!-- data-randomize data-show-partial-solution data-solution-button="2" -->
-Schritt 1: [->[ Sprechen ]] → Schritt 2: [->[ Harness ]] → Schritt 3: [->[ Loops ]] → Schritt 4: [->[ Lernen ]]
+Schritt 1: [->[ Systemprompt ]] → Schritt 2: [->[ Harness ]] → Schritt 3: [->[ Wiki ]] → Schritt 4: [->[ Skill ]]
 
 ## Aufgabe 4 · Prompt-Arten erkennen
 
@@ -260,7 +260,7 @@ Jetzt probieren Sie es selbst, in einem Chat-Werkzeug, das Ihre Schule freigibt,
 <div style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:flex-start;">
 <div style="flex:1 1 260px;">
 
-![Schichten des Kontextfensters: Systemprompt, Skill, Wiki, Verlauf, Ihre Nachricht](img/kontextfenster.svg "Was das Modell liest · Grafik: OVGU, CC BY 4.0")
+![Schichten des Kontextfensters: Systemprompt, Wiki, Skill, Verlauf, Ihre Nachricht](img/kontextfenster.svg "Was das Modell liest · Grafik: OVGU, CC BY 4.0")
 
 </div>
 <div style="flex:2 1 320px;">

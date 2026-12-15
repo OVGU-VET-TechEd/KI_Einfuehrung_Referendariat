@@ -30,7 +30,7 @@ Hauptseminar Referendariat (berufsbildende und allgemeinbildende Schulen) · zwe
 | Zeit | Kapitel | Inhalt | Methode | Material |
 |---|---|---|---|---|
 | 08:30 | Rückblick | Drei Fragen zu Sitzung 1 | Handzeichen | `sitzung-2.html#rueckblick` |
-| 08:40 | 5 · Prompting | Prompt-Baukasten, sieben Techniken, Prompt-Arten (großes Bild, sechs Arten, Simulation, Vergleich, Quiz) | Input, Simulation | `#prompt-bausteine` bis `#quiz`, Aufgaben 1–4 |
+| 08:40 | 5 · Prompting | Prompt-Baukasten, acht Techniken, Prompt-Arten (großes Bild, sechs Arten als Schichten im Kontextfenster, Simulation, Vergleich, Quiz) | Input, Simulation | `#prompt-bausteine` bis `#quiz`, Aufgaben 1–4 |
 | 09:10 | | Übung im Chat (15 Min.): mindestens Interaktion vs. System und Loop von Hand | Partnerarbeit, freigegebener Chat | `#ueben`, S2_Aufgaben #8–9 |
 | 09:25 | 6 · Agenten | Agent = Modell + Harness, Kontrollkette, Agent bei der Arbeit (Sie entscheiden bei Rückfragen), Berechtigungen sortieren | Simulation, Diskussion | `#agent-was` bis `#agent-grenzen`, Aufgabe 6 |
 | 09:45 | Pause | 10 Min. | | |
